@@ -20,7 +20,7 @@
 - Der Motor muss bei gleichem Tempo leise werden (Sebastian fand das Dauergeräusch nervig).
 
 ## Aufzeichnung der Rennen
-- Ein Eintrag je Rennen und Mensch (`rec…`), erst auf dem Handy (`rallye_queue`), dann nach `rallye/races/ID`. Niemand kann Einträge lesen oder ändern, bis Bestenliste und Auswertung gebaut sind.
+- Ein Eintrag je Rennen und Mensch (`rec…`), erst auf dem Handy (`rallye_queue`), dann nach `rallye/races/ID`. Jeder kann nur die eigenen Einträge abfragen, ändern niemand.
 - Bei neuen Feldern `VER` hochzählen und die Obergrenze von 4000 Zeichen beachten.
 
 ## Profil (gemeinsam mit Dreikampf)
@@ -34,3 +34,9 @@
 - Der Schriftzug besteht aus eigenen Buchstaben (`LET`, `LOGO`), keine Schriftart. Er hängt als Schild an der Garage, kein zweiter Titel im Bild.
 - Startseite: eine Hauptaktion („Losfahren“ oder „Zum Raum“), daneben nur „Mit Freunden“ und „Umziehen“. Alles andere gehört ins Menü oder in `#wardrobe`.
 - Texte beim Anmelden: immer nur eine Frage pro Schritt, keine Fachwörter.
+
+## Bestenliste (`tafel`)
+- Zu jedem beendeten Rennen kommt eine Kurzzeile nach `rallye/board/ID` (`zeile`), lesbar für alle, ohne `u`. Reihenfolge beim Übertragen: erst `races`, dann `board`, das prüft die Datenbank.
+- Alle Tabellen rechnet das Handy aus den Zeilen (`rechne`, `besten`, `liga`). Neue Rekorde: Eintrag in `CAT`. Neue Felder nur in `zeile`, alte Zeilen haben sie dann nicht.
+- Bestzeiten nur bei Tempo 3 und 3 Runden. Liga nur Rennen mit Freunden: 1 Punkt fürs Ankommen, 1 je geschlagenem Freund. Gäste stehen erst nach dem Anmelden in den Listen.
+- Zeilen werden unter `rallye_tafel` gemerkt, geladen wird nur Neues (`s`).

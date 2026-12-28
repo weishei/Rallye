@@ -37,7 +37,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
 #menu>*{pointer-events:auto}
 #menu header{padding:calc(14px + env(safe-area-inset-top)) 16px 0;display:flex;align-items:center;pointer-events:none}
-#menu header button{pointer-events:auto}.spacer{flex:1}
+#menu header button{pointer-events:auto}.spacer{flex:1}#menu .round{margin-left:10px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 #home{padding:0 16px max(18px,env(safe-area-inset-bottom));width:100%;max-width:520px;margin:0 auto;transition:transform .32s cubic-bezier(.3,.9,.4,1),opacity .2s}
 #home .go{min-height:72px;border-radius:24px;padding:8px 16px;box-shadow:0 5px 0 #7a261c,0 12px 26px rgba(31,45,51,.28)}#home .go:active{box-shadow:0 1px 0 #7a261c}
@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 @media (min-aspect-ratio:115/100){#home{margin:0 20px 6px auto;max-width:330px}#wardrobe{width:410px;margin-left:auto;max-height:100%;overflow:auto}}
 .quick{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 16px 12px;max-width:520px;margin:0 auto}
 .quick button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 11px;border-radius:22px;background:var(--paper);font-size:15px;box-shadow:0 4px 14px rgba(31,45,51,.18)}.quick svg{width:22px;height:22px}
-#groups{display:grid;grid-template-columns:repeat(3,1fr);background:var(--mist);border-radius:16px;padding:4px;margin-bottom:8px}#groups button{min-height:44px;border-radius:12px;font-size:17px}#groups [aria-pressed=true]{background:var(--ink);color:#fff}
+#groups,.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--mist);border-radius:16px;padding:4px;margin-bottom:8px}#groups button,.seg button{min-height:44px;border-radius:12px;font-size:17px}#groups [aria-pressed=true],.seg [aria-pressed=true]{background:var(--ink);color:#fff}
 .fuss{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:6px}.fuss .go{padding:0 26px}
 .round{width:48px;height:48px;border-radius:50%;background:var(--paper);display:grid;place-items:center;flex:none}
 .round svg{width:22px;height:22px}
@@ -84,7 +84,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 </style>
 <section id="menu">
   <h1 class="vh">Dreikampf Rallye</h1>
-  <header><button id="me" hidden><i></i><span></span></button><span class="spacer"></span><button class="round" id="gear" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
+  <header><button id="me" hidden><i></i><span></span></button><span class="spacer"></span><button class="round" id="cup" aria-label="Bestenliste" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0z" fill="#ffc83d"/><path d="M7 6H3.500c0 3.500 1.500 5 4 5.300M17 6h3.500c0 3.500-1.500 5-4 5.300M12 15v4M8 20.500h8"/></svg></button><button class="round" id="gear" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
   <div id="home">
     <button class="go" id="start"><b>Losfahren</b><small></small></button>
     <div class="duo"><button class="alt" id="friends" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.500" cy="8" r="4"/><path d="M1 20a7.500 7.500 0 0 1 15 0z"/><circle cx="17" cy="9" r="3.200"/><path d="M17.500 20h5.500a6 6 0 0 0-8-5.600 9 9 0 0 1 2.500 5.600z"/></svg>Mit Freunden</button><button class="alt" id="dressup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L2 7l2.500 4L7 9.500V21h10V9.500L19.500 11 22 7l-6-4a4 4 0 0 1-8 0z"/></svg>Umziehen</button></div>
@@ -153,7 +153,13 @@ input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked:
 .join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end;margin-top:18px}.join .field{margin:0!important}#code{text-transform:uppercase}.join button{height:50px;margin:0}
 .codebar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.codebar b{font-size:28px}.codebar .alt{width:auto;padding:0 20px;margin:0;background:var(--sun)}
 #folk{list-style:none;margin:0 0 8px;padding:0}#folk li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:2px solid var(--line)}#folk img{width:48px;height:48px;border-radius:50%;display:block}#folk b,#folk small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#folk small{font-size:14px}#folk .free{min-height:48px;color:#5f6d6c}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}#wait,#neterr,#endwait{margin:0 0 10px}#neterr:empty,#wait:empty,#proferr:empty{display:none}#proferr{color:var(--red);font-weight:700;margin:10px 0 0}#profbox p{margin:0 0 12px}#profbox button:disabled{opacity:.45}#profbox .pin{letter-spacing:8px;text-align:center}#profbox .link,#room .link{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--ink);font:500 16px "Familjen Grotesk",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}.steps{margin:0 0 14px;padding-left:22px}.steps li{margin-bottom:4px}.gruss{display:flex;align-items:center;gap:14px;margin-bottom:12px}.gruss i{width:64px;height:64px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:700 28px/1 "Familjen Grotesk",system-ui,sans-serif;flex:none}.gruss p{margin:0!important}.pick.frei{max-height:none}.pick{list-style:none;margin:0 0 12px;padding:0;max-height:46vh;overflow:auto}.pick button{display:block;width:100%;text-align:left;border:0;border-top:2px solid var(--line);background:none;color:var(--ink);font:700 17px "Familjen Grotesk",system-ui,sans-serif;padding:10px 8px}.pick small{display:block;font-weight:500;font-size:14px}.pick [aria-pressed=true]{background:var(--sun);border-radius:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}#wait,#neterr,#endwait{margin:0 0 10px}#neterr:empty,#wait:empty,#proferr:empty{display:none}#proferr{color:var(--red);font-weight:700;margin:10px 0 0}#profbox p{margin:0 0 12px}#profbox button:disabled{opacity:.45}#profbox .pin{letter-spacing:8px;text-align:center}#profbox .link,#room .link{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--ink);font:500 16px "Familjen Grotesk",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}#tafel .sheet{height:min(88%,760px);display:flex;flex-direction:column}#tfbox{flex:1;overflow:auto;margin:0 -20px;padding:4px 20px 8px;-webkit-overflow-scrolling:touch}#tfbox h3{margin:10px 0 2px;font-size:22px;line-height:1.15}#tfbox p{margin:0 0 12px;font-size:15px}
+.monat{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 2px}.monat h3{margin:0!important}.monat button{width:44px;height:44px;border-radius:50%;background:var(--mist);font-size:22px;line-height:1}.monat button:disabled{opacity:.3}
+.tl{list-style:none;margin:0;padding:0}.tl>li>button{display:grid;grid-template-columns:26px 44px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:60px;padding:7px 8px;text-align:left;border-top:2px solid var(--line);font-size:17px}.tl img{width:44px;height:44px;border-radius:50%;display:block}.tl small{display:block;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}.tl .ich{background:var(--sun);border-radius:16px;border-color:transparent}.tl em{font-style:normal;font-size:20px;font-weight:700;text-align:right}
+.rk>li>button{grid-template-columns:44px minmax(0,1fr) auto}.rk .auf{padding:0 0 10px 54px}.rk .auf div{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;font-size:15px;padding:4px 8px 4px 0}
+.werte{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}.werte div{background:#fff;border-radius:16px;padding:10px 12px}.werte b{display:block;font-size:24px;line-height:1.15}.werte span{font-size:14px}
+#rekord{list-style:none;margin:0 0 12px;padding:0}#rekord li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;background:var(--sun);border-radius:16px;padding:8px 12px;margin-bottom:6px;font-weight:700;line-height:1.2;animation:hoch .4s cubic-bezier(.3,1.6,.5,1) backwards}#rekord li:nth-child(2){animation-delay:.25s}#rekord li.klein{background:var(--mist)}#rekord small{display:block;font-weight:500;font-size:14px}#rekord svg{width:32px;height:32px}
+.steps{margin:0 0 14px;padding-left:22px}.steps li{margin-bottom:4px}.gruss{display:flex;align-items:center;gap:14px;margin-bottom:12px}.gruss i{width:64px;height:64px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:700 28px/1 "Familjen Grotesk",system-ui,sans-serif;flex:none}.gruss p{margin:0!important}.pick.frei{max-height:none}.pick{list-style:none;margin:0 0 12px;padding:0;max-height:46vh;overflow:auto}.pick button{display:block;width:100%;text-align:left;border:0;border-top:2px solid var(--line);background:none;color:var(--ink);font:700 17px "Familjen Grotesk",system-ui,sans-serif;padding:10px 8px}.pick small{display:block;font-weight:500;font-size:14px}.pick [aria-pressed=true]{background:var(--sun);border-radius:12px}
 #neterr{color:var(--red);font-weight:700;margin-top:10px}
 #rank small{display:block;font-size:13px;font-weight:500;line-height:1.1}
 #rank{list-style:none;margin:0 0 16px;padding:0}
@@ -178,6 +184,9 @@ input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked:
   <div class="sheet"><h2>So geht’s</h2><ul class="how"><li><b>Ziehen</b>lenkt, in Kurven halten driftet</li><li><b>Im Drift</b>links, rechts: enger oder weiter</li><li><b>Loslassen</b>zündet den Drift-Turbo</li><li><b>Antippen</b>setzt den Gegenstand ein</li><li><b>Start-Turbo</b>vor „Los!“ halten, Ziel ist Gelb</li><li><b>Windschatten</b>dicht hinterherfahren gibt Schub</li><li><b>Pakete</b>bringen Gegenstände</li></ul>
     <button class="go" id="gotit">Verstanden</button></div>
 </section>
+<section class="over" id="tafel" hidden role="dialog" aria-label="Bestenliste">
+  <div class="sheet"><div class="seg" id="tfseg"><button>Monatsliga</button><button>Rekorde</button><button>Ich</button></div><div id="tfbox"></div><button class="alt" id="tfclose">Zurück</button></div>
+</section>
 <section class="over" id="prof" hidden role="dialog" aria-label="Profil">
   <div class="sheet"><h2 id="proftitle">Profil</h2><div id="profbox"></div><p id="proferr" role="status"></p><button class="alt" id="profclose">Zurück</button></div>
 </section>
@@ -200,7 +209,7 @@ input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked:
     <button class="alt" id="roomclose">Zurück</button></div>
 </section>
 <section class="over" id="end" hidden role="dialog" aria-label="Ergebnis">
-  <div class="sheet"><h2 id="verdict"></h2><ol id="rank"></ol>
+  <div class="sheet"><h2 id="verdict"></h2><ul id="rekord" hidden></ul><ol id="rank"></ol>
     <p id="endwait" hidden></p><button class="go" id="again">Noch ein Rennen</button><button class="alt" id="back">Fahrer und Garderobe</button></div>
 </section>
 <p id="fail" hidden>Die 3D-Grafik konnte nicht geladen werden. Bitte Verbindung prüfen und die Seite neu laden.</p>
@@ -1004,7 +1013,7 @@ const giveItem=k=>{const r=rankOf(k),L=LUCK[r===1?0:r<=3?1:2];let x=random()*Obj
 
 /* ---------- Aufzeichnung: ein Eintrag je Rennen und Mensch, für Rekorde und Auswertung ----------
    Wird erst auf dem Handy gesammelt (rallye_queue) und dann übertragen. Nur auf der Webseite, nicht im Claude-Artefakt. */
-const VER='2026-12-28.2',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
+const VER='2026-12-28.3',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const r2=x=>Math.round(x*100)/100,rid=()=>Array.from({length:20},()=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789'[floor(random()*60)]||'x').join('');
 const note=(k,w)=>{if(!rec||rec.fertig||rec.x.ziel)return;if(w===undefined){rec[k]=(rec[k]||0)+1;return}const o=rec[k]=rec[k]||{};o[w]=(o[w]||0)+1};
@@ -1019,6 +1028,7 @@ const recStep=dt=>{if(!rec||mode!=='race')return;const x=rec.x;if(x.ziel)return;
   const g=(max(...karts.map(k=>k.prog))-me.prog)*SEG/speedBase();if(g>rec.rueckstand)rec.rueckstand=g;
   if(me.done){if(x.drift)rec.drifts++;x.ziel=1;rec.zeit=Math.round(me.done*1000)/1000;rec.platz=rankOf(me);recSave()}};
 const recPack=why=>{const{x,...o}=rec;o.driftzeit=r2(o.driftzeit);o.driftmax=r2(o.driftmax);o.neben=r2(o.neben);o.rueckstand=r2(o.rueckstand);o.nebenwo=Object.fromEntries(Object.entries(o.nebenwo).map(([k,v])=>[k,r2(v)]));
+  if(x.ziel)o.platz=rankOf(me); /* bei knappem Einlauf meldet sich der andere erst kurz danach */
   if(!x.ziel){o.abbruch=why;o.gefahren=r2(clamp(me.prog/(LAPS*N),0,1));o.dauer=r2(raceT)}
   o.feld=[...karts].sort((a,b)=>rankOf(a)-rankOf(b)).map(k=>[k.c.id,k.auto,k===me?2:live()&&k.uid?1:0,r2(k.done),r2(k.prog/(LAPS*N))]);
   o.technik={fps:x.zeit?Math.round(x.bilder/x.zeit):0,ruckler:x.ruckler,haenger:x.haenger,schaerfe:r2(R.getPixelRatio()),verz:x.verzN?Math.round(x.verz/x.verzN*1000):0,verzMax:Math.round(x.verzMax*1000)};return o};
@@ -1223,7 +1233,7 @@ const REV=1.6; /* Sekunden bis Vollgas; gelber Bereich 68 bis 90 % = perfekter S
 const race=()=>{if(dressed)dress(false);audio();song(null);recEnd('neustart');jubel=null;reset();recStart();mode='count';countT=3.6;lastN='';rev=0;show('rev',1);camH=me.h;shown={};$('msg').textContent='';$('big').textContent='';show('menu',0);show('end',0);show('hud',1)};
 const time=t=>floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0').replace('.',',');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const results=()=>{mode='end';const list=[...karts].sort((a,b)=>rankOf(a)-rankOf(b)),r=rankOf(me);
+const results=()=>{if(mode!=='end'&&rec)tafel.feier(recPack(''));mode='end';const list=[...karts].sort((a,b)=>rankOf(a)-rankOf(b)),r=rankOf(me);
   $('verdict').textContent=r===1?'Gewonnen!':r<=3?r+'. Platz, auf dem Treppchen':r+'. Platz';
   $('rank').innerHTML=list.map((k,i)=>{const t=k.done||raceT+(LAPS*N-k.prog)*SEG/(speedBase()*.93),ti=k===me?S.title:k.title||0,sub=[live()&&k.uid?k.c.name:'',ti?TITLES[ti].n:''].filter(Boolean).join(', ');return`<li${k===me?' class="me"':''}><span>${i+1}.</span><img src="${k.c.pic}" alt=""><span>${esc(live()&&k.uid?k.name:k.c.name)}${sub?'<small>'+esc(sub)+'</small>':''}</span><span>${live()&&!k.done?'fährt noch':time(t)}</span></li>`}).join('');
   net&&net.endButtons();
@@ -1365,8 +1375,73 @@ const profil=(()=>{
   const gruss=()=>{if(!online||S.hallo||mode!=='menu'||dressed||net||/[?&]r=/.test(location.search)||document.querySelector('.over:not([hidden])'))return;S.hallo=true;save();tmp={};if(me0.has)V.kenne();else V.hallo();show('prof',1)};
   /* Kennzeichen für Rennen: zusammengeführte Profile zählen als eins */
   const marke=async()=>{try{await refresh()}catch(e){if(!me0.eff)me0.eff=await pid()}return{pk:await hash(me0.eff||await pid()),gast:me0.has?0:1,name:me0.has?me0.name:S.nick||''}};
+  const paare=async()=>{const q=(await(await cloud.fs()).collection('alias').get()).docs.map(d=>[d.id,(d.data()||{}).to]).filter(x=>typeof x[1]==='string'&&x[1]),o={};for(const[a,b]of q)o[await hash(a)]=await hash(b);return o};
   const boot=()=>{chip();if(online){if(me0.has&&S.seen)S.hallo=true;setTimeout(async()=>{if(mode!=='menu')return;await refresh().catch(()=>{});gruss()},2300)}};
-  return{open,boot,refresh,marke,chip,DK,get ich(){return me0},V}})();
+  return{open,boot,refresh,marke,paare,chip,DK,get ich(){return me0},V}})();
+/* ---------- Bestenliste, Rekorde, Monatsliga ----------
+   Jedes beendete Rennen legt eine kurze Zeile unter rallye/board ab (ohne Kennung und ohne Anmeldung). Alle Handys rechnen daraus dieselben Tabellen.
+   Zeilen werden auf dem Handy gemerkt, geladen wird nur Neues. */
+const tafel=(()=>{
+  const LS='rallye_tafel',MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  let C=Object.assign({last:0,rows:{},paare:{}},lsGet(LS,{})),seite=0,monat=0,offen='',wer='',sub=null,stand='',ich='',wartet=null;
+  const sum=o=>Object.values(o||{}).reduce((a,b)=>a+(+b||0),0);
+  /* Kurzfassung eines Rennens; Abbrüche zählen nicht */
+  const zeile=o=>{if(o.typ==='link')return{l:1,von:o.von,zu:o.zu};if(!(o.zeit>0)||!o.pk||o.abbruch)return null;const F=o.feld||[],hu=F.filter(f=>f[2]),pm=1+hu.findIndex(f=>f[2]===2);
+    return{p:o.pk,n:String(o.name||'').slice(0,14),g:o.gast?1:0,a:o.at,t:o.tempo,k:o.strecke,r:o.runden,e:o.gegner,m:o.menschen,x:o.rennen||'',pm:pm||1,pl:o.platz,f:o.autos,z:o.zeit,b:min(...(o.rundenzeiten||[]).filter(x=>x>0),999),d:o.driftmax||0,tu:(o.schub||{}).turbo||0,s:(o.schub||{}).startperfekt?1:0,tr:sum(o.treffer),ab:sum(o.abbekommen),au:max(0,(o.schlechtester||0)-o.platz),w:o.tier}};
+  const gilt=q=>q.t===3&&q.r===3&&q.z>68&&q.b>22; /* Bestzeiten nur beim Standard-Tempo; schneller ist nicht möglich */
+  const z2=t=>floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0').replace('.',','),sek=t=>t.toFixed(1).replace('.',',')+' s',mal=(n,a,b)=>n+' '+(n===1?a:b);
+  const CAT=[{id:'z',t:'Schnellstes Rennen',v:q=>gilt(q)?q.z:0,min:1,f:z2},{id:'b',t:'Schnellste Runde',v:q=>gilt(q)?q.b:0,min:1,f:z2},
+    {id:'sieg',t:'Meiste Siege',k:'gegen Freunde',sum:1,v:q=>q.m>1&&q.pm===1?1:0,f:n=>mal(n,'Sieg','Siege')},{id:'pod',t:'Meiste Podestplätze',k:'gegen mittlere oder starke Gegner',sum:1,v:q=>q.f>=6&&q.e>=2&&q.pl<=3?1:0,f:n=>mal(n,'Mal','Mal')},
+    {id:'d',t:'Längster Drift',v:q=>q.d,f:sek},{id:'s',t:'Perfekte Starts',sum:1,v:q=>q.s,f:n=>mal(n,'Start','Starts')},{id:'tu',t:'Meiste Drift-Turbos',k:'in einem Rennen',v:q=>q.tu,f:n=>String(n)},
+    {id:'tr',t:'Meiste Treffer',k:'in einem Rennen',v:q=>q.tr,f:n=>String(n)},{id:'au',t:'Größte Aufholjagd',k:'Plätze gutgemacht',v:q=>q.au,f:n=>mal(n,'Platz','Plätze')},{id:'ab',t:'Pechvogel',k:'am meisten abbekommen',v:q=>q.ab,f:n=>mal(n,'Treffer','Treffer')}];
+  const keep=()=>{const K=Object.keys(C.rows);if(K.length>4000)K.sort((a,b)=>C.rows[a].a-C.rows[b].a).slice(0,K.length-4000).forEach(k=>{if(!C.rows[k].l)delete C.rows[k]});lsSet(LS,C)};
+  const nimm=(id,v)=>{try{const o=JSON.parse(v.d);if(!o||typeof o!=='object')return;if(!o.l&&!(typeof o.p==='string'&&+o.z>0&&+o.a>0))return;C.rows[id]=o;if(+v.s>C.last)C.last=+v.s}catch(e){}};
+  /* Zusammengeführte Profile und mitgenommene Gast-Rennen zählen für eine Person */
+  const rechne=()=>{const V={...C.paare};for(const q of Object.values(C.rows))if(q.l&&q.von!==q.zu&&!V[q.von])V[q.von]=q.zu;const wo=k=>{let n=0;while(V[k]&&n++<8)k=V[k];return k};
+    const L=Object.entries(C.rows).filter(([,q])=>!q.l).map(([id,q])=>({...q,id,p:wo(q.p)})),M={};for(const q of L){const m=M[q.p]=M[q.p]||{p:q.p,n:'',w:q.w,a:0,ok:0};if(!q.g)m.ok=1;if(q.a>=m.a){m.a=q.a;m.w=q.w;if(q.n)m.n=q.n}else if(!m.n)m.n=q.n}
+    return{L:L.filter(q=>M[q.p].ok),alle:L,M,wo}};
+  const besten=(D,c)=>{const o={};for(const q of D.L){const v=c.v(q);if(!v)continue;const w=o[q.p];if(c.sum)o[q.p]={p:q.p,v:(w?w.v:0)+v,a:max(w?w.a:0,q.a)};else if(!w||(c.min?v<w.v:v>w.v)||(v===w.v&&q.a<w.a))o[q.p]={p:q.p,v,a:q.a}}return Object.values(o).sort((a,b)=>(c.min?a.v-b.v:b.v-a.v)||a.a-b.a)};
+  const mk=t=>{const d=new Date(t);return d.getFullYear()*12+d.getMonth()};
+  /* Liga: 1 Punkt fürs Ankommen, 1 für jeden geschlagenen Freund */
+  const liga=(D,m)=>{const o={};for(const q of D.L){if(q.m<2||mk(q.a)!==m)continue;const w=o[q.p]=o[q.p]||{p:q.p,v:0,n:0,s:0};w.v+=1+max(0,min(q.m,3)-q.pm);w.n++;if(q.pm===1)w.s++}return Object.values(o).sort((a,b)=>b.v-a.v||b.s-a.s||a.n-b.n)};
+  const wann=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short'});
+  const bild=w=>(CAST.find(c=>c.id===w)||CAST[1]).pic,nam=m=>esc(m.n||'Ohne Namen');
+  /* ---------- Laden ---------- */
+  const laden=async()=>{await cloud.sign();const d=await cloud.rt();let neu=0;const q=await d.ref('rallye/board').orderByChild('s').startAt(C.last+1).get();q.forEach(c=>{nimm(c.key,c.val());neu++});ich=(await profil.marke()).pk;
+    if(!laden.p||Date.now()-laden.p>3e5){laden.p=Date.now();try{C.paare=await profil.paare()}catch(e){}}if(neu||!lsGet(LS,null))keep();return neu};
+  const horchen=async()=>{if(sub)return;const d=await cloud.rt(),q=d.ref('rallye/board').orderByChild('s').startAt(C.last+1),f=c=>{nimm(c.key,c.val());clearTimeout(horchen.t);horchen.t=setTimeout(()=>{keep();if(!$('tafel').hidden)zeig()},150)};q.on('child_added',f,()=>{});sub=()=>{q.off('child_added',f);sub=null}};
+  /* Eigene Zeile ablegen; das Rennen selbst muss schon übertragen sein (prüft die Datenbank) */
+  const rein=async()=>{const d=await cloud.rt();for(const[id,q]of Object.entries(lsGet('rallye_zeilen',{}))){try{await d.ref('rallye/board/'+id).set({s:{'.sv':'timestamp'},d:JSON.stringify(q)});const o=lsGet('rallye_zeilen',{});delete o[id];lsSet('rallye_zeilen',o);C.rows[id]=q}catch(e){console.warn(e);break}}keep()};
+  const merke=o=>{const q=zeile(o);if(!q)return;const z=lsGet('rallye_zeilen',{});z[o.id]=q;lsSet('rallye_zeilen',z)};
+  /* Rennen aus der Zeit vor der Bestenliste nachtragen, einmal je Gerät */
+  const nachtrag=async mk0=>{if(lsGet('rallye_nachtrag',0))return;const u=await cloud.sign(),d=await cloud.rt(),q=await d.ref('rallye/races').orderByChild('u').equalTo(u).get();q.forEach(c=>{try{const o=JSON.parse(c.val().d);if(!C.rows[c.key])merke({...mk0,...o,id:c.key,pk:o.pk||mk0.pk,gast:o.pk?o.gast:mk0.gast,name:o.name||mk0.name})}catch(e){}});lsSet('rallye_nachtrag',1)};
+
+  /* ---------- Anzeige ---------- */
+  const person=(D,k)=>{const L=D.alle.filter(q=>q.p===k),m=D.M[k],best=(f,mi)=>{const v=L.map(f).filter(x=>x>0);return v.length?(mi?min(...v):max(...v)):0},z=best(q=>gilt(q)?q.z:0,1),b=best(q=>gilt(q)?q.b:0,1),t={};L.forEach(q=>t[q.w]=(t[q.w]||0)+1);const lt=Object.keys(t).sort((a,b)=>t[b]-t[a])[0],lp=liga(D,mk(Date.now())).find(x=>x.p===k);
+    const hat=m&&m.ok?CAT.filter(c=>{const q=besten(D,c)[0];return q&&q.p===k}):[],W=[[L.length,'Rennen beendet'],[L.filter(q=>q.m>1&&q.pm===1).length,'Siege gegen Freunde'],[z?z2(z):'–','Bestzeit'],[b?z2(b):'–','Schnellste Runde'],[L.length?sek(best(q=>q.d)):'–','Längster Drift'],[L.filter(q=>q.s).length,'Perfekte Starts'],[lp?lp.v:0,'Ligapunkte im '+MON[new Date().getMonth()]],[lt?(CAST.find(c=>c.id===lt)||{name:'–'}).name:'–','Lieblingstier']];
+    return`<div class="werte">${W.map(([a,b])=>`<div><b>${esc(a)}</b><span>${b}</span></div>`).join('')}</div>${hat.length?`<h3>${(k===ich0(D)?'Du hältst ':'Hält ')+(hat.length===1?'einen Rekord':hat.length+' Rekorde')}</h3><p>${hat.map(c=>c.t).join(', ')}</p>`:''}`};
+  const S0=[
+    D=>{const jetzt=mk(Date.now()),m=jetzt+monat,L=liga(D,m),da=D.L.filter(q=>q.m>1).map(q=>mk(q.a)),frueh=da.length?min(...da):jetzt,y=floor(m/12),t=MON[m%12]+(y!==floor(jetzt/12)?' '+y:''),meister=monat<0&&L[0];
+      return`<div class="monat"><button data-m="-1" aria-label="Monat davor"${m<=frueh?' disabled':''}>‹</button><h3>${t}</h3><button data-m="1" aria-label="Monat danach"${monat>=0?' disabled':''}>›</button></div>${meister?`<p style="text-align:center"><b>${nam(D.M[meister.p])}</b> hat gewonnen</p>`:''}`+(L.length?`<ul class="tl">${L.map((x,i)=>`<li><button data-p="${x.p}"${x.p===ich0(D)?' class="ich"':''}><b>${i+1}</b><img src="${bild(D.M[x.p].w)}" alt=""><span><b>${nam(D.M[x.p])}</b><small>${mal(x.n,'Rennen','Rennen')}, ${mal(x.s,'Sieg','Siege')}</small></span><em>${x.v}</em></button></li>`).join('')}</ul><p style="margin-top:14px">1 Punkt fürs Ankommen, 1 dazu für jeden Freund, den du schlägst. Rennen allein zählen hier nicht.</p>`
+        :`<p style="text-align:center;margin-top:26px">${monat<0?'In diesem Monat ist niemand mit Freunden gefahren.':'Diesen Monat ist noch niemand mit Freunden gefahren. Hol dir den ersten Punkt.'}</p>${monat<0?'':'<button class="go" id="tf-f">Mit Freunden fahren</button>'}`)},
+    D=>`<ul class="tl rk">${CAT.map(c=>{const L=besten(D,c),q=L[0],auf=offen===c.id;return`<li><button data-c="${c.id}" aria-expanded="${auf}"${q&&q.p===ich0(D)?' class="ich"':''}>${q?`<img src="${bild(D.M[q.p].w)}" alt="">`:'<span></span>'}<span><b>${c.t}</b><small>${q?nam(D.M[q.p])+(c.sum?'':', '+wann(q.a)):'Noch frei'}${c.k&&!auf?'':''}</small></span><em>${q?c.f(q.v):'–'}</em></button>${auf?`<div class="auf">${c.k?`<small>${c.k[0].toUpperCase()+c.k.slice(1)}</small>`:''}${L.slice(1,6).map((x,i)=>`<div><span>${i+2}</span><b>${nam(D.M[x.p])}</b><span>${c.f(x.v)}</span></div>`).join('')||'<div><span></span><span>Noch kein Verfolger</span></div>'}</div>`:''}</li>`}).join('')}</ul><p style="margin-top:14px">Bestzeiten zählen nur beim Tempo „mittel“, auch allein gefahren. Tippe einen Rekord an, um die Verfolger zu sehen.</p>`,
+    D=>{const k=wer||ich0(D),m=D.M[k];if(!wer&&!profil.ich.has)return`<h3>Noch ohne Namen</h3><p>Melde dich an, dann stehst du in der Bestenliste. Deine Rennen von diesem Gerät zählen mit.</p><button class="go" id="tf-p">Anmelden</button>${m?person(D,k):''}`;
+      return`<h3>${wer?nam(m):esc(profil.ich.name)}</h3>${m?person(D,k):'<p>Fahr dein erstes Rennen, dann stehen hier deine Zahlen.</p>'}${wer?'<button class="alt" id="tf-i">Zu meinen Zahlen</button>':''}`}];
+  const ich0=D=>D.wo(ich);
+  const zeig=()=>{[...$('tfseg').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===seite));const x=$('tfbox'),y=x.scrollTop,leer=!Object.keys(C.rows).length;if(stand&&leer){x.innerHTML=`<p style="text-align:center;margin-top:40px">${stand}</p>`;return}
+    const D=rechne();x.innerHTML=(stand?`<p>${stand}</p>`:'')+S0[seite](D);x.scrollTop=y;x.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{monat+=+b.dataset.m;zeig()});x.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{offen=offen===b.dataset.c?'':b.dataset.c;zeig()});x.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{wer=b.dataset.p===ich0(D)?'':b.dataset.p;seite=2;x.scrollTop=0;zeig()});
+    if($('tf-f'))$('tf-f').onclick=()=>{zu();$('friends').click()};if($('tf-p'))$('tf-p').onclick=()=>{zu();profil.open(()=>open())};if($('tf-i'))$('tf-i').onclick=()=>{wer='';zeig()}};
+  const zu=()=>{show('tafel',0);if(sub)sub()};
+  const open=async()=>{wer='';monat=0;stand=Object.keys(C.rows).length?'':'Hole die Zahlen …';show('tafel',1);zeig();try{await room.flush();await laden();stand='';await horchen()}catch(e){console.warn(e);stand=/permission/i.test(e.code+' '+e.message)?(profil.ich.boss?'Es fehlen noch die neuen Firebase-Regeln.':'Die Bestenliste wird gerade eingerichtet.'):'Keine Verbindung. Du siehst den letzten Stand.'}zeig()};
+  [...$('tfseg').children].forEach((b,i)=>b.onclick=()=>{seite=i;wer='';$('tfbox').scrollTop=0;zeig()});$('cup').onclick=open;$('tfclose').onclick=zu;
+  /* ---------- Rekorde im Ziel feiern ---------- */
+  const POKAL='<svg viewBox="0 0 24 24" fill="none" stroke="#1f2d33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0z" fill="#fff"/><path d="M7 6H3.500c0 3.500 1.500 5 4 5.300M17 6h3.500c0 3.500-1.500 5-4 5.300M12 15v4M8 20.500h8"/></svg>';
+  const feier=o=>{const x=$('rekord');show('rekord',0);if(!online||!Object.keys(C.rows).length)return;const D=rechne(),k=D.wo(ich||''),q=zeile({...o,pk:k||'neu',gast:0,at:Date.now()});if(!q)return;const gast=!profil.ich.has,L=[];
+    for(const c of CAT){if(c.sum||c.id==='ab')continue;const v=c.v(q);if(!v)continue;const B0=besten(D,c)[0],besser=(a,b)=>c.min?a<b-.0005:a>b+.0005;const mein=D.alle.filter(w=>w.p===k&&w.id!==o.id).map(c.v).filter(w=>w>0),m0=mein.length?(c.min?min(...mein):max(...mein)):0;
+      if(B0&&besser(v,B0.v))L.push([1,c,v,gast?'Melde dich an, dann zählt er':B0.p===k?'Dein eigener war '+c.f(B0.v):'Bisher '+nam(D.M[B0.p])+' mit '+c.f(B0.v)]);else if(m0&&besser(v,m0)&&(c.id==='z'||c.id==='b'||c.id==='d'))L.push([0,c,v,'Bisher '+c.f(m0)])}
+    L.sort((a,b)=>b[0]-a[0]);const z=L.slice(0,2);if(!z.length)return;x.innerHTML=z.map(([g,c,v,t])=>`<li class="${g?'':'klein'}">${POKAL}<span>${g?(gast?'Das wäre ein Rekord: ':'Neuer Rekord: '):'Persönliche Bestleistung: '}${c.t} ${c.f(v)}<small>${t}</small></span></li>`).join('');show('rekord',1);if(z[0][0]){cheer(5);setTimeout(()=>fx('letzte'),350)}};
+  const boot=()=>{show('cup',online);if(online)setTimeout(()=>{if(mode==='menu')laden().catch(()=>{})},6000)};
+  return{open,boot,merke,rein,nachtrag,feier,laden,rechne,besten,liga,zeile,CAT,mk,get C(){return C}}})();
 const room=(()=>{
   let db=null,uid=null,off=0,root=null,subs=[],wearT=0,hostGone=0;
   const err=t=>$('neterr').textContent=t||'',now=()=>Date.now()+off,int=(v,n)=>{v=Math.trunc(+v);return v>=0&&v<n?v:0};
@@ -1443,9 +1518,10 @@ const room=(()=>{
   $('share').onclick=async()=>{const url=location.origin+location.pathname+'?r='+net.code,b=$('share');try{if(navigator.share){await navigator.share({title:'Dreikampf Rallye',text:'Fahr mit! Raum '+net.code,url});return}await navigator.clipboard.writeText(url);b.textContent='Link kopiert'}catch(e){if(e.name==='AbortError')return;b.textContent='Code '+net.code}setTimeout(()=>b.textContent='Einladen',1800)};
   addEventListener('pagehide',()=>{recSave();if(net)root.child('p/'+uid).remove()});addEventListener('pageshow',e=>{if(e.persisted&&net)root.child('p/'+uid).set(card())});
   /* Gesammelte Rennen übertragen: nie während eines Rennens; was nicht ankommt, bleibt auf dem Handy und wird später erneut versucht */
-  let sending=false;const flush=async()=>{if(!online||sending||mode==='race'||mode==='count'||!lsGet('rallye_queue',[]).length)return;sending=true;try{await connect();let okN=0;const no=[];const mk=await profil.marke();for(const o0 of lsGet('rallye_queue',[])){if(mode==='race'||mode==='count')break;const o=o0.pk?o0:{...o0,...mk};
-        try{await db.ref('rallye/races/'+o.id).set({u:uid,at:o.at,s:{'.sv':'timestamp'},d:JSON.stringify(o)});okN++;if(!o.typ){const z=lsGet('rallye_zahl',{});z[o.pk]=(z[o.pk]||0)+1;lsSet('rallye_zahl',z)}lsSet('rallye_queue',lsGet('rallye_queue',[]).filter(q=>q.id!==o.id))}catch(e){no.push(o.id);if(no.length>2&&!okN)break}}
-      if(okN&&no.length)lsSet('rallye_queue',lsGet('rallye_queue',[]).map(q=>no.includes(q.id)?{...q,versuch:(q.versuch||0)+1}:q).filter(q=>(q.versuch||0)<8))}catch(e){console.warn(e)}sending=false};
+  let sending=false;const flush=async()=>{if(!online||sending||mode==='race'||mode==='count'||!(lsGet('rallye_queue',[]).length||Object.keys(lsGet('rallye_zeilen',{})).length||!lsGet('rallye_nachtrag',0)&&Object.keys(lsGet('rallye_zahl',{})).length))return;sending=true;try{await connect();let okN=0;const no=[];const mk=await profil.marke();for(const o0 of lsGet('rallye_queue',[])){if(mode==='race'||mode==='count')break;const o=o0.pk?o0:{...o0,...mk};
+        try{await db.ref('rallye/races/'+o.id).set({u:uid,at:o.at,s:{'.sv':'timestamp'},d:JSON.stringify(o)});okN++;tafel.merke(o);if(!o.typ){const z=lsGet('rallye_zahl',{});z[o.pk]=(z[o.pk]||0)+1;lsSet('rallye_zahl',z)}lsSet('rallye_queue',lsGet('rallye_queue',[]).filter(q=>q.id!==o.id))}catch(e){no.push(o.id);if(no.length>2&&!okN)break}}
+      if(okN&&no.length)lsSet('rallye_queue',lsGet('rallye_queue',[]).map(q=>no.includes(q.id)?{...q,versuch:(q.versuch||0)+1}:q).filter(q=>(q.versuch||0)<8));
+      if(mode!=='race'&&mode!=='count'){await tafel.nachtrag(mk).catch(e=>console.warn(e));await tafel.rein()}}catch(e){console.warn(e)}sending=false};
   addEventListener('online',()=>flush());
   const boot=()=>{if(online){const o=lsGet('rallye_open',null);if(o&&o.id){lsSet('rallye_open',null);const q=lsGet('rallye_queue',[]);if(!q.some(p=>p.id===o.id))lsSet('rallye_queue',[...q,o])}setTimeout(flush,4000)}paint();const c=(new URLSearchParams(location.search).get('r')||'').toUpperCase();if(online&&/^[A-Z0-9]{4}$/.test(c)){open();$('code').value=c;show('mkroom',0);$('roomtitle').textContent='Du bist eingeladen';$('join').className='go';if(S.nick)$('join').click()}};
   return{open,quit,boot,flush}})();
@@ -1476,8 +1552,8 @@ const draw=dt=>{wind();for(const f of tick3)f(clock);waveFlag(clock);$('speed').
 const frame=t=>{if(!window.__hold)requestAnimationFrame(frame);const raw=(t-last)/1000||0,dt=min(live()?.25:.05,raw);last=t;if(!paused)recTick(raw);
   if(dt>.026&&mode==='race'){if(++slow>50&&dpr>1){dpr=max(1,dpr-.4);R.setPixelRatio(dpr);size();slow=0}}else slow=max(0,slow-.3);
   if(paused)return;tick(dt);draw(dt)};
-for(const[k]of TABS)S[KEYS[k]]=clamp(S[KEYS[k]]|0,0,LISTS[k].length-1);S.tab='who';dress(false);tab('who');show('hint',!S.turned);profil.boot();room.boot();
-window.__test={karts,get me(){return me},S,P,N,LEN,step,tick,draw,race,results,aiSteer,rankOf,inp,at,trackDist,HW,get mode(){return mode},cam,R,mood,scene,useItem,LUCK,ITEMS,rings,balls,LISTS,KEYS,TABS,cheer,pick,view,get net(){return net},get raceT(){return raceT},get rec(){return rec},get SND(){return SND},room,profil};
+for(const[k]of TABS)S[KEYS[k]]=clamp(S[KEYS[k]]|0,0,LISTS[k].length-1);S.tab='who';dress(false);tab('who');show('hint',!S.turned);profil.boot();tafel.boot();room.boot();
+window.__test={karts,get me(){return me},S,P,N,LEN,step,tick,draw,race,results,aiSteer,rankOf,inp,at,trackDist,HW,get mode(){return mode},cam,R,mood,scene,useItem,LUCK,ITEMS,rings,balls,LISTS,KEYS,TABS,cheer,pick,view,get net(){return net},get raceT(){return raceT},get rec(){return rec},get SND(){return SND},room,profil,tafel};
 requestAnimationFrame(frame);
 }
 </script>

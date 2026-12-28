@@ -3,7 +3,20 @@
     ".read": false,
     ".write": false,
     "rallye": {
+      "board": {
+        ".read": "auth != null",
+        ".indexOn": ["s"],
+        "$id": {
+          ".write": "auth != null && newData.exists() && root.child('rallye/races/' + $id + '/u').val() === auth.uid && (!data.exists() || data.child('d').val() === newData.child('d').val())",
+          ".validate": "newData.hasChildren(['s', 'd'])",
+          "s": { ".validate": "newData.val() === now" },
+          "d": { ".validate": "newData.isString() && newData.val().length < 700" },
+          "$x": { ".validate": false }
+        }
+      },
       "races": {
+        ".read": "auth != null && query.orderByChild === 'u' && query.equalTo === auth.uid",
+        ".indexOn": ["u"],
         "$id": {
           ".write": "auth != null && $id.length > 8 && $id.length < 41 && newData.child('u').val() === auth.uid && (!data.exists() || data.child('d').val() === newData.child('d').val())",
           ".validate": "newData.hasChildren(['u', 'at', 's', 'd'])",
