@@ -28,3 +28,9 @@
 - Richtung beim Zusammenführen wie `mergeDir` in Dreikampf: Ziel ist das zuletzt benutzte Profil. Ändert sich das dort, hier nachziehen.
 - Rennen tragen `pk`, einen Prüfwert der Kennung, nie die Kennung selbst. Beim Auswerten `alias` (Kennungen in Prüfwerte umrechnen) und Einträge mit `typ:'link'` (`von` gehört zu `zu`) beachten. Ganz frühe Einträge haben kein `pk`, nur `u`.
 - `DK` ordnet die Kennungen aus Dreikampf den Listen hier zu (gleiche Reihenfolge). Neue Sachen in beiden Listen ergänzen.
+
+## Startseite (Garage)
+- `HOME` ist eine eigene kleine Bühne auf dem Fjord, nur im Modus `menu` sichtbar. Das Auto dreht sich, die Kamera steht fest. `camera` rechnet das Bild in die freie Fläche ein: Ändert sich die Höhe der Knöpfe, dort die Randwerte in `pass(...)` anpassen.
+- Der Schriftzug besteht aus eigenen Buchstaben (`LET`, `LOGO`), keine Schriftart. Er hängt als Schild an der Garage, kein zweiter Titel im Bild.
+- Startseite: eine Hauptaktion („Losfahren“ oder „Zum Raum“), daneben nur „Mit Freunden“ und „Umziehen“. Alles andere gehört ins Menü oder in `#wardrobe`.
+- Texte beim Anmelden: immer nur eine Frage pro Schritt, keine Fachwörter.
