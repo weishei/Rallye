@@ -4,10 +4,10 @@
 - Sebastian ist kein Programmierer: Änderungen kurz und alltagssprachlich erklären.
 - Nur Tiere und Haustier-Autos aus Dreikampf verwenden. Reines Rennspiel, keine anderen Spielarten hineinmischen.
 - Das Fahrgefühl ist abgestimmt. Lenkung und Drift (`drive`, `steerNow`) nur auf ausdrücklichen Wunsch ändern.
-- Einstellungen liegen im Browser unter `elchtest`. Schlüssel mit `dk_` gehören Dreikampf (gleiche Adresse): nur lesen, nie schreiben.
+- Einstellungen liegen im Browser unter `elchtest`. Schlüssel mit `dk_` gehören Dreikampf (gleiche Adresse): nur lesen. Ausnahme: das Profil setzt `dk_id` und `dk_name`, genau wie Dreikampf selbst.
 
 ## Mehrspieler
-- Firebase-Projekt `dreikampf`, nur Realtime Database unter `rallye/rooms/CODE`. Firestore gehört Dreikampf und bleibt unberührt.
+- Firebase-Projekt `dreikampf`, nur Realtime Database unter `rallye/rooms/CODE`. Firestore gehört Dreikampf, dort greift nur der Abschnitt „Profil“ zu.
 - `meta` Spielleitung und Rennen, `p` Leute im Raum, `s` laufender Stand (10 mal pro Sekunde), `ev` Gegenstände und Treffer.
 - Jedes Handy rechnet nur Autos mit `k.mine`. Computerfahrer und Verschwundene rechnet `driver()`. Fremde Autos laufen über `follow()`.
 - Ob ein Treffer zählt, entscheidet das Handy des Getroffenen.
@@ -22,3 +22,9 @@
 ## Aufzeichnung der Rennen
 - Ein Eintrag je Rennen und Mensch (`rec…`), erst auf dem Handy (`rallye_queue`), dann nach `rallye/races/ID`. Niemand kann Einträge lesen oder ändern, bis Bestenliste und Auswertung gebaut sind.
 - Bei neuen Feldern `VER` hochzählen und die Obergrenze von 4000 Zeichen beachten.
+
+## Profil (gemeinsam mit Dreikampf)
+- `profil` liest `players`, `results`, `solo`, `alias`, `pins`, `profiles`, `config/founder` und schreibt nur `players` (Name, `seen`), `pins` und `alias`, immer in der Form, die Dreikampf schreibt. Nie einen vorhandenen `players`-Eintrag mit `set` überschreiben (laufendes Quiz).
+- Richtung beim Zusammenführen wie `mergeDir` in Dreikampf: Ziel ist das zuletzt benutzte Profil. Ändert sich das dort, hier nachziehen.
+- Rennen tragen `pk`, einen Prüfwert der Kennung, nie die Kennung selbst. Beim Auswerten `alias` (Kennungen in Prüfwerte umrechnen) und Einträge mit `typ:'link'` (`von` gehört zu `zu`) beachten. Ganz frühe Einträge haben kein `pk`, nur `u`.
+- `DK` ordnet die Kennungen aus Dreikampf den Listen hier zu (gleiche Reihenfolge). Neue Sachen in beiden Listen ergänzen.

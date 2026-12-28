@@ -44,6 +44,7 @@ h1{margin:0;font-size:clamp(34px,10.6vw,56px);line-height:.95;letter-spacing:-.0
 .sheet{background:var(--paper);border-radius:28px 28px 0 0;padding:20px 20px max(20px,env(safe-area-inset-bottom));width:100%;max-width:520px;margin:0 auto}
 body.dark h1,body[data-mood=abend]:not(.set) h1{color:var(--paper);text-shadow:0 2px 0 rgba(31,45,51,.45)}
 #menu #hint{margin:auto auto 12px;pointer-events:none;background:var(--ink);color:#fff;border-radius:14px;padding:6px 14px;font-size:15px}
+#me{pointer-events:auto;display:flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;padding:0 16px 0 6px;border:0;border-radius:22px;background:var(--paper);color:var(--ink);font:700 16px "Familjen Grotesk",system-ui,sans-serif;max-width:220px}#me[hidden]{display:none}#me i{width:32px;height:32px;border-radius:50%;background:var(--mist) center/cover;flex:none}#me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tools{display:grid;grid-template-columns:48px 48px;gap:8px;flex:none}
 #sky{grid-column:2}
 .strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -20px 2px;padding:6px 20px}
@@ -74,7 +75,7 @@ body.dark h1,body[data-mood=abend]:not(.set) h1{color:var(--paper);text-shadow:0
 .how b{display:block;font-size:15px}
 </style>
 <section id="menu">
-  <header><h1>Dreikampf Rallye</h1><span class="tools"><button class="round" id="ask" aria-label="So geht das Spiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M8 8.500a4 4 0 1 1 5.600 3.600c-1.200.6-1.600 1.300-1.600 2.700"/><path d="M12 19v.1"/></svg></button><button class="round" id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button><button class="round" id="dice" aria-label="Zufälliges Outfit"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="currentColor"><circle cx="8" cy="8" r="1.700"/><circle cx="16" cy="8" r="1.700"/><circle cx="12" cy="12" r="1.700"/><circle cx="8" cy="16" r="1.700"/><circle cx="16" cy="16" r="1.700"/></g></svg></button><button class="round" id="sky"></button></span></header>
+  <header><div><h1>Dreikampf Rallye</h1><button id="me" hidden><i></i><span></span></button></div><span class="tools"><button class="round" id="ask" aria-label="So geht das Spiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M8 8.500a4 4 0 1 1 5.600 3.600c-1.200.6-1.600 1.300-1.600 2.700"/><path d="M12 19v.1"/></svg></button><button class="round" id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button><button class="round" id="dice" aria-label="Zufälliges Outfit"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="currentColor"><circle cx="8" cy="8" r="1.700"/><circle cx="16" cy="8" r="1.700"/><circle cx="12" cy="12" r="1.700"/><circle cx="8" cy="16" r="1.700"/><circle cx="16" cy="16" r="1.700"/></g></svg></button><button class="round" id="sky"></button></span></header>
   <p id="hint">Mit dem Finger drehen</p>
   <div class="sheet">
     <div id="tabs" role="tablist"></div>
@@ -133,11 +134,12 @@ input[type=checkbox]::after{content:"";position:absolute;left:4px;top:4px;width:
 input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked::after{left:28px}
 #set .go{margin-top:12px}
 #rank img{width:34px;height:34px;border-radius:50%;display:block}
-#room .field{display:block;font-size:15px;margin-bottom:12px}#room input[type=text]{display:block;width:100%;height:50px;margin-top:4px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:700 18px "Familjen Grotesk",system-ui,sans-serif;padding:0 14px;-webkit-user-select:text;user-select:text}
+.sheet .field{display:block;font-size:15px;margin-bottom:12px}.sheet input[type=text],.sheet input[type=tel]{display:block;width:100%;height:50px;margin-top:4px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:700 18px "Familjen Grotesk",system-ui,sans-serif;padding:0 14px;-webkit-user-select:text;user-select:text}
 .join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end;margin-top:18px}.join .field{margin:0!important}#code{text-transform:uppercase}.join button{height:50px;margin:0}
 .codebar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.codebar b{font-size:28px}.codebar .alt{width:auto;padding:0 20px;margin:0;background:var(--sun)}
 #folk{list-style:none;margin:0 0 8px;padding:0}#folk li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:2px solid var(--line)}#folk img{width:48px;height:48px;border-radius:50%;display:block}#folk b,#folk small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#folk small{font-size:14px}#folk .free{min-height:48px;color:#5f6d6c}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}#wait,#neterr,#endwait{margin:0 0 10px}#neterr:empty,#wait:empty{display:none}#neterr{color:var(--red);font-weight:700;margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}#wait,#neterr,#endwait{margin:0 0 10px}#neterr:empty,#wait:empty,#proferr:empty{display:none}#proferr{color:var(--red);font-weight:700;margin:10px 0 0}#profbox p{margin:0 0 12px}#profbox button:disabled{opacity:.45}#profbox .pin{letter-spacing:8px;text-align:center}#profbox .link{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--ink);font:500 16px "Familjen Grotesk",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}.pick{list-style:none;margin:0 0 12px;padding:0;max-height:46vh;overflow:auto}.pick button{display:block;width:100%;text-align:left;border:0;border-top:2px solid var(--line);background:none;color:var(--ink);font:700 17px "Familjen Grotesk",system-ui,sans-serif;padding:10px 8px}.pick small{display:block;font-weight:500;font-size:14px}.pick [aria-pressed=true]{background:var(--sun);border-radius:12px}
+#neterr{color:var(--red);font-weight:700;margin-top:10px}
 #rank small{display:block;font-size:13px;font-weight:500;line-height:1.1}
 #rank{list-style:none;margin:0 0 16px;padding:0}
 #rank li{display:grid;grid-template-columns:26px 36px 1fr auto;align-items:center;gap:8px;padding:5px 10px;border-top:2px solid var(--line);font-variant-numeric:tabular-nums}
@@ -161,10 +163,13 @@ input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked:
   <div class="sheet"><h2>So geht’s</h2><ul class="how"><li><b>Ziehen</b>lenkt, in Kurven halten driftet</li><li><b>Im Drift</b>links, rechts: enger oder weiter</li><li><b>Loslassen</b>zündet den Drift-Turbo</li><li><b>Antippen</b>setzt den Gegenstand ein</li><li><b>Start-Turbo</b>vor „Los!“ halten, Ziel ist Gelb</li><li><b>Windschatten</b>dicht hinterherfahren gibt Schub</li><li><b>Pakete</b>bringen Gegenstände</li></ul>
     <button class="go" id="gotit">Verstanden</button></div>
 </section>
+<section class="over" id="prof" hidden role="dialog" aria-label="Profil">
+  <div class="sheet"><h2 id="proftitle">Profil</h2><div id="profbox"></div><p id="proferr" role="status"></p><button class="alt" id="profclose">Zurück</button></div>
+</section>
 <section class="over" id="room" hidden role="dialog" aria-label="Mit Freunden fahren">
   <div class="sheet"><h2 id="roomtitle">Mit Freunden fahren</h2>
     <div id="joinbox">
-      <label class="field">Dein Name<input id="nick" type="text" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false"></label>
+      <label class="field" id="nickbox">Dein Name<input id="nick" type="text" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false"></label>
       <button class="go" id="mkroom">Neuen Raum eröffnen</button>
       <div class="join"><label class="field">Oder Code eingeben<input id="code" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="alt" id="join">Beitreten</button></div>
     </div>
@@ -916,7 +921,7 @@ const giveItem=k=>{const r=rankOf(k),L=LUCK[r===1?0:r<=3?1:2];let x=random()*Obj
 
 /* ---------- Aufzeichnung: ein Eintrag je Rennen und Mensch, für Rekorde und Auswertung ----------
    Wird erst auf dem Handy gesammelt (rallye_queue) und dann übertragen. Nur auf der Webseite, nicht im Claude-Artefakt. */
-const VER='2026-12-28.1',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
+const VER='2026-12-28.2',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const r2=x=>Math.round(x*100)/100,rid=()=>Array.from({length:20},()=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789'[floor(random()*60)]||'x').join('');
 const note=(k,w)=>{if(!rec||rec.fertig||rec.x.ziel)return;if(w===undefined){rec[k]=(rec[k]||0)+1;return}const o=rec[k]=rec[k]||{};o[w]=(o[w]||0)+1};
@@ -1125,7 +1130,7 @@ const show=(id,on)=>$(id).hidden=!on;
 const TABS=[['who','Tier','who',CAST],['cars','Auto','car',GARAGE],['hats','Hut','hat',HATS],['gls','Brille','gl',GLASSES],['necks','Hals','neck',NECKS],['flags','Flagge','flag',FLAGS],['trails','Spur','trail',TRAILS],['paints','Lack','paint',LACKS],['scenes','Kulisse','scene',SCENES],['cheers','Jubel','cheer',CHEERS],['titles','Titel','title',TITLES]];
 const KEYS=Object.fromEntries(TABS.map(t=>[t[0],t[2]])),LISTS=Object.fromEntries(TABS.map(t=>[t[0],t[3]]));
 const pick=(id,v)=>{if(id)S[KEYS[id]]=v;save();const t=S.tab,own=t==='who'||t==='cars';$('name').textContent=own?CAST[S.who].name+' '+GARAGE[S.car].n:LISTS[t][S[KEYS[t]]].n;$('trait').textContent=own?CAST[S.who].trait:{trails:'Erscheint beim Driften',scenes:'Hintergrund deiner Startseite',cheers:'Läuft, wenn du ins Ziel kommst',titles:'Steht in der Rangliste bei dir',flags:'Weht am Heck deines Autos'}[t]||'Nur Aussehen, kein Vorteil im Rennen';
-  for(const[k]of TABS)[...$(k).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S[KEYS[k]]));if(!live())stage();if(net)net.wear();if(id==='cheers'){audio();cheer(v||5)}else jubel=null};
+  for(const[k]of TABS)[...$(k).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S[KEYS[k]]));if(!live())stage();if(net)net.wear();if(id==='who')profil.chip();if(id==='cheers'){audio();cheer(v||5)}else jubel=null};
 const reveal=()=>{for(const[p,b]of[[$(S.tab),$(S.tab).children[S[KEYS[S.tab]]]],[$('tabs'),$('tab-'+S.tab)]])p.scrollLeft=b.offsetLeft-p.offsetLeft-p.clientWidth/2+b.offsetWidth/2};
 const VIEW={hats:['hat',[27,[1.6,1.5,5.4],[0,.5,0]]],gls:['gl',[15,[.9,.35,4.6],[0,-.03,0]]],necks:['neck',[17,[.8,1.7,4.6],[0,.13,0]]]};
 const fill=id=>{$(id).innerHTML=LISTS[id].map((c,i)=>`<button id="${id}-${i}" aria-label="${c.name||c.n}">${face(id,c)}</button>`).join('');[...$(id).children].forEach((b,i)=>b.onclick=()=>pick(id,i))};
@@ -1168,14 +1173,111 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();rec
 /* ---------- Mehrspieler über Firebase Realtime Database ---------- */
 const FB={apiKey:'AIzaSyDIfUg-nA3cpvNb7M0wQDweZOyP8c4oU7o',authDomain:'dreikampf.firebaseapp.com',projectId:'dreikampf',appId:'1:935345118817:web:f47952457635a074bb1420',databaseURL:'https://dreikampf-default-rtdb.europe-west1.firebasedatabase.app'};
 const SDK='https://www.gstatic.com/firebasejs/10.12.2/firebase-',MAXP=3;
+const cloud=(()=>{
+  const got={},load=u=>got[u]=got[u]||new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete got[u];no(new Error('laden'))};document.head.append(s)});
+  let user=null;
+  /* Anmeldung ohne Konto; auf github.io ist das dieselbe wie in Dreikampf */
+  const sign=()=>user=user||(async()=>{if(!window.firebase)await load(SDK+'app-compat.js');if(!firebase.auth)await load(SDK+'auth-compat.js');if(!firebase.apps.length)firebase.initializeApp(FB);
+      const au=firebase.auth();let u=await new Promise(res=>{const f=au.onAuthStateChanged(x=>{f();res(x)})});if(!u)u=(await au.signInAnonymously()).user;return u.uid})().catch(e=>{user=null;throw e});
+  const rt=async()=>{await sign();if(!firebase.database)await load(SDK+'database-compat.js');return firebase.database()};
+  let store=null;const fs=async()=>{await sign();if(!firebase.firestore)await load(SDK+'firestore-compat.js');if(!store){store=firebase.firestore();try{store.settings({experimentalAutoDetectLongPolling:true,ignoreUndefinedProperties:true})}catch(e){}}return store};
+  return{sign,rt,fs}})();
+
+/* ---------- Profil: dasselbe wie in Dreikampf ----------
+   Kennung = dk_id (setzt Dreikampf) oder die anonyme Anmeldung; Dreikampf nimmt auf diesem Gerät dieselbe. In der Datenbank von Dreikampf werden nur
+   players (Name), pins und alias (Zusammenführung) beschrieben, immer in der Form, die Dreikampf selbst schreibt. Die Kennung ist ein Zugangscode:
+   nie anzeigen, nie in Rennen speichern. Rennen tragen nur einen Prüfwert davon (key). */
+const profil=(()=>{
+  const ID=/^[A-Za-z0-9_-]{10,40}$/,get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const num=x=>typeof x==='number'&&isFinite(x)?x:0,nrm=n=>String(n||'').trim().toLowerCase(),cut=n=>String(n||'').replace(/[|]/g,' ').trim().slice(0,14);
+  let me0=Object.assign({pid:'',eff:'',name:'',has:false,boss:false},lsGet('rallye_profil',{})),all=null,allAt=0,view0='',tmp={},fails=0,wait=0;
+  /* wie in Dreikampf: Prüfwert der PIN */
+  const pinHash=(u,p)=>{let x=5381;for(const c of u+':'+p+':dk')x=((x*33)^c.charCodeAt(0))>>>0;return x.toString(36)};
+  const hash=async id=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rallye:'+id)))].slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const pid=async()=>{const u=await cloud.sign(),k=get('dk_id');return k&&ID.test(k)?k:u};
+  const follow0=(A,u)=>{let n=0;while(A[u]&&n++<5)u=A[u];return u};
+  const keep=o=>{Object.assign(me0,o);lsSet('rallye_profil',me0);if(me0.has&&me0.name){S.nick=me0.name;save()}chip()};
+  /* Beim Öffnen: Name und Zusammenführung nachsehen (wenige Abfragen) */
+  let ready=null;const refresh=(neu)=>ready=(!neu&&ready)||(async()=>{const p=await pid(),fs=await cloud.fs();let eff=p,n=0;for(;n<5;n++){const a=(await fs.doc('alias/'+eff).get()).data(),t=a&&typeof a.to==='string'?a.to:'';if(!t)break;eff=t}
+      const[d,f]=await Promise.all([fs.doc('players/'+eff).get(),fs.doc('config/founder').get()]),x=d.data(),name=x&&typeof x.name==='string'?cut(x.name):'';keep({pid:p,eff,name,has:!!name,boss:!!(f.data()&&f.data().u===p)});return me0})().catch(e=>{ready=null;throw e});
+  const loadAll=async neu=>{if(all&&!neu&&Date.now()-allAt<60000)return all;const fs=await cloud.fs(),[p,r,s,a]=await Promise.all(['players','results','solo','alias'].map(c=>fs.collection(c).get()));const P0={},A={},M={};
+    p.docs.forEach(d=>P0[d.id]=d.data()||{});a.docs.forEach(d=>{const t=(d.data()||{}).to;if(typeof t==='string'&&t)A[d.id]=t});
+    const add=(u,n,at,k)=>{if(typeof u!=='string'||!u||/^bot_/.test(u))return;const x=M[u]=M[u]||{u,n:'',g:0,s:0,last:0};if(typeof n==='string'&&n)x.n=n;x[k]++;x.last=max(x.last,num(at))};
+    r.docs.forEach(d=>{const g=d.data()||{};(Array.isArray(g.players)?g.players:[]).forEach(q=>q&&add(q.u,q.name,g.at,'g'))});s.docs.forEach(d=>{const g=d.data()||{};(Array.isArray(g.players)?g.players:[]).forEach(q=>q&&add(q.u,q.name,g.at,'s'))});
+    for(const u in P0){const x=M[u]=M[u]||{u,n:'',g:0,s:0,last:0};if(!x.n)x.n=P0[u].name||'';x.jetzt=P0[u].name||x.n;x.last=max(x.last,num(P0[u].seen))}
+    all={P0,A,M};allAt=Date.now();return all};
+  const OLD=/^u_[A-Za-z0-9]{22}$/; /* Einträge aus der allerersten Version, dürfen nie Ziel sein */
+  const byName=(D,n)=>Object.values(D.M).filter(x=>x.u!==me0.eff&&!D.A[x.u]&&!OLD.test(x.u)&&(nrm(x.n)===nrm(n)||nrm(x.jetzt)===nrm(n))).sort((a,b)=>b.last-a.last)[0]||null;
+  /* Richtung wie in Dreikampf: Ziel ist das zuletzt benutzte Profil */
+  const richtung=(D,a,b)=>{const l=u=>(D.M[u]&&D.M[u].last)||0;if(OLD.test(b)&&!OLD.test(a))return[b,a];if(OLD.test(a)&&!OLD.test(b))return[a,b];return l(a)>l(b)?[b,a]:[a,b]};
+  const merge=async(a,b)=>{const fs=await cloud.fs(),D=await loadAll(1);a=follow0(D.A,a);b=follow0(D.A,b);if(a===b)return b;const[from,to]=richtung(D,a,b),at=Date.now();
+    await fs.doc('alias/'+from).set({to,at});for(const x in D.A)if(D.A[x]===from)await fs.doc('alias/'+x).set({to,at}); /* Ketten auflösen */
+    if(D.P0[to])await fs.doc('players/'+to).update({seen:at});all=null;return to};
+  const wechsel=async(u,n)=>{put('dk_id',u);if(n)put('dk_name',n);all=null;await refresh(1)};
+  const zahl=()=>lsGet('rallye_zahl',{}),offen=()=>lsGet('rallye_queue',[]).length;
+  const eigene=async()=>(zahl()[await hash(me0.eff||await pid())]||0)+offen();
+
+  /* ---------- Anzeige ---------- */
+  const chip=()=>{const b=$('me');b.hidden=!online;b.querySelector('span').textContent=me0.has?me0.name:'Gast, Profil anlegen';b.querySelector('i').style.backgroundImage=`url("${CAST[S.who].pic}")`;b.setAttribute('aria-label',me0.has?'Profil von '+me0.name:'Du fährst als Gast. Profil anlegen')};
+  const err=t=>$('proferr').textContent=t||'',val=id=>$(id)?$(id).value.trim():'';
+  const FEHL=e=>/permission|insufficient/i.test(e.code+' '+e.message)?'Die Datenbank lehnt das ab. Schick Basti einen Screenshot.':'Keine Verbindung. Bitte Internet prüfen und noch einmal versuchen.';
+  const B=(id,t,c='alt')=>`<button class="${c}" id="${id}">${t}</button>`,pinIn=(id,l)=>`<label class="field">${l}<input class="pin" id="${id}" type="tel" inputmode="numeric" maxlength="4" autocomplete="off"></label>`;
+  let busy=false;const tu=(id,f)=>{const b=$(id);if(b)b.onclick=async()=>{if(busy)return;busy=true;err('');b.disabled=true;const t=b.textContent;b.textContent='Moment …';try{await f()}catch(e){console.warn(e);err(FEHL(e))}busy=false;if(b.isConnected){b.disabled=false;b.textContent=t}}};
+  const setze=(t,h)=>{$('proftitle').textContent=t;$('profbox').innerHTML=h;err('');$('prof').querySelector('.sheet').scrollTop=0};
+  const V={
+    start(){if(me0.has)return V.mein();setze('Du fährst als Gast',`<p>Mit Profil gehören dir deine Rennen. Es gilt für Rallye und Dreikampf.</p>${B('p-hol','Ich habe schon ein Dreikampf-Profil','go')}${B('p-neu','Neues Profil anlegen')}`);$('p-hol').onclick=()=>V.holen();$('p-neu').onclick=()=>V.neu()},
+    neu(){setze('Neues Profil',`<label class="field">Dein Name<input id="p-name" type="text" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" value="${esc(tmp.n||S.nick||'')}"></label>${pinIn('p-pin','PIN aus vier Ziffern, damit holst du dein Profil auf andere Geräte')}${B('p-ok','Profil anlegen','go')}${B('p-weg','Doch ein vorhandenes holen','link')}`);
+      $('p-weg').onclick=()=>V.holen();tu('p-ok',async()=>{const n=cut(val('p-name')),p=val('p-pin');if(!n)return err('Bitte gib deinen Namen ein.');if(!/^\d{4}$/.test(p))return err('Die PIN braucht genau vier Ziffern.');
+        await refresh();const D=await loadAll(),x=tmp.neu===nrm(n)?null:byName(D,n);if(x){tmp.n=n;return V.gibts(n)}await anlegen(n,p);V.mein('Dein Profil ist angelegt. Es gilt ab sofort auch in Dreikampf.')})},
+    gibts(n){setze('„'+n+'“ gibt es schon',`<p>Bist du das? Dann hol dir dein Profil mit deiner PIN. Sonst wähle besser einen anderen Namen, damit man euch in der Bestenliste unterscheiden kann.</p>${B('p-a','Das bin ich','go')}${B('p-b','Anderen Namen wählen')}${B('p-c','Ich bin jemand anderes, Name behalten','link')}`);$('p-a').onclick=()=>V.holen(n);$('p-b').onclick=()=>{tmp.n='';V.neu()};$('p-c').onclick=()=>{tmp.neu=nrm(n);V.neu()}},
+    holen(n){setze('Profil holen',`<label class="field">Dein Name in Dreikampf<input id="p-name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(n||'')}"></label>${pinIn('p-pin','Deine PIN')}${B('p-ok','Mein Profil holen','go')}${B('p-code','Mit Code statt PIN','link')}`);
+      $('p-code').onclick=()=>V.code();tu('p-ok',async()=>{const m=val('p-name'),p=val('p-pin');if(!m)return err('Bitte gib deinen Namen ein.');if(!/^\d{4}$/.test(p))return err('Die PIN braucht genau vier Ziffern.');if(Date.now()<wait)return err('Zu viele Versuche. Bitte warte eine Minute.');
+        await refresh();const D=await loadAll(),x=byName(D,m);if(!x)return err(nrm(me0.name)===nrm(m)&&me0.has?'Das ist schon dein Profil auf diesem Gerät.':'Dieses Profil gibt es nicht. Achte auf die gleiche Schreibweise wie in Dreikampf.');
+        const h=(await(await cloud.fs()).doc('pins/'+x.u).get()).data();if(!h||!h.h)return err('Dieses Profil hat noch keine PIN. Leg sie in Dreikampf fest (Menü, „PIN“) oder nimm den Code.');
+        if(h.h!==pinHash(x.u,p)){if(++fails>=5){fails=0;wait=Date.now()+60000}return err('Die PIN stimmt nicht.')}fails=0;await nehmen(x)})},
+    code(){setze('Profil mit Code holen',`<p>Den Code findest du in Dreikampf auf dem anderen Gerät: Menü, dann „Code“.</p><label class="field">Code<input id="p-cd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>${B('p-ok','Profil suchen','go')}${B('p-weg','Doch mit PIN','link')}`);$('p-weg').onclick=()=>V.holen();
+      tu('p-ok',async()=>{const c=val('p-cd');if(!ID.test(c))return err('Das ist kein gültiger Code.');await refresh();const D=await loadAll(),u=follow0(D.A,c);if(u===me0.eff)return err('Das ist schon dein Profil auf diesem Gerät.');const x=D.M[u];if(!x)return err('Zu diesem Code gibt es kein Profil. Hast du ihn vollständig eingefügt?');await nehmen(x)})},
+    /* Auf dem Gerät gibt es schon etwas Eigenes: Gast-Rennen oder ein zweites Profil */
+    frage(x,q){const n=esc(x.jetzt||x.n);setze('Profil „'+(x.jetzt||x.n)+'“',q.voll?`<p>Auf diesem Gerät ist gerade das Profil „${esc(me0.name)}“ aktiv${q.spiele?' ('+q.spiele+' Quiz-Spiele)':''}. Gehören beide dir?</p>${B('p-w','Nur zu „'+n+'“ wechseln','go')}${B('p-z','Beide sind meine, zusammenführen')}`
+        :`<p>Du bist auf diesem Gerät schon ${q.rennen===1?'ein Rennen':q.rennen+' Rennen'} als Gast gefahren. ${q.rennen===1?'Soll es':'Sollen sie'} zu „${n}“ dazukommen?</p>${B('p-z','Ja, mitnehmen','go')}${B('p-w','Nein, das war jemand anderes')}`);
+      let sicher=!q.voll;tu('p-w',async()=>{if(!q.voll)lsSet('rallye_queue',lsGet('rallye_queue',[]).map(o=>o.pk?o:{...o,pk:q.key}));await wechsel(x.u,x.jetzt||x.n);V.mein('Willkommen zurück, '+me0.name+'.')});
+      const z=$('p-z');tu('p-z',async()=>{if(!sicher){sicher=true;setTimeout(()=>{z.textContent='Sicher? Noch einmal tippen'},0);return}let to=x.u;const D0=await loadAll(1);
+        if(D0.M[me0.eff])to=await merge(me0.eff,x.u);else{const zu=await hash(x.u);lsSet('rallye_queue',[...lsGet('rallye_queue',[]).map(o=>o.pk?o:{...o,pk:zu}),{id:rid(),typ:'link',at:Date.now(),von:q.key,zu,pk:zu}])} /* reiner Gast: steht nicht in Dreikampf, nur seine Rennen werden verknüpft */
+        const D=await loadAll(1),y=D.M[to]||x;await wechsel(to,y.jetzt||y.n);setTimeout(()=>room.flush(),500);V.mein(q.voll?'Beide Profile sind jetzt eins, auch in Dreikampf.':'Willkommen zurück, '+me0.name+'. Deine Gast-Rennen gehören jetzt dazu.')})},
+    mein(info){const n=me0.name;setze(n,`${info?'<p><b>'+esc(info)+'</b></p>':''}<p>Dein Profil gilt für Rallye und Dreikampf.</p>${B('p-look','Look aus Dreikampf übernehmen')}${B('p-pin2','PIN festlegen oder ändern')}${B('p-cp','Code für ein anderes Gerät kopieren')}${B('p-um','Namen ändern')}${B('p-an','Anderes Profil holen')}${me0.boss?B('p-zu','Profile zusammenführen'):''}`);
+      $('p-pin2').onclick=()=>V.pin();$('p-um').onclick=()=>V.name();$('p-an').onclick=()=>V.holen();if(me0.boss)$('p-zu').onclick=()=>V.liste();
+      tu('p-look',async()=>{const d=(await(await cloud.fs()).doc('profiles/'+me0.eff).get()).data();const k=d?look(d):0;err(k?'':'In Dreikampf ist noch nichts gespeichert, das es hier gibt.');if(k)V.mein('Übernommen. Was es hier nicht gibt, bleibt weg.')});
+      tu('p-cp',async()=>{try{await navigator.clipboard.writeText(me0.eff);setTimeout(()=>{if($('p-cp'))$('p-cp').textContent='Kopiert. Nicht weitergeben!'},0)}catch(e){err('Kopieren geht hier nicht. Nimm Name und PIN.')}})},
+    pin(){setze('PIN festlegen',`<p>Mit Name und PIN holst du dein Profil auf andere Geräte, in beiden Spielen.</p>${pinIn('p-pin','Vier Ziffern')}${B('p-ok','PIN speichern','go')}`);tu('p-ok',async()=>{const p=val('p-pin');if(!/^\d{4}$/.test(p))return err('Die PIN braucht genau vier Ziffern.');await(await cloud.fs()).doc('pins/'+me0.eff).set({h:pinHash(me0.eff,p),at:Date.now()});V.mein('PIN gespeichert. Merk sie dir gut.')})},
+    name(){setze('Namen ändern',`<label class="field">Dein Name<input id="p-name" type="text" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" value="${esc(me0.name)}"></label>${B('p-ok','Speichern','go')}`);tu('p-ok',async()=>{const n=cut(val('p-name'));if(!n)return err('Bitte gib deinen Namen ein.');if(nrm(n)!==nrm(me0.name)&&byName(await loadAll(),n))return err('Diesen Namen hat schon jemand.');await(await cloud.fs()).doc('players/'+me0.eff).update({name:n,seen:Date.now()});put('dk_name',n);all=null;keep({name:n});V.mein('Gespeichert, auch in Dreikampf.')})},
+    /* nur für den Gründer, wie in Dreikampf */
+    async liste(info){setze('Profile zusammenführen','<p>Lade Profile …</p>');const D=await loadAll(1).catch(e=>{err(FEHL(e));return null});if(!D)return;const d=t=>t?new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'}):'nie';let W=[],sicher=false;
+      const L=Object.values(D.M).filter(x=>!D.A[x.u]&&(x.n||x.jetzt)).sort((a,b)=>String(a.jetzt||a.n).localeCompare(String(b.jetzt||b.n))||b.last-a.last),al=Object.keys(D.A),nam=u=>esc((D.M[u]&&(D.M[u].jetzt||D.M[u].n))||'?');
+      setze('Profile zusammenführen',`${info?'<p><b>'+info+'</b></p>':''}<p>Tippe zwei Profile an, die derselben Person gehören. Alles landet beim zuletzt benutzten.</p><ul class="pick">${L.map((x,i)=>`<li><button data-i="${i}" aria-pressed="false">${esc(x.jetzt||x.n)}${x.u===me0.eff?' (du)':''}<small>${x.g} Quiz-Spiele${x.s?', '+x.s+' solo':''}, zuletzt ${d(x.last)}, Code …${esc(x.u.slice(-4))}</small></button></li>`).join('')}</ul>${B('p-ok','Zusammenführen','go')}${al.length?`<p style="margin-top:22px"><b>Schon zusammengeführt</b></p><ul class="pick">${al.map((u,i)=>`<li><button data-z="${i}">${nam(u)} zu ${nam(D.A[u])}<small>Code …${esc(u.slice(-4))} zu …${esc(D.A[u].slice(-4))}. Zum Trennen zweimal tippen</small></button></li>`).join('')}</ul>`:''}`);
+      const ok=$('p-ok');ok.disabled=true;$('profbox').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;W=W.includes(i)?W.filter(q=>q!==i):[...W,i].slice(-2);sicher=false;ok.textContent='Zusammenführen';$('profbox').querySelectorAll('[data-i]').forEach(q=>q.setAttribute('aria-pressed',W.includes(+q.dataset.i)));ok.disabled=W.length!==2});
+      tu('p-ok',async()=>{if(!sicher){sicher=true;setTimeout(()=>ok.textContent='Sicher? Noch einmal tippen',0);return}const[a,b]=W.map(i=>L[i]);await merge(a.u,b.u);await refresh(1);await V.liste(nam(a.u)+' und '+nam(b.u)+' sind jetzt eins, auch in Dreikampf.')});
+      $('profbox').querySelectorAll('[data-z]').forEach(b=>{let s0=0;b.onclick=async()=>{if(!s0){s0=1;b.querySelector('small').textContent='Wirklich trennen? Noch einmal tippen';return}try{await(await cloud.fs()).doc('alias/'+al[+b.dataset.z]).set({to:'',at:Date.now()});await refresh(1);await V.liste('Wieder getrennt.')}catch(e){err(FEHL(e))}}})}
+  };
+  /* Form wie in Dreikampf; ein laufendes Quiz wird nicht angefasst, es ändert sich höchstens der Name */
+  const anlegen=async(n,p)=>{const fs=await cloud.fs(),u=me0.eff,q=fs.doc('players/'+u),x=await q.get(),t=Date.now();if(x.exists)await q.update({name:n,seen:t});else await q.set({name:n,g:'',t,seen:t,ans:{}});
+    await fs.doc('pins/'+u).set({h:pinHash(u,p),at:t});put('dk_id',u);put('dk_name',n);all=null;await refresh(1);tmp={}};
+  const nehmen=async x=>{const D=await loadAll(),ich=D.M[me0.eff],spiele=ich?ich.g+ich.s:0,rennen=await eigene(),voll=me0.has||spiele>0;if(!voll&&!rennen){await wechsel(x.u,x.jetzt||x.n);return V.mein('Willkommen zurück, '+me0.name+'.')}V.frage(x,{voll,spiele,rennen,key:await hash(me0.eff)})};
+  /* Look: Kennungen aus Dreikampf in der Reihenfolge der Listen hier */
+  const DK={hat:' kkrone wikinger party zylinder propeller cowboy pirat zauber seppl doktor alu halo lorbeer schlafmuetze nikolaus rentier cap koch blumen sombrero buecher',gl:' nerd sonne monokel brille3d laser herz runde klappe ski stern bart goldrand roentgen',neck:' schal fliege medaille kette fanschal krawatte perlen lei orden schaerpe meisterschale lichterkette',
+    flag:' stift mass buch rechner mikro zepter pokal fernglas dart kugel chips laterne brezn ball pizza kaffee lupe schirm rose handy buzzer blitz joystick xkugel gklee',trail:' flammen sterne herzen konfetti wolke gluehbirnen fragezeichen pixel schneefall',paint:' fr_gold fr_chrom fr_galaxie fr_bunt fr_neon fr_eis fr_feuer fr_pink fr_wiesn fr_kreide fr_marmor fr_allround fr_team',
+    scene:' biergarten alpen strand wiesn arena mond wasser dschungel abend schnee disco lesesaal sternwarte kegelbahn xmarkt robo stammtisch',cheer:' herzregen breznregen geldregen phxsturm kanone bier feuerwerk goldregen schneegestoeber schneeball roboregen applaus',title:' t_brezn t_hand t_merk t_blitz t_punkt t_tipp t_joker t_under t_stamm t_serie t_lex t_boss t_adler t_glueck t_wolf t_gejagt t_finger t_ur t_monat t_legende t_gott2 t_einrichtung t_abraeumer t_phoenix t_einzel t_maschine t_party t_rudel',car:'ente kaefer kroete elefant katze igel drache papagei maus geist eule hamster'};
+  const SLOT={hat:'hat',gl:'gl',neck:'neck',flag:'hand',trail:'fx',paint:'frame',scene:'bg',cheer:'cheer',title:'title',car:'pet'};
+  const look=d=>{const e=d.eq&&typeof d.eq==='object'?d.eq:{};let n=0;const f=CAST.findIndex(c=>c.id===d.fig);if(f>=0){S.who=f;n++}for(const k in SLOT){const w=e[SLOT[k]];if(w==='none'&&k!=='car'){S[k]=0;continue}const i=typeof w==='string'?DK[k].split(' ').indexOf(w):-1;if(i>=0&&(k==='car'||i>0)){S[k]=i;n++}}if(n)pick();return n};
+  const open=async()=>{tmp={};V.start();show('prof',1);try{const h=me0.has,n=me0.name;await refresh();if(me0.has!==h||me0.name!==n)V.start()}catch(e){console.warn(e);err(FEHL(e))}};
+  $('me').onclick=open;$('profclose').onclick=()=>show('prof',0);
+  /* Kennzeichen für Rennen: zusammengeführte Profile zählen als eins */
+  const marke=async()=>{try{await refresh()}catch(e){if(!me0.eff)me0.eff=await pid()}return{pk:await hash(me0.eff||await pid()),gast:me0.has?0:1,name:me0.has?me0.name:S.nick||''}};
+  const boot=()=>{chip();if(online)setTimeout(()=>{if(mode==='menu')refresh().catch(()=>{})},2500)};
+  return{open,boot,refresh,marke,chip,DK,get ich(){return me0},V}})();
 const room=(()=>{
   let db=null,uid=null,off=0,root=null,subs=[],wearT=0,hostGone=0;
   const err=t=>$('neterr').textContent=t||'',now=()=>Date.now()+off,int=(v,n)=>{v=Math.trunc(+v);return v>=0&&v<n?v:0};
-  const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('laden'));document.head.append(s)});
-  /* Anmeldung ohne Konto; auf github.io ist das dieselbe wie in Dreikampf */
-  const connect=async()=>{if(db)return;if(!window.firebase)await load(SDK+'app-compat.js');if(!firebase.auth)await load(SDK+'auth-compat.js');if(!firebase.database)await load(SDK+'database-compat.js');
-    if(!firebase.apps.length)firebase.initializeApp(FB);const au=firebase.auth();let u=await new Promise(res=>{const f=au.onAuthStateChanged(x=>{f();res(x)})});if(!u)u=(await au.signInAnonymously()).user;uid=u.uid;
-    const d=firebase.database();d.ref('.info/serverTimeOffset').on('value',s=>off=s.val()||0);
+  const connect=async()=>{if(db)return;uid=await cloud.sign();const d=await cloud.rt();d.ref('.info/serverTimeOffset').on('value',s=>off=s.val()||0);
     await new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('verbindung')),12000);const c=d.ref('.info/connected');const f=s=>{if(s.val()){clearTimeout(t);c.off('value',f);ok()}};c.on('value',f)});db=d};
   const card=()=>[S.nick,S.who,S.car,S.title,...LOOK.map(q=>S[q]),net&&net.out||''].map((v,i)=>i?v:String(v).replace(/[|]/g,' ')).join('|');
   const read=t=>{const a=String(t).split('|');return{name:(a[0]||'Gast').slice(0,14),c:int(a[1],CAST.length),a:int(a[2],GARAGE.length),ti:int(a[3],TITLES.length),l:[HATS,TRAILS,LACKS,GLASSES,NECKS,FLAGS].map((L,i)=>int(a[4+i],L.length)),out:a[10]||''}};
@@ -1240,15 +1342,15 @@ const room=(()=>{
     const ids=Object.keys(net.players),h=net.host,running=!!(net.seen&&net.meta&&net.meta.t>now()-24e4&&!live()&&ids.some(u=>u!==uid&&net.players[u].out!==net.seen));$('roomtitle').textContent=ids.length>1?'Euer Raum':'Dein Raum';$('showcode').textContent=net.code;
     $('folk').innerHTML=ids.map(u=>{const p=net.players[u];return`<li><img src="${CAST[p.c].pic}" alt=""><span><b>${esc(p.name)}${u===uid?' (du)':''}</b><small>${CAST[p.c].name} ${GARAGE[p.a].n}</small></span>${net.meta&&u===net.meta.host?'<small>Spielleitung</small>':''}</li>`}).join('')+(ids.length<MAXP?`<li class="free"><span></span><span>Noch ${MAXP-ids.length===1?'ein Platz':MAXP-ids.length+' Plätze'} frei</span></li>`:'');
     show('netgo',h);show('botrow',h);$('bots').checked=S.netBots!==false;$('netgo').disabled=ids.length<1;$('wait').textContent=running?(h?'Die anderen fahren noch. Ein neuer Start bricht ihr Rennen ab.':'Es läuft noch ein Rennen. Beim nächsten bist du dabei.'):h?(ids.length<2?'Schick den Link an deine Leute. Du kannst auch schon allein losfahren.':''):'Wartet auf '+hostName()+'.'};
-  const open=()=>{err('');$('nick').value=S.nick||(()=>{try{return localStorage.getItem('dk_name')||''}catch(e){return''}})();paint();show('room',1)};
+  const open=()=>{err('');show('nickbox',!profil.ich.has);$('nick').value=(profil.ich.has&&profil.ich.name)||S.nick||(()=>{try{return localStorage.getItem('dk_name')||''}catch(e){return''}})();paint();show('room',1)};
   $('friends').onclick=open;$('roomclose').onclick=$('dress').onclick=()=>{show('room',0);show('mkroom',1);$('join').className='alt'};$('mkroom').onclick=busy(make);$('join').onclick=busy(join);$('leave').onclick=quit;$('netgo').onclick=()=>net&&net.go();
   $('code').onkeydown=e=>{if(e.key==='Enter')$('join').click()};$('nick').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
   $('bots').onchange=e=>{S.netBots=e.target.checked;save();if(net&&net.host)root.child('meta').update({bots:S.netBots})};
   $('share').onclick=async()=>{const url=location.origin+location.pathname+'?r='+net.code,b=$('share');try{if(navigator.share){await navigator.share({title:'Dreikampf Rallye',text:'Fahr mit! Raum '+net.code,url});return}await navigator.clipboard.writeText(url);b.textContent='Link kopiert'}catch(e){if(e.name==='AbortError')return;b.textContent='Code '+net.code}setTimeout(()=>b.textContent='Einladen',1800)};
   addEventListener('pagehide',()=>{recSave();if(net)root.child('p/'+uid).remove()});addEventListener('pageshow',e=>{if(e.persisted&&net)root.child('p/'+uid).set(card())});
   /* Gesammelte Rennen übertragen: nie während eines Rennens; was nicht ankommt, bleibt auf dem Handy und wird später erneut versucht */
-  let sending=false;const flush=async()=>{if(!online||sending||mode==='race'||mode==='count'||!lsGet('rallye_queue',[]).length)return;sending=true;try{await connect();let okN=0;const no=[];for(const o of lsGet('rallye_queue',[])){if(mode==='race'||mode==='count')break;
-        try{await db.ref('rallye/races/'+o.id).set({u:uid,at:o.at,s:{'.sv':'timestamp'},d:JSON.stringify(o)});okN++;lsSet('rallye_queue',lsGet('rallye_queue',[]).filter(q=>q.id!==o.id))}catch(e){no.push(o.id);if(no.length>2&&!okN)break}}
+  let sending=false;const flush=async()=>{if(!online||sending||mode==='race'||mode==='count'||!lsGet('rallye_queue',[]).length)return;sending=true;try{await connect();let okN=0;const no=[];const mk=await profil.marke();for(const o0 of lsGet('rallye_queue',[])){if(mode==='race'||mode==='count')break;const o=o0.pk?o0:{...o0,...mk};
+        try{await db.ref('rallye/races/'+o.id).set({u:uid,at:o.at,s:{'.sv':'timestamp'},d:JSON.stringify(o)});okN++;if(!o.typ){const z=lsGet('rallye_zahl',{});z[o.pk]=(z[o.pk]||0)+1;lsSet('rallye_zahl',z)}lsSet('rallye_queue',lsGet('rallye_queue',[]).filter(q=>q.id!==o.id))}catch(e){no.push(o.id);if(no.length>2&&!okN)break}}
       if(okN&&no.length)lsSet('rallye_queue',lsGet('rallye_queue',[]).map(q=>no.includes(q.id)?{...q,versuch:(q.versuch||0)+1}:q).filter(q=>(q.versuch||0)<8))}catch(e){console.warn(e)}sending=false};
   addEventListener('online',()=>flush());
   const boot=()=>{if(online){const o=lsGet('rallye_open',null);if(o&&o.id){lsSet('rallye_open',null);const q=lsGet('rallye_queue',[]);if(!q.some(p=>p.id===o.id))lsSet('rallye_queue',[...q,o])}setTimeout(flush,4000)}paint();const c=(new URLSearchParams(location.search).get('r')||'').toUpperCase();if(online&&/^[A-Z0-9]{4}$/.test(c)){open();$('code').value=c;show('mkroom',0);$('roomtitle').textContent='Du bist eingeladen';$('join').className='go';if(S.nick)$('join').click()}};
@@ -1280,8 +1382,8 @@ const draw=dt=>{wind();for(const f of tick3)f(clock);waveFlag(clock);$('speed').
 const frame=t=>{if(!window.__hold)requestAnimationFrame(frame);const raw=(t-last)/1000||0,dt=min(live()?.25:.05,raw);last=t;if(!paused)recTick(raw);
   if(dt>.026&&mode==='race'){if(++slow>50&&dpr>1){dpr=max(1,dpr-.4);R.setPixelRatio(dpr);size();slow=0}}else slow=max(0,slow-.3);
   if(paused)return;tick(dt);draw(dt)};
-for(const[k]of TABS)S[KEYS[k]]=clamp(S[KEYS[k]]|0,0,LISTS[k].length-1);tab('who');show('hint',!S.turned);room.boot();
-window.__test={karts,get me(){return me},S,P,N,LEN,step,tick,draw,race,results,aiSteer,rankOf,inp,at,trackDist,HW,get mode(){return mode},cam,R,mood,scene,useItem,LUCK,ITEMS,rings,balls,LISTS,KEYS,TABS,cheer,pick,view,get net(){return net},get raceT(){return raceT},get rec(){return rec},get SND(){return SND},room};
+for(const[k]of TABS)S[KEYS[k]]=clamp(S[KEYS[k]]|0,0,LISTS[k].length-1);tab('who');show('hint',!S.turned);profil.boot();room.boot();
+window.__test={karts,get me(){return me},S,P,N,LEN,step,tick,draw,race,results,aiSteer,rankOf,inp,at,trackDist,HW,get mode(){return mode},cam,R,mood,scene,useItem,LUCK,ITEMS,rings,balls,LISTS,KEYS,TABS,cheer,pick,view,get net(){return net},get raceT(){return raceT},get rec(){return rec},get SND(){return SND},room,profil};
 requestAnimationFrame(frame);
 }
 </script>
