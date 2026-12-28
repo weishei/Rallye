@@ -48,3 +48,10 @@
 - Neue Sachen immer hinten an die Listen und an `DK` hängen (Reihenfolge steht in Einstellungen und im Netz).
 - Anprobe: Gesperrtes liegt in `probe`, gespeichert und an andere geschickt wird nur `echt(...)`. Neue Stellen, die das eigene Aussehen weitergeben, müssen `echt` benutzen.
 - Pokale auf dem Schild (`pokale`): je gehaltenem Rekord einer (höchstens fünf), ein großer ab dem ersten Ligasieg.
+
+## Auswertung (`ausw`, `auswertung.js`)
+- Nur für den Gründer, zu finden im Profil. `auswertung.js` wird erst beim Öffnen geladen und rechnet aus `rallye/races`.
+- Freigabe je Gerät: `rallye/leitung/ANMELDUNG` muss gleich `rallye/kennwort` sein (Basti legt es in der Konsole an, mindestens acht Zeichen). Das Kennwort nie ins Projekt schreiben. Ändert er es, sind alle Geräte wieder gesperrt.
+- Jede Zahl nennt ihre Grundlage. Urteile nur über Zufall hinaus (`bereich`), darunter „zu wenig Daten“, Mindestmengen in `MIN`. Einträge mit dem Namen „Test“ und Zeiten unter 50 s fallen heraus.
+- `wirkung` (ab 2026-12-28.5): je Gegenstand Anzahl und gewonnene Plätze sechs Sekunden nach dem Einsatz, `ohne` ist der Vergleich ohne Einsatz.
+- Eine Seite zum Mitschauen von Spielern ist ausdrücklich nicht gewünscht.
