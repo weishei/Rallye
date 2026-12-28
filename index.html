@@ -500,11 +500,12 @@ const CAST=[ /* Tierfiguren aus Dreikampf; own = nur für den Gründer, nie Comp
  {id:'ferkel',name:'Ferkel',t0:4,col:0xf0a9ba},{id:'pinguin',name:'Pinguin',t0:0,col:0x3a424e},{id:'faultier',name:'Faultier',t0:3,col:0x8b7050},
  {id:'taube',name:'Stadttaube',t0:4,col:0x5f8f97},{id:'nacktmull',name:'Nacktmull',t0:5,col:0xdf9a90},{id:'oktopus',name:'Oktopus',t0:2,col:0x9468d8},
  {id:'hase',name:'Hase',t0:0,col:0xcfc4b4},{id:'loewe',name:'Löwe',t0:3,col:0xe0913a},{id:'tiger',name:'Tiger',t0:1,col:0xee8427}];
-/* sechs Eigenheiten, gleichmäßig verteilt: kein Fahrer ist besser als ein anderer */
+/* sechs Eigenheiten, gleichmäßig verteilt: kein Fahrer ist besser als ein anderer.
+   Am 28.12.2026 mit tausenden Proberennen abgeglichen (tools/fair.py). v wirkt am stärksten: 0,01 sind rund 0,8 s je Rennen. t ist die Lenkung und blieb unverändert */
 const TRAITS=[
- {trait:'Am schnellsten auf langen Geraden',v:1.02,a:.92,t:.97,m:1.2,c:1},{trait:'Ausgewogen, gut für den Einstieg',v:1,a:1,t:1,m:1,c:1},
- {trait:'Besonders wendig in Kurven',v:.99,a:1.02,t:1.07,m:.8,c:1},{trait:'Schwer, lässt sich kaum abdrängen',v:1.02,a:.9,t:.96,m:1.9,c:1},
- {trait:'Kommt schnell wieder auf Tempo',v:.99,a:1.25,t:1,m:1,c:1},{trait:'Lädt den Turbo beim Driften schneller',v:.99,a:1.02,t:1.01,m:.8,c:1.35}];
+ {trait:'Am schnellsten auf langen Geraden',v:1.006,a:.8,t:.97,m:1.2,c:1},{trait:'Ausgewogen, gut für den Einstieg',v:1,a:1,t:1,m:1,c:1},
+ {trait:'Besonders wendig in Kurven',v:1.002,a:1.07,t:1.07,m:.8,c:1},{trait:'Schwer, lässt sich kaum abdrängen',v:1.004,a:.84,t:.96,m:1.9,c:1},
+ {trait:'Kommt schnell wieder auf Tempo',v:.998,a:1.16,t:1,m:1,c:1},{trait:'Lädt den Turbo beim Driften schneller',v:1.001,a:1.02,t:1.01,m:.8,c:1.35}];
 CAST.forEach(c=>Object.assign(c,TRAITS[c.t0]));
 /* Autos unterscheiden sich nur im Aussehen */
 const GARAGE=[ /* Haustiere aus Dreikampf */
@@ -1297,7 +1298,7 @@ const giveItem=k=>{const r=rankOf(k),L=LUCK[r===1?0:r<=3?1:2];let x=random()*Obj
 
 /* ---------- Aufzeichnung: ein Eintrag je Rennen und Mensch, für Rekorde und Auswertung ----------
    Wird erst auf dem Handy gesammelt (rallye_queue) und dann übertragen. Nur auf der Webseite, nicht im Claude-Artefakt. */
-const VER='2026-12-28.5',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
+const VER='2026-12-28.6',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const r2=x=>Math.round(x*100)/100,rid=()=>Array.from({length:20},()=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789'[floor(random()*60)]||'x').join('');
 const note=(k,w)=>{if(!rec||rec.fertig||rec.x.ziel)return;if(w===undefined){rec[k]=(rec[k]||0)+1;return}const o=rec[k]=rec[k]||{};o[w]=(o[w]||0)+1};

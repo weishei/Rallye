@@ -55,3 +55,7 @@
 - Jede Zahl nennt ihre Grundlage. Urteile nur über Zufall hinaus (`bereich`), darunter „zu wenig Daten“, Mindestmengen in `MIN`. Einträge mit dem Namen „Test“ und Zeiten unter 50 s fallen heraus.
 - `wirkung` (ab 2026-12-28.5): je Gegenstand Anzahl und gewonnene Plätze sechs Sekunden nach dem Einsatz, `ohne` ist der Vergleich ohne Einsatz.
 - Eine Seite zum Mitschauen von Spielern ist ausdrücklich nicht gewünscht.
+
+## Tiere (`TRAITS`)
+- Am 28.12.2026 ausgeglichen (Bastis Auftrag). Nach jeder Änderung an `TRAITS` oder am Fahren `python3 tools/fair.py 3000` laufen lassen und in `auswertung.js` `FAIR` auf die neue Version setzen.
+- Zum Ausgleichen nur `v` und `a` ändern, nie `t` (Lenkung). `v` ist sehr empfindlich: 0,01 sind rund 0,8 s je Rennen.
