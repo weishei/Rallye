@@ -3,6 +3,17 @@
     ".read": false,
     ".write": false,
     "rallye": {
+      "races": {
+        "$id": {
+          ".write": "auth != null && $id.length > 8 && $id.length < 41 && newData.child('u').val() === auth.uid && (!data.exists() || data.child('d').val() === newData.child('d').val())",
+          ".validate": "newData.hasChildren(['u', 'at', 's', 'd'])",
+          "u": { ".validate": "newData.isString()" },
+          "at": { ".validate": "newData.isNumber()" },
+          "s": { ".validate": "newData.val() === now" },
+          "d": { ".validate": "newData.isString() && newData.val().length < 4000" },
+          "$x": { ".validate": false }
+        }
+      },
       "rooms": {
         "$code": {
           ".read": "auth != null && $code.length === 4",

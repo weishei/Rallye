@@ -13,3 +13,12 @@
 - Ob ein Treffer zählt, entscheidet das Handy des Getroffenen.
 - Feldlängen in `pack2`/`take` und `card`/`read` gehören zusammen. Regeln in `database.rules.json` mitziehen und Sebastian sagen, dass er sie in der Konsole neu einfügen muss.
 - Der Knopf „Mit Freunden fahren“ erscheint nur auf github.io und localhost.
+
+## Ton
+- `mkSound` erzeugt alles selbst (keine Dateien): `sfx` Geräusche, `song` Musik, `motor`. Rangfolge: Treffer, Turbo und Gegenstände, Musik, ganz hinten der Motor.
+- Alles in D-Dur. `LV` sind gemessene Pegel: neue Geräusche nachmessen, nicht nach Gefühl einstellen.
+- Der Motor muss bei gleichem Tempo leise werden (Sebastian fand das Dauergeräusch nervig).
+
+## Aufzeichnung der Rennen
+- Ein Eintrag je Rennen und Mensch (`rec…`), erst auf dem Handy (`rallye_queue`), dann nach `rallye/races/ID`. Niemand kann Einträge lesen oder ändern, bis Bestenliste und Auswertung gebaut sind.
+- Bei neuen Feldern `VER` hochzählen und die Obergrenze von 4000 Zeichen beachten.
