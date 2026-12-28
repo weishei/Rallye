@@ -1,0 +1,43 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rallye": {
+      "rooms": {
+        "$code": {
+          ".read": "auth != null && $code.length === 4",
+          ".write": "auth != null && !newData.exists() && (!data.child('p').exists() || data.child('meta/t').val() < now - 43200000)",
+          "meta": {
+            ".write": "auth != null && $code.length === 4 && newData.child('host').val() === auth.uid && (!data.exists() || data.child('host').val() === auth.uid || !root.child('rallye/rooms/' + $code + '/p/' + data.child('host').val()).exists())",
+            ".validate": "newData.hasChildren(['host', 't', 'st'])",
+            "host": { ".validate": "newData.isString() && newData.val().length < 60" },
+            "t": { ".validate": "newData.isNumber()" },
+            "st": { ".validate": "newData.isString() && newData.val().length < 10" },
+            "bots": { ".validate": "newData.isBoolean()" },
+            "race": { ".validate": "newData.isString() && newData.val().length < 2000" },
+            "$x": { ".validate": false }
+          },
+          "p": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid",
+              ".validate": "newData.isString() && newData.val().length < 260"
+            }
+          },
+          "s": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid",
+              ".validate": "newData.isString() && newData.val().length < 700"
+            }
+          },
+          "ev": {
+            ".write": "auth != null && !newData.exists() && root.child('rallye/rooms/' + $code + '/meta/host').val() === auth.uid",
+            "$id": {
+              ".write": "auth != null && !data.exists() && newData.exists() && root.child('rallye/rooms/' + $code + '/p/' + auth.uid).exists()",
+              ".validate": "newData.isString() && newData.val().length < 160"
+            }
+          }
+        }
+      }
+    }
+  }
+}
