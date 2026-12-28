@@ -40,3 +40,11 @@
 - Alle Tabellen rechnet das Handy aus den Zeilen (`rechne`, `besten`, `liga`). Neue Rekorde: Eintrag in `CAT`. Neue Felder nur in `zeile`, alte Zeilen haben sie dann nicht.
 - Bestzeiten nur bei Tempo 3 und 3 Runden. Liga nur Rennen mit Freunden: 1 Punkt fürs Ankommen, 1 je geschlagenem Freund. Gäste stehen erst nach dem Anmelden in den Listen.
 - Zeilen werden unter `rallye_tafel` gemerkt, geladen wird nur Neues (`s`).
+
+## Freischalten (`frei`)
+- Nur Aussehen, nie Leistung. Frei ist: `START` (alle), alles aus Dreikampf (`DKR`), Belohnungen aus `belohnung.js` (gelten in beiden Spielen) und `WEG` (Autos und Tiere durch Rennen, gelten nur hier). Ohne Profil gilt nur `START`. Phönix und Phönix-Feuersturm nur für den Gründer.
+- `belohnung.js` ist die einzige Stelle für Bedingungen, Zeichnungen und das Rechnen mit den Zeilen der Bestenliste. Dreikampf lädt sie von `/Rallye/belohnung.js`. Nach jeder Änderung `python3 tools/einbauen.py` ausführen (trägt sie in `index.html` ein).
+- `DKR` ist wörtlich aus Dreikampf geholt: ändern sich dort Regeln, `node tools/dreikampf-regeln.mjs PFAD/index.html index.html` ausführen, nie von Hand ändern.
+- Neue Sachen immer hinten an die Listen und an `DK` hängen (Reihenfolge steht in Einstellungen und im Netz).
+- Anprobe: Gesperrtes liegt in `probe`, gespeichert und an andere geschickt wird nur `echt(...)`. Neue Stellen, die das eigene Aussehen weitergeben, müssen `echt` benutzen.
+- Pokale auf dem Schild (`pokale`): je gehaltenem Rekord einer (höchstens fünf), ein großer ab dem ersten Ligasieg.
