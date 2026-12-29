@@ -11,6 +11,15 @@
 - Das Fahrgefühl ist abgestimmt. Lenkung und Drift (`drive`, `steerNow`) nur auf ausdrücklichen Wunsch ändern.
 - Einstellungen liegen im Browser unter `elchtest`. Schlüssel mit `dk_` gehören Dreikampf (gleiche Adresse): nur lesen. Ausnahme: das Profil setzt `dk_id` und `dk_name`, genau wie Dreikampf selbst.
 
+## Strecken (`BAHNEN`)
+- `fjord` und `schanze` (Schanzenberg). Jede hat Verlauf, Höhe `H`, Boden, Tempofelder, Pakete, Stimmungen (`wetter`) und Lied. `BA` ist die gezeigte, `P`, `LEN`, `SEG`, `H`, `PADS` gehören immer zu ihr. Wechseln nur mit `strecke(id)`, danach `setMood`. Alle haben `N` Abschnitte.
+- Alles, was zu einer Strecke gehört, hängt über `feld` in ihrer Gruppe `BA.g`. Der Schanzenberg wird erst beim ersten Fahren gebaut (`bau`). Die Garage steht immer am Fjord.
+- Der Fjord darf sich durch Arbeiten an anderen Strecken nicht ändern (beim Umbau Bild für Bild verglichen).
+- Schanze (`flug`, `landung`): ändert nur die Höhe `k.hy`, nie Lenkung und Drift. Jedes Handy rechnet den Sprung fremder Autos selbst aus. In der Luft treffen Marmelade und Schneebälle nicht.
+- Auswahl: `wahl`. Antippen startet sofort. Die Gegnerstärke steht nur dort und im Raum, nicht in den Einstellungen. Mit Freunden steht die Strecke im Rennen (`bahn`), `st` in der Karte sagt, wie viele Strecken das andere Handy kennt. Neue Strecke: `st` hochzählen und `kann` anpassen.
+- Bilder für die Auswahl: `strecke-ID.jpg`, aus dem Spiel aufgenommen.
+- Gegner „Profi“ (`PROFI`): an Bastis Rennen vom 29.12.2026 ausgerichtet, ein Fahrer wie er gewinnt in Proberennen rund 4 von 10. `gegner` gleicht aus, dass Computerfahrer am Schanzenberg sonst leichter wären.
+
 ## Mehrspieler
 - Firebase-Projekt `dreikampf`, nur Realtime Database unter `rallye/rooms/CODE`. Firestore gehört Dreikampf, dort greift nur der Abschnitt „Profil“ zu.
 - `meta` Spielleitung und Rennen, `p` Leute im Raum, `s` laufender Stand (10 mal pro Sekunde), `ev` Gegenstände und Treffer.
@@ -50,12 +59,13 @@
 - Startseite: eine Hauptaktion („Losfahren“ oder „Zum Raum“), daneben nur „Mit Freunden“ und „Umziehen“. Alles andere gehört ins Menü oder in `#wardrobe`.
 - Erklärvideo `film`: Datei liegt nur bei Dreikampf (`/Dreikampf/profil-rallye.mp4`). Zu finden bei „Wie heißt du in Dreikampf?“ und im eigenen Profil unter „Auf einem anderen Handy spielen“. Ändern sich die Anmeldeschritte, passt das Video nicht mehr.
 - Beim Aussuchen der Garagenwand rollt das Auto aus dem Bild (`HOME.w`), sonst sieht man das Bild nicht.
-- Tageszeit und Wetter (`MOODS`) wechseln von selbst mit jedem Rennen (`wetter`), mit Freunden für alle gleich. Einen Knopf dafür wollte Basti ausdrücklich nicht.
+- Tageszeit und Wetter (`MOODS`, je Strecke `wetter`) wechseln von selbst mit jedem Rennen (`wetter`), mit Freunden für alle gleich. Einen Knopf dafür wollte Basti ausdrücklich nicht.
 - Texte beim Anmelden: immer nur eine Frage pro Schritt, keine Fachwörter.
 
 ## Bestenliste (`tafel`)
 - Zu jedem beendeten Rennen kommt eine Kurzzeile nach `rallye/board/ID` (`zeile`), lesbar für alle, ohne `u`. Reihenfolge beim Übertragen: erst `races`, dann `board`, das prüft die Datenbank.
 - Alle Tabellen rechnet das Handy aus den Zeilen (`rechne`, `besten`, `liga`). Neue Rekorde: Eintrag in `CAT`. Neue Felder nur in `zeile`, alte Zeilen haben sie dann nicht.
+- Bestzeiten je Strecke (`ort`), alte Zeilen ohne Strecke zählen zum Fjord.
 - Bestzeiten nur bei Tempo 3 und 3 Runden. Liga nur Rennen mit Freunden: 1 Punkt fürs Ankommen, 1 je geschlagenem Freund. Gäste stehen erst nach dem Anmelden in den Listen.
 - Zielzeiten (`k.done`) sind auf Tausendstel genau zurückgerechnet und gehen mit drei Stellen ins Netz, sonst sehen zwei Handys verschiedene Sieger. Anzeige in Hundertsteln, bei Gleichstand Tausendstel. Fotofinish: höchstens `BEL.KNAPP` (0,1 s), `kn` in der Zeile ist der Vorsprung beim Sieg.
 - Zeilen werden unter `rallye_tafel` gemerkt, geladen wird nur Neues (`s`).
@@ -70,6 +80,7 @@
 - Pokale auf dem Schild (`pokale`): je gehaltenem Rekord einer (höchstens fünf), ein großer ab dem ersten Ligasieg.
 
 ## Auswertung (`ausw`, `auswertung.js`)
+- Wo es beim Fahren hakt, wird je Strecke getrennt gerechnet (`X.bahnen`).
 - Nur für den Gründer, zu finden im Profil. `auswertung.js` wird erst beim Öffnen geladen und rechnet aus `rallye/races`.
 - Freigabe je Gerät: `rallye/leitung/ANMELDUNG` muss gleich `rallye/kennwort` sein (Basti legt es in der Konsole an, mindestens acht Zeichen). Das Kennwort nie ins Projekt schreiben. Ändert er es, sind alle Geräte wieder gesperrt.
 - Aufbau: eine Übersicht mit sechs Fragen und je einer Antwort (`antworten`), dahinter die Einzelheiten (`S`). Keine Prozente unter der Mindestmenge, stattdessen „3 von 10“ und wie viel noch fehlt. Keine Fachwörter, keine Abschnittsnummern ohne Ortsangabe (`wo`).
@@ -78,5 +89,5 @@
 - Eine Seite zum Mitschauen von Spielern ist ausdrücklich nicht gewünscht.
 
 ## Tiere (`TRAITS`)
-- Am 28.12.2026 ausgeglichen (Bastis Auftrag). Nach jeder Änderung an `TRAITS` oder am Fahren `python3 tools/fair.py 3000` laufen lassen und in `auswertung.js` `FAIR` auf die neue Version setzen.
+- Am 28.12.2026 ausgeglichen (Bastis Auftrag). Nach jeder Änderung an `TRAITS` oder am Fahren `python3 tools/fair.py 3000` und `python3 tools/fair.py 3000 schanze` laufen lassen und in `auswertung.js` `FAIR` auf die neue Version setzen.
 - Zum Ausgleichen nur `v` und `a` ändern, nie `t` (Lenkung). `v` ist sehr empfindlich: 0,01 sind rund 0,8 s je Rennen.
