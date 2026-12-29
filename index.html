@@ -191,9 +191,9 @@ input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked:
 #rank li{display:grid;grid-template-columns:26px 36px 1fr auto;align-items:center;gap:8px;padding:5px 10px;border-top:2px solid var(--line);font-variant-numeric:tabular-nums}
 #rank li.me{background:var(--sun);border-radius:14px;border-color:transparent;font-weight:700}
 #rank li.me+li{border-top-color:transparent}
-.bahnen{display:grid;gap:12px;margin:4px 0 14px}.bahnen button{position:relative;display:block;width:100%;height:clamp(120px,21vh,190px);border-radius:22px;overflow:hidden;text-align:left;color:#fff;background:#33567a center/cover;box-shadow:0 4px 0 rgba(31,45,51,.28);transition:transform .08s ease}.bahnen button:active{transform:translateY(3px)}
-.bahnen button::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 34%,rgba(16,26,34,.82))}.bahnen button>span{position:absolute;left:16px;right:16px;bottom:11px}.bahnen b{display:block;font-size:23px;line-height:1.1}.bahnen small{display:block;font-size:15px;font-weight:500;line-height:1.25;margin-top:2px}.bahnen button:disabled{filter:grayscale(.8);opacity:.6}
-.bahnen.klein{grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.bahnen.klein button{height:84px;border-radius:18px;box-shadow:none}.bahnen.klein b{font-size:17px}.bahnen.klein button>span{left:12px;bottom:9px}.bahnen.klein [aria-pressed=true]{outline:4px solid var(--sun);outline-offset:-4px}.bahnen.klein [aria-pressed=false]{filter:saturate(.55) brightness(.88)}
+.bahnen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}.bahnen button{position:relative;display:block;width:100%;height:clamp(92px,14.5vh,132px);border-radius:20px;overflow:hidden;text-align:left;color:#fff;background:#33567a center/cover;box-shadow:0 4px 0 rgba(31,45,51,.28);transition:transform .08s ease}.bahnen button:active{transform:translateY(3px)}
+.bahnen button::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 34%,rgba(16,26,34,.82))}.bahnen button>span{position:absolute;left:12px;right:8px;bottom:9px}.bahnen b{display:block;font-size:18px;line-height:1.1}.bahnen .zuf{background:linear-gradient(135deg,#a93c2e,#e9b044)}.bahnen small{display:block;font-size:14px;font-weight:500;line-height:1.25;margin-top:2px}.bahnen button:disabled{filter:grayscale(.8);opacity:.6}
+.bahnen.klein{display:flex;position:relative;gap:9px;margin:12px -20px;padding:0 20px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.bahnen.klein::-webkit-scrollbar{display:none}.bahnen.klein button{flex:none;width:142px;height:84px;border-radius:18px;box-shadow:none}.bahnen.klein b{font-size:17px}.bahnen.klein button>span{left:12px;bottom:9px}.bahnen.klein [aria-pressed=true]{outline:4px solid var(--sun);outline-offset:-4px}.bahnen.klein [aria-pressed=false]{filter:saturate(.55) brightness(.88)}
 .seg.vier{grid-template-columns:repeat(4,1fr);margin-bottom:14px}.seg.vier button{font-size:16px}.stark{margin:0 0 4px;font-size:15px}#wotxt:empty{display:none}.tl .gr{border:0}.tl .gr h3{margin:18px 0 6px;font-size:19px;line-height:1.2}.tl .gr:first-child h3{margin-top:4px}
 #fail{position:fixed;inset:auto 20px 40%;background:var(--paper);padding:18px;border-radius:18px}
 </style>
@@ -275,7 +275,8 @@ window.RALLYE=(()=>{
   /* Wert eines Rennens je Rekord: min = kleiner ist besser, sum = wird zusammengezählt */
   const WERT=[{id:'z',v:q=>gilt(q)&&ort(q)==='fjord'?q.z:0,min:1},{id:'b',v:q=>gilt(q)&&ort(q)==='fjord'?q.b:0,min:1},{id:'sieg',sum:1,v:q=>q.m>1&&q.pm===1?1:0},{id:'pod',sum:1,v:q=>q.f>=6&&q.e>=2&&q.pl<=3?1:0},
     {id:'d',v:q=>q.d},{id:'s',sum:1,v:q=>q.s},{id:'tu',v:q=>q.tu},{id:'tr',v:q=>q.tr},{id:'au',v:q=>q.au},{id:'ab',v:q=>q.ab},{id:'kn',v:q=>q.kn>0?q.kn:0,min:1},
-    {id:'zs',v:q=>gilt(q)&&ort(q)==='schanze'?q.z:0,min:1},{id:'bs',v:q=>gilt(q)&&ort(q)==='schanze'?q.b:0,min:1},{id:'sp',v:q=>gilt(q)&&q.sp>0?q.sp:0}]; /* kn = Vorsprung beim Sieg in Sekunden */
+    {id:'zs',v:q=>gilt(q)&&ort(q)==='schanze'?q.z:0,min:1},{id:'bs',v:q=>gilt(q)&&ort(q)==='schanze'?q.b:0,min:1},{id:'sp',v:q=>gilt(q)&&q.sp>0?q.sp:0},
+    ...['gezeiten','hafen','geysir','sturm','monaco'].flatMap(o=>[{id:'z-'+o,v:q=>gilt(q)&&ort(q)===o?q.z:0,min:1},{id:'b-'+o,v:q=>gilt(q)&&ort(q)===o?q.b:0,min:1}])]; /* kn = Vorsprung beim Sieg in Sekunden */
   const KNAPP=.1; /* bis hierher heißt es Fotofinish */
   /* Zusammengeführte Profile und mitgenommene Gast-Rennen zählen für eine Person */
   const rechne=(rows,paare)=>{const V={...paare};for(const q of Object.values(rows))if(q.l&&q.von!==q.zu&&!V[q.von])V[q.von]=q.zu;const wo=k=>{let n=0;while(V[k]&&n++<8)k=V[k];return k};
@@ -576,7 +577,7 @@ const PKT={gezeiten:[[-35.2,-192.4],[-47.2,-146.9],[-48.4,-99.5],[-47.8,-52.1],[
 const bump=(i,q,c,m)=>i>q.a-30&&i<q.b+30?m+(c-m)*smooth(q.a-30,q.a-4,i)*(1-smooth(q.b+4,q.b+30,i)):m,breiter=(L,c,m)=>{const T0=Array.from({length:N},(_,i)=>max(m,...L.map(q=>bump(i,q,c,m))));return i=>T0[i]},innen=(b,q)=>b.P[(q.a+q.b)>>1].k<0?-1:1;
 Object.assign(BAHNEN,(()=>{
  /* Gezeitendamm: Das Wasser steigt im Rennen. pegel = Höhe des Wassers, Sandweg liegt auf .5, Damm auf 2.4 */
- const gz={n:'Gezeitendamm',s:'Das Wasser steigt',luft:1,wetter:['ebbe','flutabend'],flach:1,lied:'gezeiten',zufall:11,pts:PKT.gezeiten,gegner:.955,pads:[[.1,0],[.4,3],[.62,-3],[.95,0]],pakete:[.14,.42,.66,.9],inseln:[{a:150,b:235,w:3},{a:520,b:610,w:3}],
+ const gz={n:'Gezeitendamm',s:'Das Wasser steigt',luft:1,wetter:['ebbe','flutabend'],flach:1,lied:'gezeiten',zufall:11,pts:PKT.gezeiten,gegner:.945,pads:[[.1,0],[.4,3],[.62,-3],[.95,0]],pakete:[.14,.42,.66,.9],inseln:[{a:150,b:235,w:3},{a:520,b:610,w:3}],
   pegel:t=>{const g=clamp((t-22)/70,0,1);return .35+.55*(g*1.15-.12+.3*g*sin(t*.8))-.8*(1-smooth(0,.35,g))},
   sand:i=>{for(const q of gz.inseln)if(i>q.a-6&&i<q.b+6)return[innen(gz,q),smooth(q.a-6,q.a+14,i)*(1-smooth(q.b-14,q.b+6,i))];return null},
   hoehe:(i,d)=>{const q=gz.sand(i);return 2.4+(q?-1.9*q[1]*smooth(1.5,3.2,d*q[0]):0)},H:(x,z)=>{const q=nahe(x,z);return gz.hoehe(q[0],q[1])},
@@ -584,27 +585,27 @@ Object.assign(BAHNEN,(()=>{
   kraft:(k,dt)=>{const q=gz.sand(k.i),t=gz.tief(k,raceT);k.fak=q&&k.d*q[0]>2.5?1+.05*q[1]-.33*t:1;k.nass=t}};
  gz.breit=breiter(gz.inseln,15,11);for(const q of gz.inseln)q.wahl=k=>random()<[.75,.5,.3][clamp(floor(k.prog/N),0,2)]?innen(gz,q):-innen(gz,q);
  /* Hafennacht: Klappbrücken auf der rechten Spur. auf(n,t) = 0 zu, 1 ganz offen */
- const hf={n:'Hafennacht',s:'Springen oder Umweg?',luft:1,wetter:['neon','nebel'],flach:1,lied:'hafen',zufall:23,pts:PKT.hafen,gegner:1,pads:[[.05,0],[.3,-3],[.7,-3]],pakete:[.12,.35,.62,.97],inseln:[{a:300,b:370,w:2.6},{a:600,b:680,w:2.6}],bruecken:[335,640],
+ const hf={n:'Hafennacht',s:'Sprung oder Umweg',luft:1,wetter:['neon','nebel'],flach:1,lied:'hafen',zufall:23,pts:PKT.hafen,gegner:.985,pads:[[.05,0],[.3,-3],[.7,-3]],pakete:[.12,.35,.62,.97],inseln:[{a:300,b:370,w:2.6},{a:600,b:680,w:2.6}],bruecken:[335,640],
   uhr:(n,t)=>((t+n*4)%11+11)%11,auf:(n,t)=>{const u=hf.uhr(n,t);return smooth(0,.9,u)*(1-smooth(4.5,5.6,u))},HOCH:3.8,
   hoehe:(i,d,t)=>{if(d>2)for(let n=0;n<2;n++){const o=i-hf.bruecken[n];if(abs(o)<10)return 2+hf.HOCH*hf.auf(n,t)*(1-max(0,abs(o)-.6)/9.4)}return 2},H:(x,z)=>{const q=nahe(x,z);return hf.hoehe(q[0],q[1],raceT)},hang:()=>2,
   absprung:k=>{if(k.d>2)for(let n=0;n<2;n++){const o=k.i-hf.bruecken[n];if(o>=0&&o<3&&k.sp1!==n+'|'+floor(k.prog/N)){k.sp1=n+'|'+floor(k.prog/N);if(hf.auf(n,raceT)>.35){if(k.v>30)return{y:hf.hoehe(hf.bruecken[n],k.d,raceT),vy:6.5,schub:1.1,ton:'sprung'};if(mine(k)){k.slow=1.5;k.v*=.6}platsch(k)}}}}};
  hf.breit=breiter(hf.inseln,14,9.5);
  /* Geysirtal: Wer im richtigen Moment über die Öffnung fährt, fliegt; sonst bremst der Schlamm */
- const gy={n:'Geysirtal',s:'Warte auf den Ausbruch',luft:1,wetter:['glut','dampf'],lied:'geysir',zufall:37,pts:PKT.geysir,gegner:1.02,inseln:[{a:250,b:308,w:2.4},{a:548,b:596,w:2.4}],pads:[[.24,3],[.55,-3],[.77,0]],pakete:[.18,.38,.66,.9],geysire:[[90,-4],[150,4],[210,0],[330,-3],[395,4],[455,-1],[510,4],[640,-4],[690,1]],
+ const gy={n:'Geysirtal',s:'Auf Geysiren fliegen',luft:1,wetter:['glut','dampf'],lied:'geysir',zufall:37,pts:PKT.geysir,gegner:1.03,inseln:[{a:250,b:308,w:2.4},{a:548,b:596,w:2.4}],pads:[[.24,3],[.55,-3],[.77,0]],pakete:[.18,.38,.66,.9],geysire:[[90,-4],[150,4],[210,0],[330,-3],[395,4],[455,-1],[510,4],[640,-4],[690,1]],
   uhr:(n,t)=>((t+n*1.7)%4.2+4.2)%4.2,spritzt:(n,t)=>gy.uhr(n,t)<1.25,H:(x,z)=>2.6*sin(x*.022+.6)+2.4*sin(z*.024+1)+1.4*sin((x-z)*.016)+6,
   ueber:k=>gy.geysire.findIndex(([g,x])=>k.i>=g&&k.i<=g+2&&abs(k.d-x)<2.8),
   absprung:k=>{const n=gy.ueber(k);if(n<0)return;const s=n+'|'+floor(k.prog/N);if(k.sp1===s)return;if(gy.spritzt(n,raceT)){k.sp1=s;return{y:H(k.x,k.z)+.3,vy:9.5,schub:1.6,ton:'geysir'}}if(mine(k)&&k.sp2!==s){k.sp2=s;k.slow=.9;if(k===me)fx('schlamm')}},
   ki:(k,d,i)=>{for(const[g,x]of gy.geysire)if(i>g-26&&i<g+3){const s=g+'|'+floor(k.prog/N);if(k.wid!==s){k.wid=s;k.weg=random()<.55?1:0}return k.weg?x:x>0?x-7:x+7}return d}};
  gy.breit=breiter(gy.inseln,13.5,10.5);
  /* Sturmküste: Alle neun Sekunden eine Böe. Zuerst die Warnung, dann schiebt der Wind. Hinter der Mauer ist man geschützt */
- const st={n:'Sturmküste',s:'Der Wind schiebt dich',luft:1,wetter:['sturm','gewitter'],flach:1,lied:'sturm',zufall:53,pts:PKT.sturm,gegner:1,pads:[[.12,0],[.47,3],[.9,0]],pakete:[.17,.4,.6,.82],inseln:[{a:185,b:255,w:2.4},{a:470,b:545,w:2.4}],TAKT:9,
+ const st={n:'Sturmküste',s:'Der Wind schiebt dich',luft:1,wetter:['sturm','gewitter'],flach:1,lied:'sturm',zufall:53,pts:PKT.sturm,gegner:.985,pads:[[.12,0],[.47,3],[.9,0]],pakete:[.17,.4,.6,.82],inseln:[{a:185,b:255,w:2.4},{a:470,b:545,w:2.4}],TAKT:9,
   boe:t=>{const n=floor(t/9),u=t-n*9,w=n<0?0:(n*2.39996+.7)%(2*PI);return{n,w,s:n<0?0:smooth(5.6,6.3,u)*(1-smooth(8.3,9,u)),warn:n<0?0:smooth(3.8,4.6,u)*(1-smooth(5.6,6.3,u))}},
   schutz:(i,d)=>{for(const q of st.inseln)if(i>q.a+4&&i<q.b-4&&d*innen(st,q)<0)return true;return false},H:(x,z)=>3*sin(x*.018+.4)+2.8*sin(z*.021)+1.2*sin((x+z)*.02)+9,
   kraft:(k,dt)=>{const b=st.boe(raceT),e=b.s*(st.schutz(k.i,k.d)||k.fl?0:1);if(e>0){const sx=sin(b.w),sz=cos(b.w);k.x+=sx*3.4*e*dt;k.z+=sz*3.4*e*dt;k.fak=1+.13*e*(sx*sin(k.mv)+sz*cos(k.mv))}else k.fak=1}};
  st.breit=breiter(st.inseln,14,10.5);
  /* Monaco: echter Straßenverlauf, Leitplanken statt Wiese. Knapp an der Leitplanke entlang lädt einen Schub */
  const HM=[[0,1],[90,1.5],[205,13],[255,14],[318,8.5],[365,3.5],[480,2],[560,1.2],[719,1]];
- const mc={n:'Monaco',s:'Eng zwischen den Leitplanken',luft:1,wetter:['riviera','lichter'],lied:'monaco',zufall:71,pts:PKT.monaco,gegner:1.025,sog:1.7,rand:1.4,karte:-1,pads:[[.1,0],[.5,3],[.92,0]],pakete:[.19,.4,.71,.88],inseln:[{a:135,b:190,w:1.7},{a:415,b:480,w:1.5}],
+ const mc={n:'Monaco',s:'Eng, Wand an Wand',luft:1,wetter:['riviera','lichter'],lied:'monaco',zufall:71,pts:PKT.monaco,gegner:1.03,sog:1.7,rand:1.4,karte:-1,pads:[[.1,0],[.5,3],[.92,0]],pakete:[.19,.4,.71,.88],inseln:[{a:135,b:190,w:1.7},{a:415,b:480,w:1.5}],
   hoehe:i=>{for(let j=1;j<HM.length;j++)if(i<=HM[j][0]){const[a,p]=HM[j-1],[b,q]=HM[j];return p+(q-p)*smooth(a,b,i)}return 1},H:(x,z)=>mc.hoehe(nahe(x,z)[0]),
   kraft:(k,dt)=>{const r=br(k.i)+mc.rand-abs(k.d);k.wand=k.v>20&&r<2.1&&r>.12?(k.wand||0)+dt:max(0,(k.wand||0)-dt*2);if(k.wand>.7){k.wand=0;boost(k,.7,'planke');if(k===me)say('Haarscharf!')}}};
  mc.breit=breiter(mc.inseln,11.5,8.6);
@@ -652,7 +653,7 @@ const MOODS={
  riviera:{n:'Riviera',top:0x2f8fdc,bot:0xe6f2ef,fog:0xcfe4ea,hemi:[0xffffff,0xd9c7a4,.84],sun:[0xfff0cf,.55,-60,90,60],g1:0xb9c08a,g2:0x9fae78,sand:0xe0d2b4,rock:0xb7ab98,water:0x2f9fd0,spark:0xffffff,fir:0x457d63,fir2:0x58946f,bir:0xe3b64f,stone:0xcbbfa8,mt:[0x8fa9a0,0xaac3bf,0xc8dad8],cap:0xeef2ec,cloud:0xffffff,disc:0xfffbe6,win:0x4c6470,bulb:0xfff8e8,road:0xffffff,dust:0xd9cdb4,glow:0,snow:0,green:0},
  lichter:{n:'Lichterabend',top:0x1c2c66,bot:0xf3a183,fog:0x7f7196,hemi:[0xe2ddff,0x8f7d96,.9],sun:[0xffb07c,.42,-90,30,50],g1:0x6f7a68,g2:0x5d6a5c,sand:0x9a8c86,rock:0x7d7480,water:0x3f62a8,spark:0xffd9a0,fir:0x37605a,fir2:0x4a7260,bir:0xe58f3a,stone:0x9a919c,mt:[0x56538a,0x7a6c9c,0xb48aa0],cap:0xe6b9b4,cloud:0xc98aa0,disc:0xffe9b0,win:0xffd27a,bulb:0xffd98a,road:0xe6e3ff,dust:0xb5a8b4,glow:1,snow:0,green:0,fenster:.95,bad:0x5fe8ff},
  /*STIMM-E*/
- /*GRAU*/...Object.fromEntries([].map(k=>[k,{n:k,top:0x4f9fcb,bot:0xf6f0dc,fog:0xd3e6e6,hemi:[0xf4fbff,0xb9c99a,.86],sun:[0xffeccb,.66,-60,90,40],g1:0xbdbdb5,g2:0xa8a8a0,sand:0xbdb8a8,rock:0x97a69c,water:0x4a9ab4,spark:0xffffff,fir:0x457d63,fir2:0x58946f,bir:0xe3b64f,stone:0xa9b3ac,mt:[0x7fadb3,0xa0c5cb,0xbfd8db],cap:0xf6f8f3,cloud:0xffffff,disc:0xfffbe6,win:0x4c6470,bulb:0xfff3cf,road:0xffffff,dust:0xb9c79a,glow:0,snow:0,green:0}])),/*GRAUE*/
+ 
  polar:{n:'Polarlicht',top:0x0f1d44,bot:0x4f86ad,fog:0x4c7499,hemi:[0xc3d6fb,0x7f9ccb,.94],sun:[0xdbe8ff,.42,-70,85,-60],g1:0xc3d3ee,g2:0xa6bbdf,sand:0xb9cbe8,rock:0x7d90b4,water:0x5f8fb8,spark:0xffffff,fir:0x2f5c5f,fir2:0xcfdcf2,bir:0xc9d8f0,stone:0xb4c4e0,mt:[0x55719f,0x48638f,0x3d5580],cap:0xb9cbe9,cloud:0x34507e,disc:0xf4f8ff,win:0xffcf74,bulb:0xffdc8c,road:0xffffff,dust:0xe6eefc,glow:1,snow:1,green:0,nord:1},
  frost:{n:'Frostmorgen',top:0x5c9fe0,bot:0xffd2b8,fog:0xf3dcd8,hemi:[0xfffaf6,0xcfd8ff,.9],sun:[0xffcf9a,.42,-90,46,60],g1:0xffffff,g2:0xe3e6fb,sand:0xe6e6f0,rock:0xa9aec4,water:0x9cc6dc,spark:0xffffff,fir:0x3f7268,fir2:0xf4f4f9,bir:0xf0eaf0,stone:0xdcdce8,mt:[0xa9b3d2,0xc3c4dd,0xe0cfd8],cap:0xffffff,cloud:0xfff0e8,disc:0xfff3d6,win:0xffd98f,bulb:0xffe6a0,road:0xffffff,dust:0xffffff,glow:.3,snow:0,green:0}};
 const W0={}; /* alles, was sich mit der Stimmung umfärbt */
@@ -1113,7 +1114,7 @@ const tick3=[]; /* bewegt sich mit der Zeit */
   const many=(geo,m,list,f)=>{const q=new T.InstancedMesh(geo,m,list.length);list.forEach((l,i)=>{o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.set(1,1,1);f(o,l,i);o.updateMatrix();q.setMatrixAt(i,o.matrix)});q.frustumCulled=false;feld.add(q);return q};
   /* Wolken */
   W0.cloud=new T.MeshLambertMaterial({fog:false});const cl=[];for(let i=0;i<11;i++){const a=i/11*2*PI+rnd()*.3,R0=520+rnd()*260,y=150+rnd()*120,k=22+rnd()*20;for(let j=0;j<5;j++)cl.push([cos(a)*R0+(j-2)*k*.95*-sin(a),y+(j%2?k*.25:0)+rnd()*4,sin(a)*R0+(j-2)*k*.95*cos(a),k*(j===2?1.15:.62+rnd()*.3)])}
-  const cm=many(ICO2,W0.cloud,cl,(o,l)=>{o.position.set(l[0],l[1],l[2]);o.scale.set(l[3],l[3]*.5,l[3])});scene.add(cm);cm.position.set(110,0,-40);tick3.push(t=>cm.rotation.y=t*.004);
+  const cm=many(ICO2,W0.cloud,cl,(o,l)=>{o.position.set(l[0],l[1],l[2]);o.scale.set(l[3],l[3]*.5,l[3])});scene.add(cm);W0.wolken=cm;cm.position.set(110,0,-40);tick3.push(t=>cm.rotation.y=t*.004);
   /* Blumen und Gräser am Straßenrand */
   W0.meadow=[];for(const c of[0xf7f4ec,0xe9b044,0xc65b6b,0x7d74b8]){const L=[];for(let i=0;i<46;i++){const[x,z]=place(rnd()*N,(rnd()<.5?-1:1)*(HW+3+rnd()*15));if(trackDist(x,z)<HW+2)continue;for(let j=0;j<5;j++){const X=x+(rnd()-.5)*3.4,Z=z+(rnd()-.5)*3.4;L.push([X,ground(X,Z,trackDist(X,Z)),Z,.13+rnd()*.12])}}W0.meadow.push(many(ICO,mat(c),L,(o,l)=>{o.position.set(l[0],l[1]+.42,l[2]);o.scale.setScalar(l[3])}))}
   {const L=[];for(let i=0;i<420;i++){const[x,z]=place(rnd()*N,(rnd()<.5?-1:1)*(HW+2.5+rnd()*18)),d=trackDist(x,z);if(d>HW+1.5)L.push([x,ground(x,z,d),z,.5+rnd()*.6])}W0.meadow.push(many(new T.ConeGeometry(.22,1,4),mat(0x86b06c),L,(o,l,i)=>{o.position.set(l[0],l[1]+l[3]*.45,l[2]);o.scale.set(1,l[3],1);o.rotation.z=(i%5-2)*.12}))}
@@ -1438,7 +1439,7 @@ const tick3=[]; /* bewegt sich mit der Zeit */
   BAHNEN.monaco.farben=m=>{const b=BAHNEN.monaco;b.meerm.color.set(m.water);for(const h of b.haus)h.emissiveIntensity=m.fenster||0;b.bad.color.set(m.bad||0x35cfe6)};
   /*BAU-E*/
 }
-/*GRAU-A*/for(const id of[]){const b=BAHNEN[id];b.boden=b.boden||((x,z,d)=>H(x,z)-(d<HW+8?.45:.3));b.bau=()=>{gelaende();fahrbahn((g,w,h)=>{g.fillStyle='#8a8f94';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.fillRect(6,0,8,h);g.fillRect(w-14,0,8,h)},'#b5483a');tempofelder();startTor();BA.stand=new T.Group()}}/*GRAU-E*/
+
 /* ---------- Zuhause: Bootshaus-Garage auf dem Fjord ----------
    Eigene kleine Bühne auf dem Wasser, nur auf der Startseite sichtbar. Vorn (+z) steht das Auto, die Kamera schaut aufs Tor. */
 /* Schriftzug aus eigenen Buchstaben: Linienzüge in einem Feld von 100 Höhe */
@@ -1524,7 +1525,7 @@ const mood=id=>{const m=MOODS[id]||MOODS.tag,q=new T.Color(),C=h=>new T.Color(h)
 /* Strecke wechseln: gebaut wird sie erst beim ersten Mal. Danach immer setMood, das färbt sie ein */
 const strecke=id=>{const b=BAHNEN[id]||BAHNEN.fjord;if(b===BA)return;BA.g.visible=false;BA=b;({P,LEN,SEG,H,PADS}=b);
   if(!b.g){const alt=feld,s0=seed;seed=b.zufall||7;feld=b.g=new T.Group();scene.add(feld);b.bau();feld=alt;seed=s0}
-  b.g.visible=true;W0.berge.visible=!b.flach;W0.land=b.land;W0.road=b.road;b.stand.add(W0.fans);pakete();MR=rahmen(P);wegSpuren()};
+  b.g.visible=true;W0.berge.visible=!b.flach;W0.wolken.position.y=b===BAHNEN.fjord?0:b===BAHNEN.schanze?0:80;W0.land=b.land;W0.road=b.road;b.stand.add(W0.fans);pakete();MR=rahmen(P);wegSpuren()};
 
 /* Bremsspuren beim Driften */
 const SK=240,skid=new T.InstancedMesh(new T.PlaneGeometry(.42,1.3).rotateX(-PI/2),new T.MeshBasicMaterial({color:0x2e3439,transparent:true,opacity:.34,depthWrite:false}),SK);skid.frustumCulled=false;scene.add(skid);
@@ -1629,11 +1630,11 @@ const mkSound=C=>{
     mitte:{bpm:128,bars:6,vol:1.04,ev:[...groove('D D G A',{arp:.5,dr:.5}),...line('holz',A.split('|').slice(0,4).join('|'),1.2),...line('holz','r16 F#5.5 E5.5 D52',1.2),...line('glocke','r17 A5.5 D61',.7),{b:16,ins:'bass',n:'D3',d:2,v:1}]},
     letzter:{bpm:112,bars:7,vol:1.33,ev:[...line('tuba','D3.5 r.5 D3.5 r.5 C#3.5 r.5 C3.5 r.5 | B21 r3',1.1),...line('wah','r5 A4.9 r.1 G#4.9 r.1 G4.9 r.1 | F#42 r2',1),...line('holz','r10.5 D5.25 F#5.25 A5.5 r.5 | A4.5 D5.5 F#5.5 D5.5 E5.5 F#5.5 A51 | r.5 G5.5 F#5.5 E5.5 D5.5',1.1),...line('tuba','r12 D31 A21 D31 A21 | G21 A21 D31',.9),...line('glocke','r20 D71',.9),...line('besen','r12',1),{b:20,ins:'trommel',d:1,v:1},{b:20,ins:'besen',d:1,v:1.4}]}};
   {const[g,h,y,u,m]=['gezeiten','hafen','geysir','sturm','monaco'].map(k=>LIED[k]),teile=(k,vol,...T)=>SONGS[k]={bpm:LIED[k][0],bars:32,vol,loop:1,ev:join(...T)};
-   teile('gezeiten',.8,[...groove(g[1],{bs:'tuba',balg:1,dr:.6,bo:1}),...line('holz',g[2],1.1)],[...groove(g[1],{balg:.7,dr:.8,bo:1}),...line('fidel',g[2],.75)],[...groove(g[3],{bs:'tuba',balg:1,dr:.8,bo:1}),...line('fidel',g[4],.8)],[...groove(g[1],{balg:.8,dr:.9,bo:1,arp:.3}),...line('holz',g[2],1),...line('glocke',g[2],.4)]);
-   teile('hafen',.8,[...groove(h[1],{dr:1}),...line('wah',h[2],.8)],[...groove(h[1],{dr:1,arp:.5}),...line('glocke',h[2],.7)],[...groove(h[3],{dr:1,arp:.4}),...line('blech',h[4],.6,-1)],[...groove(h[1],{dr:1,arp:.7}),...line('wah',h[2],.6),...line('glocke','r28 F#6.5 D6.5 B51 r2',.5)]);
-   teile('geysir',.8,[...groove(y[1],{dr:.5}),...stamm(8),...line('fidel',y[2],.8)],[...groove(y[1],{dr:.5,arp:.5}),...stamm(8),...line('holz',y[2],1)],[...groove(y[3],{dr:.7}),...stamm(8),...line('blech',y[4],.75)],[...groove(y[1],{dr:.6,arp:.3}),...stamm(8),...line('fidel',y[2],.7),...line('blech',y[2],.3,-1)]);
-   teile('sturm',.8,[...groove(u[1],{dr:1,arp:.4}),...line('fidel',u[2],.85)],[...groove(u[1],{dr:1,arp:.8}),...line('glocke','r28 F#5.5 A5.5 B51 r2',.5)],[...groove(u[3],{dr:1,arp:.3}),...line('blech',u[4],.6,-1),...line('pauke','D21 r1 A21 r1 A21 r1 A21 r1 D21 r1 A21 r1 G21 r1 A21 r1',.8)],[...groove(u[1],{dr:1,arp:.5}),...line('fidel',u[2],.75),...line('fidel',u[2],.3,-1)]);
-   teile('monaco',.8,...[[...groove(m[1],{dr:.8,balg:.6,bo:1}),...line('blech',m[2],.75)],[...groove(m[1],{dr:.8,arp:.4}),...line('holz',m[2],1)],[...groove(m[3],{dr:.8,balg:.6,bo:1}),...line('glocke',m[4],.6),...line('holz',m[4],.7)],[...groove(m[1],{bs:'tuba',dr:.9,balg:.6,bo:1}),...line('blech',m[2],.6),...line('blech',m[2],.35,-1)]].map(swing))}
+   teile('gezeiten',0.61,[...groove(g[1],{bs:'tuba',balg:1,dr:.6,bo:1}),...line('holz',g[2],1.1)],[...groove(g[1],{balg:.7,dr:.8,bo:1}),...line('fidel',g[2],.75)],[...groove(g[3],{bs:'tuba',balg:1,dr:.8,bo:1}),...line('fidel',g[4],.8)],[...groove(g[1],{balg:.8,dr:.9,bo:1,arp:.3}),...line('holz',g[2],1),...line('glocke',g[2],.4)]);
+   teile('hafen',0.72,[...groove(h[1],{dr:1}),...line('wah',h[2],.8)],[...groove(h[1],{dr:1,arp:.5}),...line('glocke',h[2],.7)],[...groove(h[3],{dr:1,arp:.4}),...line('blech',h[4],.6,-1)],[...groove(h[1],{dr:1,arp:.7}),...line('wah',h[2],.6),...line('glocke','r28 F#6.5 D6.5 B51 r2',.5)]);
+   teile('geysir',0.5,[...groove(y[1],{dr:.5}),...stamm(8),...line('fidel',y[2],.8)],[...groove(y[1],{dr:.5,arp:.5}),...stamm(8),...line('holz',y[2],1)],[...groove(y[3],{dr:.7}),...stamm(8),...line('blech',y[4],.75)],[...groove(y[1],{dr:.6,arp:.3}),...stamm(8),...line('fidel',y[2],.7),...line('blech',y[2],.3,-1)]);
+   teile('sturm',0.73,[...groove(u[1],{dr:1,arp:.4}),...line('fidel',u[2],.85)],[...groove(u[1],{dr:1,arp:.8}),...line('glocke','r28 F#5.5 A5.5 B51 r2',.5)],[...groove(u[3],{dr:1,arp:.3}),...line('blech',u[4],.6,-1),...line('pauke','D21 r1 A21 r1 A21 r1 A21 r1 D21 r1 A21 r1 G21 r1 A21 r1',.8)],[...groove(u[1],{dr:1,arp:.5}),...line('fidel',u[2],.75),...line('fidel',u[2],.3,-1)]);
+   teile('monaco',0.645,...[[...groove(m[1],{dr:.8,balg:.6,bo:1}),...line('blech',m[2],.75)],[...groove(m[1],{dr:.8,arp:.4}),...line('holz',m[2],1)],[...groove(m[3],{dr:.8,balg:.6,bo:1}),...line('glocke',m[4],.6),...line('holz',m[4],.7)],[...groove(m[1],{bs:'tuba',dr:.9,balg:.6,bo:1}),...line('blech',m[2],.6),...line('blech',m[2],.35,-1)]].map(swing))}
   for(const s of Object.values(SONGS)){s.bar=Array.from({length:s.bars},()=>[]);for(const e of s.ev){const i=floor(e.b/4+1e-6);if(s.bar[i])s.bar[i].push({...e,b:e.b-i*4})}}
   let cur=null;
   const song=(n,t=C.currentTime)=>{if(cur&&cur.n===n)return;if(cur){musG.gain.cancelScheduledValues(t);musG.gain.setTargetAtTime(0,t,.05)}cur=n?{n,s:SONGS[n],i:0,t:t+(cur?.28:.05),rate:1,fresh:1}:null};
@@ -1664,7 +1665,7 @@ const mkSound=C=>{
     rums:t=>{tone(t,vary(125,.1),.12,{to:62,v:.17});noise(t,.05,{w:'lowpass',f:vary(700,.2),v:.1})},runde:t=>{mallet(t,'A5',.8,.2);mallet(t+.11,'D6',.9,.35)},letzte:t=>{duck(t,.5,.9);['A5','A5','D6','F#6'].forEach((n,i)=>bell(t+[0,.12,.24,.42][i],n,1,.6))},
     ziel:t=>{duck(t,.3,.5);noise(t,.5,{f:900,to:3200,q:.7,v:.1,a:.1});mallet(t,'D6',1,.5);mallet(t,'A5',.8,.5)},knall:t=>{tone(t,vary(150,.1),.3,{to:55,v:.16});noise(t,.25,{w:'lowpass',f:vary(1500,.2),to:300,v:.1})},tut:t=>{for(const[q,d]of[[0,.09],[.13,.2]])for(const n of['F#4','A4'])tone(t+q,hz(n),d,{w:'square',v:.05,a:.008,sus:1,lp:1700})},funkel:t=>bell(t,['D6','E6','F#6','A6','B6'][floor(random()*5)],.35,.35)};
   /* gemessene Pegel, damit jedes Geräusch seinen Platz in der Rangfolge hat */
-  const LV={geysir:1,geysirfern:1,schlamm:1,platsch:1,planke:1,boewarn:1,boe:1,donner:1,sprung:1.55,landung:2.05,zahl:1.95,los:1.72,startgut:2.63,startperfekt:1.82,startzuviel:3.67,drift:9.00,lad1:2.75,lad2:1.93,turbo:4.27,feld:2.48,sog:2.43,paket:3.58,hab:1.43,bun:3.20,snow:4.96,big:2.01,jam:2.72,lid:2.07,block:2.60,aurora:1.30,horn:0.92,hornfern:1.26,rod:5.43,haken:2.88,treffer:2.69,marmelade:3.35,erwischt:1.84,rums:2.55,runde:1.62,letzte:1.93,ziel:2.29,knall:2.19,funkel:2.62,tut:0.91};
+  const LV={geysir:1,geysirfern:3,schlamm:1.6,platsch:3.6,planke:2.2,boewarn:2,boe:2.7,donner:2.6,sprung:1.55,landung:2.05,zahl:1.95,los:1.72,startgut:2.63,startperfekt:1.82,startzuviel:3.67,drift:9.00,lad1:2.75,lad2:1.93,turbo:4.27,feld:2.48,sog:2.43,paket:3.58,hab:1.43,bun:3.20,snow:4.96,big:2.01,jam:2.72,lid:2.07,block:2.60,aurora:1.30,horn:0.92,hornfern:1.26,rod:5.43,haken:2.88,treffer:2.69,marmelade:3.35,erwischt:1.84,rums:2.55,runde:1.62,letzte:1.93,ziel:2.29,knall:2.19,funkel:2.62,tut:0.91};
   const GAP={rums:.22,treffer:.2,funkel:.09,knall:.08,turbo:.12,hornfern:.4},lastT={};
   const sfx=(n,t=C.currentTime)=>{if(t-(lastT[n]??-9)<(GAP[n]||.03))return;lastT[n]=t;const g=G(LV[n]||1,bus.fx);dst=g;SFX[n](t+.004);dst=bus.fx};
   /* Motor: weiche Welle mit Tuckern; hörbar beim Beschleunigen, bei gleichem Tempo zieht er sich zurück. Gedachte Gänge verhindern einen stehenden Ton */
@@ -1711,7 +1712,7 @@ const reset=()=>{
   let order;if(live()){net.crew();order=[...karts].sort((a,b)=>a.slot-b.slot)}
   else{setCount(6);for(const k of karts){if(k.tag){k.tag.parent&&k.tag.parent.remove(k.tag);k.tag=null}k.uid=null;k.mine=true}crew();order=karts.filter(k=>k!==me).sort(()=>random()-.5);order.splice(5,0,me)} /* Spieler startet hinten */
   order.forEach((k,i)=>{const d=i%2?3.4:-3.4,idx=START-7-i*3.4,[x,z]=place(idx,d),p=at(idx);
-    Object.assign(k,{x,z,h:p.h,mv:p.h,v:0,i:((floor(idx)%N)+N)%N,prog:floor(idx)-START,d,steer:0,drift:0,charge:0,hold:0,boost:0,spin:0,safe:0,shieldT:0,item:null,useIn:0,done:0,lane:(random()-.5)*7,laneT:random()*4,skill:random()*.03,pad:0,lift:0,stall:0,roll:0,next:null,n:0,star:0,hook:null,slow:0,sog:0,sogCd:3,sogOn:false,rp:0,rd:d,rh:0,pk:null,fl:0,hy:0,vy:0,fw:0,vor:0,nk:0,fak:1,wid:'',weg:0,sp1:-1,sp2:0})});rings.forEach(g=>scene.remove(g.m));rings.length=0;
+    Object.assign(k,{x,z,h:p.h,mv:p.h,v:0,i:((floor(idx)%N)+N)%N,prog:floor(idx)-START,d,steer:0,drift:0,charge:0,hold:0,boost:0,spin:0,safe:0,shieldT:0,item:null,useIn:0,done:0,lane:(random()-.5)*7,laneT:random()*4,skill:random()*.03,pad:0,lift:0,stall:0,roll:0,next:null,n:0,star:0,hook:null,slow:0,sog:0,sogCd:3,sogOn:false,rp:0,rd:d,rh:0,pk:null,fl:0,hy:0,vy:0,fw:0,vor:0,nk:0,fak:1,wid:'',weg:0,sp1:-1,sp2:0,wand:0,nass:0})});rings.forEach(g=>scene.remove(g.m));rings.length=0;
   for(const j of jams)scene.remove(j.m);for(const b of balls)scene.remove(b.m);jams.length=balls.length=0;parcels.forEach(p=>p.off=0);raceT=0;finishT=0};
 const locate=k=>{let b=1e9,bi=0;for(let o=-14;o<=14;o++){const p=at(k.i+o),q=(p.x-k.x)**2+(p.z-k.z)**2;if(q<b){b=q;bi=o}}k.i=((k.i+bi)%N+N)%N;k.prog+=bi;const p=P[k.i];k.d=(k.x-p.x)*p.rx+(k.z-p.z)*p.rz};
 const say=t=>{$('msg').innerHTML='';const s=document.createElement('span');s.textContent=t;$('msg').append(s);clearTimeout(say.t);say.t=setTimeout(()=>$('msg').textContent='',1500)};
@@ -1748,7 +1749,7 @@ const giveItem=k=>{const r=rankOf(k),L=LUCK[r===1?0:r<=3?1:2];let x=random()*Obj
 
 /* ---------- Aufzeichnung: ein Eintrag je Rennen und Mensch, für Rekorde und Auswertung ----------
    Wird erst auf dem Handy gesammelt (rallye_queue) und dann übertragen. Nur auf der Webseite, nicht im Claude-Artefakt. */
-const VER='2026-12-29.8',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
+const VER='2026-12-29.9',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const r2=x=>Math.round(x*100)/100,rid=()=>Array.from({length:20},()=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789'[floor(random()*60)]||'x').join('');
 const note=(k,w)=>{if(!rec||rec.fertig||rec.x.ziel)return;if(w===undefined){rec[k]=(rec[k]||0)+1;return}const o=rec[k]=rec[k]||{};o[w]=(o[w]||0)+1};
@@ -2016,13 +2017,13 @@ setMood(BA.wetter.includes(S.mood)?S.mood:(S.wetter||{}).fjord||'tag');
 /* Tageszeit und Wetter wechseln von selbst mit jedem Rennen. Mit Freunden bestimmt sie die Nummer des Rennens, damit alle dasselbe sehen */
 const wetter=()=>{const K=BA.wetter;setMood(live()?K[[...String(net.race.id)].reduce((a,c)=>a+c.charCodeAt(0),0)%K.length]:K[(K.indexOf((S.wetter||{})[BA.id]||(BA.id==='fjord'?S.mood:''))+1)%K.length]);S.wetter={...S.wetter,[BA.id]:S.mood};save()};
 /* Strecke wählen: Antippen startet sofort. Mit Freunden bestimmt die Spielleitung */
-const wahl=(()=>{const LV=['Leicht','Mittel','Stark','Profi'],zu=()=>show('wohin',0),geht=id=>id==='fjord'||!net||net.kann();
+const wahl=(()=>{const LV=['Leicht','Mittel','Stark','Profi'],zu=()=>show('wohin',0),geht=id=>!net||net.kann(id);
   const stufe=x=>{x.innerHTML=LV.map((t,i)=>`<button aria-pressed="${S.lvl===i+1}">${t}</button>`).join('');[...x.children].forEach((b,i)=>b.onclick=()=>{S.lvl=i+1;save();stufe(x)})};
-  const male=()=>{stufe($('wogeg'));$('wobahn').innerHTML=Object.values(BAHNEN).map(b=>{const z=tafel.zeit(b.id);return`<button data-b="${b.id}" style="background-image:url(strecke-${b.id}.jpg)"${geht(b.id)?'':' disabled'}><span><b>${b.n}</b><small>${z?'Deine Bestzeit '+z:b.s}</small></span></button>`}).join('');
-    $('wotxt').textContent=geht('schanze')?'':'Der Schanzenberg geht erst, wenn alle im Raum die neue Version geladen haben.';
-    $('wobahn').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.bahn=b.dataset.b;save();zu();if(net){net.wear();net.go()}else{mix=true;race()}})};
+  const male=()=>{stufe($('wogeg'));$('wobahn').innerHTML=Object.values(BAHNEN).map(b=>{const z=tafel.zeit(b.id);return`<button data-b="${b.id}" style="background-image:url(strecke-${b.id}.jpg)"${geht(b.id)?'':' disabled'}><span><b>${b.n}</b><small>${z?'Bestzeit '+z:b.s}</small></span></button>`}).join('')+'<button data-b="" class="zuf"><span><b>Überrasch mich</b><small>Irgendeine Strecke</small></span></button>';
+    const zu0=Object.keys(BAHNEN).some(id=>!geht(id));$('wotxt').textContent=zu0?'Graue Strecken gehen erst, wenn alle im Raum die neue Version geladen haben.':'';
+    $('wobahn').querySelectorAll('button').forEach(b=>b.onclick=()=>{const A=Object.keys(BAHNEN).filter(id=>geht(id)&&(id!==S.bahn||!b.dataset.b&&Object.keys(BAHNEN).filter(geht).length<2));S.bahn=b.dataset.b||A[floor(random()*A.length)]||'fjord';save();zu();if(net){net.wear();net.go()}else{mix=true;race()}})};
   /* Kleine Fassung im Raum: hier wird nur ausgewählt */
-  const klein=x=>{const jetzt=geht(bahnNow())?bahnNow():'fjord';x.innerHTML=Object.values(BAHNEN).map(b=>`<button data-b="${b.id}" aria-pressed="${b.id===jetzt}" style="background-image:url(strecke-${b.id}.jpg)"${geht(b.id)?'':' disabled'}><span><b>${b.n}</b></span></button>`).join('');x.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.bahn=b.dataset.b;save();klein(x);if(net)net.wear()})};
+  const klein=x=>{const jetzt=geht(bahnNow())?bahnNow():'fjord';x.innerHTML=Object.values(BAHNEN).map(b=>`<button data-b="${b.id}" aria-pressed="${b.id===jetzt}" style="background-image:url(strecke-${b.id}.jpg)"${geht(b.id)?'':' disabled'}><span><b>${b.n}</b></span></button>`).join('');x.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.bahn=b.dataset.b;save();klein(x);if(net)net.wear()});const an=x.querySelector('[aria-pressed=true]');if(an)x.scrollLeft=an.offsetLeft-x.clientWidth/2+an.offsetWidth/2};
   $('wozu').onclick=zu;return{open(){male();show('wohin',1)},klein,stufe}})();
 let after=null;const info=f=>{after=f;show('info',1)};
 $('ask').onclick=()=>{$('close').onclick();info(null)};$('gotit').onclick=()=>{S.seen=true;save();show('info',0);after&&after()};
@@ -2183,7 +2184,7 @@ const tafel=(()=>{
     return{p:o.pk,n:String(o.name||'').slice(0,14),g:o.gast?1:0,a:o.at,t:o.tempo,k:o.strecke,r:o.runden,e:o.gegner,m:o.menschen,x:o.rennen||'',pm:pm||1,pl:o.platz,f:o.autos,z:o.zeit,b:min(...(o.rundenzeiten||[]).filter(x=>x>0),999),d:o.driftmax||0,tu:(o.schub||{}).turbo||0,s:(o.schub||{}).startperfekt?1:0,tr:sum(o.treffer),ab:sum(o.abbekommen),au:max(0,(o.schlechtester||0)-o.platz),w:o.tier,...(o.sprung>0?{sp:o.sprung}:{}),...(o.platz===1&&F[1]&&F[1][3]>=o.zeit?{kn:Math.round(max(.001,F[1][3]-o.zeit)*1000)/1000}:{})}};
   const{gilt,ort,besten,liga,mk}=BEL;
   const z2=t=>floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0').replace('.',','),sek=t=>t.toFixed(1).replace('.',',')+' s',mal=(n,a,b)=>n+' '+(n===1?a:b);
-  const CAT=[{id:'z',t:'Schnellstes Rennen',o:'fjord',f:z2},{id:'b',t:'Schnellste Runde',o:'fjord',f:z2},{id:'zs',t:'Schnellstes Rennen',o:'schanze',f:z2},{id:'bs',t:'Schnellste Runde',o:'schanze',f:z2},{id:'sp',t:'Weitester Sprung',o:'schanze',k:'über die Schanze',f:n=>n.toFixed(1).replace('.',',')+' m'},
+  const CAT=[{id:'z',t:'Schnellstes Rennen',o:'fjord',f:z2},{id:'b',t:'Schnellste Runde',o:'fjord',f:z2},{id:'zs',t:'Schnellstes Rennen',o:'schanze',f:z2},{id:'bs',t:'Schnellste Runde',o:'schanze',f:z2},{id:'sp',t:'Weitester Sprung',o:'schanze',k:'über die Schanze',f:n=>n.toFixed(1).replace('.',',')+' m'},...['gezeiten','hafen','geysir','sturm','monaco'].flatMap(o=>[{id:'z-'+o,t:'Schnellstes Rennen',o,f:z2},{id:'b-'+o,t:'Schnellste Runde',o,f:z2}]),
     {id:'sieg',t:'Meiste Siege',k:'gegen Freunde',f:n=>mal(n,'Sieg','Siege')},{id:'pod',t:'Meiste Podestplätze',k:'gegen mittlere oder starke Gegner',f:n=>mal(n,'Mal','Mal')},
     {id:'d',t:'Längster Drift',f:sek},{id:'s',t:'Perfekte Starts',f:n=>mal(n,'Start','Starts')},{id:'tu',t:'Meiste Drift-Turbos',k:'in einem Rennen',f:n=>String(n)},
     {id:'tr',t:'Meiste Treffer',k:'in einem Rennen',f:n=>String(n)},{id:'au',t:'Größte Aufholjagd',k:'Plätze gutgemacht',f:n=>mal(n,'Platz','Plätze')},{id:'ab',t:'Pechvogel',k:'am meisten abbekommen',f:n=>mal(n,'Treffer','Treffer')},{id:'kn',t:'Fotofinish',k:'knappster Sieg',f:n=>n.toFixed(n<.1?3:2).replace('.',',')+' s'}].map(c=>({...BEL.WERT.find(w=>w.id===c.id),...c}));
@@ -2205,7 +2206,7 @@ const tafel=(()=>{
 
   /* ---------- Anzeige ---------- */
   const person=(D,k)=>{const L=D.alle.filter(q=>q.p===k),m=D.M[k],best=(f,mi)=>{const v=L.map(f).filter(x=>x>0);return v.length?(mi?min(...v):max(...v)):0},zeit=(o,f)=>{const v=best(q=>gilt(q)&&ort(q)===o?q[f]:0,1);return v?z2(v):'–'},sp=best(q=>gilt(q)?q.sp||0:0),t={};L.forEach(q=>t[q.w]=(t[q.w]||0)+1);const lt=Object.keys(t).sort((a,b)=>t[b]-t[a])[0],lp=liga(D,mk(Date.now())).find(x=>x.p===k);
-    const hat=m&&m.ok?CAT.filter(c=>{const q=besten(D,c)[0];return q&&q.p===k}):[],W=[[L.length,'Rennen beendet'],[L.filter(q=>q.m>1&&q.pm===1).length,'Siege gegen Freunde'],[zeit('fjord','z'),'Bestzeit Fjord'],[zeit('fjord','b'),'Schnellste Runde Fjord'],[zeit('schanze','z'),'Bestzeit Schanzenberg'],[zeit('schanze','b'),'Schnellste Runde Schanzenberg'],[sp?sp.toFixed(1).replace('.',',')+' m':'–','Weitester Sprung'],[L.length?sek(best(q=>q.d)):'–','Längster Drift'],[L.filter(q=>q.s).length,'Perfekte Starts'],[lp?lp.v:0,'Ligapunkte im '+MON[new Date().getMonth()]],[lt?(CAST.find(c=>c.id===lt)||{name:'–'}).name:'–','Lieblingstier']];
+    const hat=m&&m.ok?CAT.filter(c=>{const q=besten(D,c)[0];return q&&q.p===k}):[],W=[[L.length,'Rennen beendet'],[L.filter(q=>q.m>1&&q.pm===1).length,'Siege gegen Freunde'],...Object.values(BAHNEN).filter(q=>zeit(q.id,'z')!=='–').map(q=>[zeit(q.id,'z'),'Bestzeit '+q.n]),[sp?sp.toFixed(1).replace('.',',')+' m':'–','Weitester Sprung'],[L.length?sek(best(q=>q.d)):'–','Längster Drift'],[L.filter(q=>q.s).length,'Perfekte Starts'],[lp?lp.v:0,'Ligapunkte im '+MON[new Date().getMonth()]],[lt?(CAST.find(c=>c.id===lt)||{name:'–'}).name:'–','Lieblingstier']];
     return`<div class="werte">${W.map(([a,b])=>`<div><b>${esc(a)}</b><span>${b}</span></div>`).join('')}</div>${hat.length?`<h3>${(k===ich0(D)?'Du hältst ':'Hält ')+(hat.length===1?'einen Rekord':hat.length+' Rekorde')}</h3><p>${hat.map(voll).join(', ')}</p>`:''}`};
   const S0=[
     D=>{const jetzt=mk(Date.now()),m=jetzt+monat,L=liga(D,m),da=D.L.filter(q=>q.m>1).map(q=>mk(q.a)),frueh=da.length?min(...da):jetzt,y=floor(m/12),t=MON[m%12]+(y!==floor(jetzt/12)?' '+y:''),meister=monat<0&&L[0];
@@ -2216,7 +2217,7 @@ const tafel=(()=>{
       return`<h3>${wer?nam(m):esc(profil.ich.name)}</h3>${m?person(D,k):'<p>Fahr dein erstes Rennen, dann stehen hier deine Zahlen.</p>'}${wer?'':frei.liste(D,k)}${wer?'<button class="alt" id="tf-i">Zu meinen Zahlen</button>':''}`}];
   const ich0=D=>D.wo(ich);
   /* Kurzfassung fürs Profil: Rennen, Siege, Bestzeit */
-  const kurz=()=>{const D=rechne(),k=ich0(D),L=D.alle.filter(q=>q.p===k);if(!L.length)return null;const f=L.filter(q=>ort(q)==='fjord').length*2>=L.length?'fjord':'schanze',z=L.filter(q=>gilt(q)&&ort(q)===f).map(q=>q.z);return{n:L.length,s:L.filter(q=>q.pl===1).length,z:z.length?z2(min(...z)):'–',o:BAHNEN[f].n}};
+  const kurz=()=>{const D=rechne(),k=ich0(D),L=D.alle.filter(q=>q.p===k);if(!L.length)return null;const zahl=o=>L.filter(q=>ort(q)===o).length,f=Object.keys(BAHNEN).reduce((a,o)=>zahl(o)>zahl(a)?o:a,'fjord'),z=L.filter(q=>gilt(q)&&ort(q)===f).map(q=>q.z);return{n:L.length,s:L.filter(q=>q.pl===1).length,z:z.length?z2(min(...z)):'–',o:BAHNEN[f].n}};
   /* Eigene Bestzeit auf einer Strecke, leer wenn es noch keine gibt */
   const zeit=o=>{if(!online)return'';const D=rechne(),k=ich0(D),z=D.alle.filter(q=>q.p===k&&gilt(q)&&ort(q)===o).map(q=>q.z);return z.length?z2(min(...z)):''};
   const zeig=()=>{[...$('tfseg').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===seite));const x=$('tfbox'),y=x.scrollTop,leer=!Object.keys(C.rows).length;if(stand&&leer){x.innerHTML=`<p style="text-align:center;margin-top:40px">${stand}</p>`;return}
@@ -2229,7 +2230,7 @@ const tafel=(()=>{
   const POKAL='<svg viewBox="0 0 24 24" fill="none" stroke="#1f2d33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0z" fill="#fff"/><path d="M7 6H3.500c0 3.500 1.500 5 4 5.300M17 6h3.500c0 3.500-1.500 5-4 5.300M12 15v4M8 20.500h8"/></svg>';
   const feier=o=>{const x=$('rekord');show('rekord',0);if(!online||!Object.keys(C.rows).length)return;const D=rechne(),k=D.wo(ich||''),q=zeile({...o,pk:k||'neu',gast:0,at:Date.now()});if(!q)return;const gast=!profil.ich.has,L=[];
     for(const c of CAT){if(c.sum||c.id==='ab')continue;const v=c.v(q);if(!v)continue;const B0=besten(D,c)[0],besser=(a,b)=>c.min?a<b-.0005:a>b+.0005;const mein=D.alle.filter(w=>w.p===k&&w.id!==o.id).map(c.v).filter(w=>w>0),m0=mein.length?(c.min?min(...mein):max(...mein)):0;
-      if(B0&&besser(v,B0.v))L.push([1,c,v,gast?'Melde dich an, dann zählt er':B0.p===k?'Dein eigener war '+c.f(B0.v):'Bisher '+nam(D.M[B0.p])+' mit '+c.f(B0.v)]);else if(m0&&besser(v,m0)&&['z','b','zs','bs','sp','d'].includes(c.id))L.push([0,c,v,'Bisher '+c.f(m0)])}
+      if(B0&&besser(v,B0.v))L.push([1,c,v,gast?'Melde dich an, dann zählt er':B0.p===k?'Dein eigener war '+c.f(B0.v):'Bisher '+nam(D.M[B0.p])+' mit '+c.f(B0.v)]);else if(m0&&besser(v,m0)&&(c.o||c.id==='d'))L.push([0,c,v,'Bisher '+c.f(m0)])}
     L.sort((a,b)=>b[0]-a[0]);const z=L.slice(0,2);if(!z.length)return;x.innerHTML=z.map(([g,c,v,t])=>`<li class="${g?'':'klein'}">${POKAL}<span>${g?(gast?'Das wäre ein Rekord: ':'Neuer Rekord: '):'Persönliche Bestleistung: '}${voll(c)}: ${c.f(v)}<small>${t}</small></span></li>`).join('');show('rekord',1);if(z[0][0]){cheer(5);setTimeout(()=>fx('letzte'),350)}};
   const boot=()=>{show('cup',online);if(online)setTimeout(()=>{if(mode==='menu')laden().catch(()=>{})},6000)};
   const wer0=()=>ich;
@@ -2303,7 +2304,7 @@ const room=(()=>{
   const err=t=>$('neterr').textContent=t||'',now=()=>Date.now()+off,int=(v,n)=>{v=Math.trunc(+v);return v>=0&&v<n?v:0};
   const connect=async()=>{if(db)return;uid=await cloud.sign();const d=await cloud.rt();d.ref('.info/serverTimeOffset').on('value',s=>off=s.val()||0);
     await new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('verbindung')),12000);const c=d.ref('.info/connected');const f=s=>{if(s.val()){clearTimeout(t);c.off('value',f);ok()}};c.on('value',f)});db=d};
-  const card=()=>[S.nick,echt('who'),echt('car'),echt('title'),...LOOK.map(echt),net&&net.out||'',2,S.bahn||'fjord'].map((v,i)=>i?v:String(v).replace(/[|]/g,' ')).join('|');
+  const card=()=>[S.nick,echt('who'),echt('car'),echt('title'),...LOOK.map(echt),net&&net.out||'',7,S.bahn||'fjord'].map((v,i)=>i?v:String(v).replace(/[|]/g,' ')).join('|');
   const read=t=>{const a=String(t).split('|');return{name:(a[0]||'Gast').slice(0,14),c:int(a[1],CAST.length),a:int(a[2],GARAGE.length),ti:int(a[3],TITLES.length),l:[HATS,TRAILS,LACKS,GLASSES,NECKS,FLAGS].map((L,i)=>int(a[4+i],L.length)),out:a[10]||'',st:int(a[11],99),bahn:BAHNEN[a[12]]?a[12]:'fjord'}}; /* st = wie viele Strecken das andere Handy kennt */
   const on=(ref,ev,f)=>{ref.on(ev,f,e=>{console.warn(e);err('Kein Zugriff auf den Raum. Sind die Firebase-Regeln gesetzt?')});subs.push(()=>ref.off(ev,f))};
   const busy=f=>async()=>{audio();err('');S.nick=$('nick').value.trim().slice(0,14);if(!S.nick){err('Bitte gib zuerst deinen Namen ein.');$('nick').focus();return}save();for(const b of['mkroom','join'])$(b).disabled=true;$('roomsub').textContent='Verbinde …';
@@ -2330,10 +2331,10 @@ const room=(()=>{
     if(net.evs)net.evs();net.out='';root.child('p/'+uid).set(card());net.race={id:q.id,start:+q.start,pace:clamp(int(q.pace,6),1,5),lvl:clamp(int(q.lvl,5),1,4),bahn:BAHNEN[q.bahn]?q.bahn:'fjord',slots};
     const e=root.child('ev').orderByKey().startAt(q.id);const f=s=>event(s.val());e.on('child_added',f,x=>console.warn(x));net.evs=()=>e.off('child_added',f);
     show('room',0);show('info',0);show('set',0);paused=false;race()};
-  const api={kann:()=>Object.values(net.players).every(p=>p.st>=2),t:()=>(now()-net.race.start)/1000,leute:[],
+  const api={kann:id=>id==='fjord'||Object.values(net.players).every(p=>p.st>=(id==='schanze'?2:7)),t:()=>(now()-net.race.start)/1000,leute:[],
     go(){if(!net.host)return;const P0=net.players,hu=shuffle(Object.keys(P0)).slice(0,MAXP),used=hu.map(u=>P0[u]),fc=shuffle(CAST.map((c,i)=>i).filter(i=>!CAST[i].own&&!used.some(p=>p.c===i))),fg=shuffle(GARAGE.map((_,i)=>i).filter(i=>!used.some(p=>p.a===i)));
       const pack=p=>[p.name,p.c,p.a,p.ti,...p.l].join('|').replace(/["\\]/g,''),slots=[];if(S.netBots!==false)for(let i=hu.length;i<6;i++){const o=outfit();slots.push(['',pack({name:'',c:fc.pop(),a:fg.pop(),ti:0,l:LOOK.map(q=>o[q])})])}
-      hu.forEach(u=>slots.push([u,pack(P0[u])]));const id=root.child('ev').push().key;root.child('ev').remove();root.child('meta').set({host:uid,t:now(),st:'race',bots:S.netBots!==false,race:JSON.stringify({id,start:now()+5200,pace:S.pace,lvl:S.lvl,bahn:api.kann()?bahnNow():'fjord',slots})})},
+      hu.forEach(u=>slots.push([u,pack(P0[u])]));const id=root.child('ev').push().key;root.child('ev').remove();root.child('meta').set({host:uid,t:now(),st:'race',bots:S.netBots!==false,race:JSON.stringify({id,start:now()+5200,pace:S.pace,lvl:S.lvl,bahn:api.kann(bahnNow())?bahnNow():'fjord',slots})})},
     crew(){const L=net.race.slots,my=L.findIndex(o=>o.u===uid);setCount(L.length);const put=(k,i)=>{const o=L[i];seatIn(k,CAST[o.c],o.a,Object.fromEntries(LOOK.map((q,j)=>[q,o.l[j]])));if(k.tag){k.tag.parent&&k.tag.parent.remove(k.tag);k.tag=null}
         Object.assign(k,{slot:i,uid:o.u||null,name:o.u?o.name:'',title:o.ti,mine:false});if(o.u&&o.u!==uid){k.tag=tag(o.name);k.g.add(k.tag)}};
       put(karts[0],my);let n=1;L.forEach((o,i)=>{if(i!==my)put(karts[n++],i)});own();fans()},

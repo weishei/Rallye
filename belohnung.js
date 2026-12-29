@@ -9,7 +9,8 @@ window.RALLYE=(()=>{
   /* Wert eines Rennens je Rekord: min = kleiner ist besser, sum = wird zusammengezählt */
   const WERT=[{id:'z',v:q=>gilt(q)&&ort(q)==='fjord'?q.z:0,min:1},{id:'b',v:q=>gilt(q)&&ort(q)==='fjord'?q.b:0,min:1},{id:'sieg',sum:1,v:q=>q.m>1&&q.pm===1?1:0},{id:'pod',sum:1,v:q=>q.f>=6&&q.e>=2&&q.pl<=3?1:0},
     {id:'d',v:q=>q.d},{id:'s',sum:1,v:q=>q.s},{id:'tu',v:q=>q.tu},{id:'tr',v:q=>q.tr},{id:'au',v:q=>q.au},{id:'ab',v:q=>q.ab},{id:'kn',v:q=>q.kn>0?q.kn:0,min:1},
-    {id:'zs',v:q=>gilt(q)&&ort(q)==='schanze'?q.z:0,min:1},{id:'bs',v:q=>gilt(q)&&ort(q)==='schanze'?q.b:0,min:1},{id:'sp',v:q=>gilt(q)&&q.sp>0?q.sp:0}]; /* kn = Vorsprung beim Sieg in Sekunden */
+    {id:'zs',v:q=>gilt(q)&&ort(q)==='schanze'?q.z:0,min:1},{id:'bs',v:q=>gilt(q)&&ort(q)==='schanze'?q.b:0,min:1},{id:'sp',v:q=>gilt(q)&&q.sp>0?q.sp:0},
+    ...['gezeiten','hafen','geysir','sturm','monaco'].flatMap(o=>[{id:'z-'+o,v:q=>gilt(q)&&ort(q)===o?q.z:0,min:1},{id:'b-'+o,v:q=>gilt(q)&&ort(q)===o?q.b:0,min:1}])]; /* kn = Vorsprung beim Sieg in Sekunden */
   const KNAPP=.1; /* bis hierher heißt es Fotofinish */
   /* Zusammengeführte Profile und mitgenommene Gast-Rennen zählen für eine Person */
   const rechne=(rows,paare)=>{const V={...paare};for(const q of Object.values(rows))if(q.l&&q.von!==q.zu&&!V[q.von])V[q.von]=q.zu;const wo=k=>{let n=0;while(V[k]&&n++<8)k=V[k];return k};
