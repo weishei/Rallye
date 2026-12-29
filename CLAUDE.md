@@ -33,6 +33,7 @@
 - `HOME` ist eine eigene kleine Bühne auf dem Fjord, nur im Modus `menu` sichtbar. Das Auto dreht sich, die Kamera steht fest. `camera` rechnet das Bild in die freie Fläche ein: Ändert sich die Höhe der Knöpfe, dort die Randwerte in `pass(...)` anpassen.
 - Der Schriftzug besteht aus eigenen Buchstaben (`LET`, `LOGO`), keine Schriftart. Er hängt als Schild an der Garage, kein zweiter Titel im Bild.
 - Startseite: eine Hauptaktion („Losfahren“ oder „Zum Raum“), daneben nur „Mit Freunden“ und „Umziehen“. Alles andere gehört ins Menü oder in `#wardrobe`.
+- Erklärvideo `film`: Datei liegt nur bei Dreikampf (`/Dreikampf/profil-rallye.mp4`). Zu finden bei „Wie heißt du in Dreikampf?“ und im eigenen Profil unter „Profil mitnehmen“. Ändern sich die Anmeldeschritte, passt das Video nicht mehr.
 - Texte beim Anmelden: immer nur eine Frage pro Schritt, keine Fachwörter.
 
 ## Bestenliste (`tafel`)
