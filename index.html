@@ -96,7 +96,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
     <div class="duo"><button class="alt" id="friends" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.500" cy="8" r="4"/><path d="M1 20a7.500 7.500 0 0 1 15 0z"/><circle cx="17" cy="9" r="3.200"/><path d="M17.500 20h5.500a6 6 0 0 0-8-5.600 9 9 0 0 1 2.500 5.600z"/></svg>Mit Freunden</button><button class="alt" id="dressup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L2 7l2.500 4L7 9.500V21h10V9.500L19.500 11 22 7l-6-4a4 4 0 0 1-8 0z"/></svg>Umziehen</button></div>
   </div>
   <div id="wardrobe" hidden>
-    <div class="quick"><button id="dice"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="currentColor"><circle cx="8" cy="8" r="1.700"/><circle cx="16" cy="8" r="1.700"/><circle cx="12" cy="12" r="1.700"/><circle cx="8" cy="16" r="1.700"/><circle cx="16" cy="16" r="1.700"/></g></svg>Zufall</button><p id="hint">Zum Drehen wischen</p><button id="sky"></button></div>
+    <div class="quick"><button id="dice"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="currentColor"><circle cx="8" cy="8" r="1.700"/><circle cx="16" cy="8" r="1.700"/><circle cx="12" cy="12" r="1.700"/><circle cx="8" cy="16" r="1.700"/><circle cx="16" cy="16" r="1.700"/></g></svg>Zufall</button><p id="hint">Zum Drehen wischen</p></div>
     <div class="sheet">
       <div id="groups" role="group" aria-label="Bereich"></div>
       <div id="tabs" role="tablist"></div>
@@ -1311,7 +1311,7 @@ const giveItem=k=>{const r=rankOf(k),L=LUCK[r===1?0:r<=3?1:2];let x=random()*Obj
 
 /* ---------- Aufzeichnung: ein Eintrag je Rennen und Mensch, für Rekorde und Auswertung ----------
    Wird erst auf dem Handy gesammelt (rallye_queue) und dann übertragen. Nur auf der Webseite, nicht im Claude-Artefakt. */
-const VER='2026-12-29.4',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
+const VER='2026-12-29.5',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const r2=x=>Math.round(x*100)/100,rid=()=>Array.from({length:20},()=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789'[floor(random()*60)]||'x').join('');
 const note=(k,w)=>{if(!rec||rec.fertig||rec.x.ziel)return;if(w===undefined){rec[k]=(rec[k]||0)+1;return}const o=rec[k]=rec[k]||{};o[w]=(o[w]||0)+1};
@@ -1538,7 +1538,7 @@ const stage=()=>{reset();const[x,z]=place(START+16,0),p=at(START+16);Object.assi
 const toMenu=()=>{HOME.t=9;dress(false);if(SND)SND.levels(S.snd,S.mus);recEnd('menue');song(null);if(net)net.race=null;mode='menu';mix=true;neu.sehen();if(frei)frei.pruefen();show('rev',0);paused=false;show('menu',1);show('hud',0);show('end',0);show('set',0);hush();stage()};
 let countT=0,lastN='',rev=0;
 const REV=1.6; /* Sekunden bis Vollgas; gelber Bereich 68 bis 90 % = perfekter Start */
-const race=()=>{if(dressed)dress(false);audio();song(null);recEnd('neustart');jubel=null;reset();recStart();mode='count';neu.zeig();show('netz',0);countT=3.6;lastN='';rev=0;show('rev',1);camH=me.h;shown={};$('msg').textContent='';$('big').textContent='';show('menu',0);show('end',0);show('hud',1)};
+const race=()=>{if(dressed)dress(false);audio();song(null);recEnd('neustart');jubel=null;wetter();reset();recStart();mode='count';neu.zeig();show('netz',0);countT=3.6;lastN='';rev=0;show('rev',1);camH=me.h;shown={};$('msg').textContent='';$('big').textContent='';show('menu',0);show('end',0);show('hud',1)};
 const time=(t,n=2)=>{const e=10**n,g=Math.round(t*e),m=floor(g/60/e);return m+':'+((g-m*60*e)/e).toFixed(n).padStart(3+n,'0').replace('.',',')},sekd=t=>t.toFixed(t<.01?3:2).replace('.',',')+' s';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const results=()=>{if(mode!=='end'&&rec){const o=recPack('');tafel.feier(o);frei.ziel(o)}mode='end';const list=[...karts].sort((a,b)=>rankOf(a)-rankOf(b)),r=rankOf(me);
@@ -1554,12 +1554,13 @@ const face=(id,c)=>c.pic?`<img src="${c.pic}" alt="">`:c.i||(id==='titles'?c.n:c
 $('strips').innerHTML=TABS.map(([k,n])=>`<div class="strip${k==='titles'?' text':''}" id="${k}" role="group" aria-label="${n} wählen" hidden></div>`).join('');for(const[id]of TABS)fill(id);
 $('groups').innerHTML=GROUPS.map(g=>`<button>${g[0]}</button>`).join('');[...$('groups').children].forEach((b,i)=>b.onclick=()=>tab(GROUPS[i][1][0]));$('dressup').onclick=()=>dress(true);$('ready').onclick=()=>dress(false);
 $('tabs').innerHTML=GROUPS.flatMap(g=>g[1]).map(k=>TABS.find(t=>t[0]===k)).map(([k,n])=>`<button role="tab" id="tab-${k}">${n}</button>`).join('');for(const[k]of TABS)$('tab-'+k).onclick=()=>tab(k);
-const ICON={tag:'<circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',abend:'<path d="M6 16a6 6 0 0 1 12 0z" fill="currentColor"/><path d="M2 16h20M6 20h12M12 4v3M4 8l2 2M20 8l-2 2"/>',winter:'<path d="M12 2v20M3.300 7l17.400 10M20.700 7L3.300 17M9.500 4L12 6.500 14.500 4M9.500 20l2.500-2.500 2.500 2.500"/>'};
-const setMood=id=>{mood(id);document.body.dataset.mood=id;$('sky').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+ICON[id]+'</svg>'+MOODS[id].n;$('sky').setAttribute('aria-label','Stimmung: '+MOODS[id].n+', antippen zum Wechseln');
+const setMood=id=>{mood(id);document.body.dataset.mood=id;
   /* Kopfzeile des Handys in Himmelfarbe */
   const c='#'+new T.Color(MOODS[id].bot).lerp(new T.Color(MOODS[id].top),.78).getHexString();let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=c;document.documentElement.style.background=c};
 $('dice').onclick=()=>{ablegen();for(const q of['hats','gls','necks','flags','trails','paints']){const O=LISTS[q].map((_,i)=>i).filter(i=>!frei||frei.ok(KEYS[q],i));S[KEYS[q]]=O[floor(random()*O.length)]}pick();reveal()};
-setMood(MOODS[S.mood]?S.mood:'tag');$('sky').onclick=()=>{setMood(MOODS[S.mood].next);save()};
+setMood(MOODS[S.mood]?S.mood:'tag');
+/* Tageszeit und Wetter wechseln von selbst mit jedem Rennen. Mit Freunden bestimmt sie die Nummer des Rennens, damit alle dasselbe sehen */
+const wetter=()=>{const K=Object.keys(MOODS);setMood(live()?K[[...String(net.race.id)].reduce((a,c)=>a+c.charCodeAt(0),0)%K.length]:MOODS[S.mood].next);save()};
 let after=null;const info=f=>{after=f;show('info',1)};
 $('ask').onclick=()=>{$('close').onclick();info(null)};$('gotit').onclick=()=>{S.seen=true;save();show('info',0);after&&after()};
 $('again').onclick=()=>{if(net){net.go();return}mix=true;race()};$('start').onclick=()=>{if(net){room.open();return}S.seen?race():info(race)};$('back').onclick=$('quit').onclick=()=>{if(net){net.leaveRace();return}toMenu()};
