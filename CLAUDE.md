@@ -19,6 +19,7 @@
 - Feldlängen in `pack2`/`take` und `card`/`read` gehören zusammen. Regeln in `database.rules.json` mitziehen und Sebastian sagen, dass er sie in der Konsole neu einfügen muss.
 - Spannung (29.12.2026): Computerfahrer verteilen sich gleichmäßig auf die Freunde (`k.mit`, gesetzt in `own`). Wer hinter dem vordersten Freund liegt, bekommt bis zu 3 % Tempo (`drive`, nur mit Freunden). Beides an Proberennen abgestimmt.
 - Hinweis bei schlechter Verbindung (`stockt`): bestätigt die Datenbank eigene Meldungen länger als 1,2 s nicht, liegt es am eigenen Handy, sonst am anderen. Dauer steht in `technik.eigen` und `technik.fremd`.
+- Einladen: erst eine Hauptsache („Freunde einladen“), der Code ist der zweite Weg und startet nach vier Zeichen von selbst. Im Raum wechselt die Hauptsache: allein „Link verschicken“, ab zwei Leuten „Rennen starten“.
 - Der Knopf „Mit Freunden fahren“ erscheint nur auf github.io und localhost.
 
 ## Gegenstände werfen
@@ -37,6 +38,7 @@
 - Bei neuen Feldern `VER` hochzählen und die Obergrenze von 4000 Zeichen beachten.
 
 ## Profil (gemeinsam mit Dreikampf)
+- Eigenes Profil (`V.mein`): oben Bild, Name, drei Zahlen und die nächste Belohnung, darunter nur Dinge, die man wirklich braucht. PIN, Code und Video stehen zusammen unter `V.geraete`.
 - `profil` liest `players`, `results`, `solo`, `alias`, `pins`, `profiles`, `config/founder` und schreibt nur `players` (Name, `seen`), `pins` und `alias`, immer in der Form, die Dreikampf schreibt. Nie einen vorhandenen `players`-Eintrag mit `set` überschreiben (laufendes Quiz).
 - Richtung beim Zusammenführen wie `mergeDir` in Dreikampf: Ziel ist das zuletzt benutzte Profil. Ändert sich das dort, hier nachziehen.
 - Rennen tragen `pk`, einen Prüfwert der Kennung, nie die Kennung selbst. Beim Auswerten `alias` (Kennungen in Prüfwerte umrechnen) und Einträge mit `typ:'link'` (`von` gehört zu `zu`) beachten. Ganz frühe Einträge haben kein `pk`, nur `u`.
@@ -46,7 +48,7 @@
 - `HOME` ist eine eigene kleine Bühne auf dem Fjord, nur im Modus `menu` sichtbar. Das Auto dreht sich, die Kamera steht fest. `camera` rechnet das Bild in die freie Fläche ein: Ändert sich die Höhe der Knöpfe, dort die Randwerte in `pass(...)` anpassen.
 - Der Schriftzug besteht aus eigenen Buchstaben (`LET`, `LOGO`), keine Schriftart. Er hängt als Schild an der Garage, kein zweiter Titel im Bild.
 - Startseite: eine Hauptaktion („Losfahren“ oder „Zum Raum“), daneben nur „Mit Freunden“ und „Umziehen“. Alles andere gehört ins Menü oder in `#wardrobe`.
-- Erklärvideo `film`: Datei liegt nur bei Dreikampf (`/Dreikampf/profil-rallye.mp4`). Zu finden bei „Wie heißt du in Dreikampf?“ und im eigenen Profil unter „Profil mitnehmen“. Ändern sich die Anmeldeschritte, passt das Video nicht mehr.
+- Erklärvideo `film`: Datei liegt nur bei Dreikampf (`/Dreikampf/profil-rallye.mp4`). Zu finden bei „Wie heißt du in Dreikampf?“ und im eigenen Profil unter „Auf einem anderen Handy spielen“. Ändern sich die Anmeldeschritte, passt das Video nicht mehr.
 - Beim Aussuchen der Garagenwand rollt das Auto aus dem Bild (`HOME.w`), sonst sieht man das Bild nicht.
 - Tageszeit und Wetter (`MOODS`) wechseln von selbst mit jedem Rennen (`wetter`), mit Freunden für alle gleich. Einen Knopf dafür wollte Basti ausdrücklich nicht.
 - Texte beim Anmelden: immer nur eine Frage pro Schritt, keine Fachwörter.
@@ -70,6 +72,7 @@
 ## Auswertung (`ausw`, `auswertung.js`)
 - Nur für den Gründer, zu finden im Profil. `auswertung.js` wird erst beim Öffnen geladen und rechnet aus `rallye/races`.
 - Freigabe je Gerät: `rallye/leitung/ANMELDUNG` muss gleich `rallye/kennwort` sein (Basti legt es in der Konsole an, mindestens acht Zeichen). Das Kennwort nie ins Projekt schreiben. Ändert er es, sind alle Geräte wieder gesperrt.
+- Aufbau: eine Übersicht mit sechs Fragen und je einer Antwort (`antworten`), dahinter die Einzelheiten (`S`). Keine Prozente unter der Mindestmenge, stattdessen „3 von 10“ und wie viel noch fehlt. Keine Fachwörter, keine Abschnittsnummern ohne Ortsangabe (`wo`).
 - Jede Zahl nennt ihre Grundlage. Urteile nur über Zufall hinaus (`bereich`), darunter „zu wenig Daten“, Mindestmengen in `MIN`. Einträge mit dem Namen „Test“ und Zeiten unter 50 s fallen heraus.
 - `wirkung` (ab 2026-12-28.5): je Gegenstand Anzahl und gewonnene Plätze sechs Sekunden nach dem Einsatz, `ohne` ist der Vergleich ohne Einsatz.
 - Eine Seite zum Mitschauen von Spielern ist ausdrücklich nicht gewünscht.

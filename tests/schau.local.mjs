@@ -31,7 +31,7 @@ const bild=async(pg,n)=>{mkdirSync(HIER+'/bilder',{recursive:true});try{await pg
 
 
 const AUS=process.env.AUS||'/tmp/s',ID=n=>('T'+createHash('sha256').update(n).digest('hex')).slice(0,28),pin=(u,p)=>{let x=5381;for(const c of u+':'+p+':dk')x=((x*33)^c.charCodeAt(0))>>>0;return x.toString(36)},key=i=>createHash('sha256').update('rallye:'+i).digest('hex').slice(0,24);
-await D('reset');const E=JSON.parse(lies('/mnt/user-data/uploads/ec0f7c23-rallye-daten-2026-12-29.json','utf8')).rennen,put={'rallye/kennwort':'nurzumtesten'};
+await D('reset');const E=JSON.parse(lies('/mnt/user-data/uploads/d4a8e8c6-rallye-daten-2026-12-29.json','utf8')).rennen,put={'rallye/kennwort':'nurzumtesten'};
 E.forEach((o,i)=>{const{fahrer,...r}=o;put['rallye/races/'+o.id]={u:'u'+fahrer,s:o.at,d:JSON.stringify({...r,name:fahrer,pk:key(ID(fahrer))})}});
 const K={'config/founder':{u:ID('Basti')}};for(const n of['Basti','Selina'])K['players/'+ID(n)]={name:n,g:'',t:Date.now()-1e6,seen:Date.now()-1e6,ans:{}};K['pins/'+ID('Basti')]={h:pin(ID('Basti'),'1234'),at:1};K['profiles/'+ID('Basti')]={fig:'phoenix',col:'#ffc93c',eq:{pet:'katze'}};
 await D('put',put);
