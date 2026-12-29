@@ -1,6 +1,7 @@
 # Dreikampf Rallye
 
 - Alles steckt in `index.html` (three.js 0.147 von jsdelivr, kein Build). Kommentare und Texte auf Deutsch, Texte ohne Fachbegriffe.
+- Hier arbeiten mehrere Claude-Sitzungen. Vor jeder Arbeit `git pull`, nur eigene Änderungen einspielen und nie `index.html` durch eine ältere Kopie ersetzen (am 29.12.2026 ging so das Erklärvideo kurz verloren).
 - Sebastian ist kein Programmierer: Änderungen kurz und alltagssprachlich erklären.
 - Nur Tiere und Haustier-Autos aus Dreikampf verwenden. Reines Rennspiel, keine anderen Spielarten hineinmischen.
 - Das Fahrgefühl ist abgestimmt. Lenkung und Drift (`drive`, `steerNow`) nur auf ausdrücklichen Wunsch ändern.
