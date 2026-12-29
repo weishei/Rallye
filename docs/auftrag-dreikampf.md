@@ -3,7 +3,7 @@
 Auftraggeber: Basti (Freigabe Rallye-Stufe 4, 28.12.2026). Dieser Auftrag ändert das Repo **Dreikampf**, nicht dieses hier.
 
 ## Ziel
-Wer in der Rallye etwas gewinnt (13 Belohnungen, z. B. Rennhelm oder Siegerkranz), kann es auch im Quiz anziehen. Gesperrtes steht dort mit Bedingung („Rallye: 3 Rennen beenden“).
+Wer in der Rallye etwas gewinnt (14 Belohnungen, z. B. Rennhelm oder Siegerkranz), kann es auch im Quiz anziehen. Gesperrtes steht dort mit Bedingung („Rallye: 3 Rennen beenden“).
 
 ## Regeln
 - Quiz-Level, XP, Monatsliga und alle bestehenden Freischaltungen bleiben unverändert.
@@ -40,7 +40,7 @@ Was die Stellen tun: 1. Datei laden, 2. Zeichnungen und Bedingungen anhängen, 3
 ## Prüfen
 - Syntax-Prüfung und Hook-Kopie wie in der CLAUDE.md beschrieben.
 - Garderobe: Unter Hut steht „Rennhelm“, unter Jubel „Zieleinlauf“, gesperrt mit Hinweis.
-- `UNLOCKS` und `ITEMS` haben je 13 Einträge mehr, Level und XP aller Personen sind vorher und nachher gleich.
+- `UNLOCKS` und `ITEMS` haben je 14 Einträge mehr, Level und XP aller Personen sind vorher und nachher gleich.
 - Mit blockierter `belohnung.js` startet das Quiz ohne Fehler.
 
 ## Danach

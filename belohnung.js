@@ -7,7 +7,8 @@ window.RALLYE=(()=>{
   const gilt=q=>q.t===3&&q.r===3&&q.z>68&&q.b>22; /* Bestzeiten nur beim Standard-Tempo; schneller ist nicht möglich */
   /* Wert eines Rennens je Rekord: min = kleiner ist besser, sum = wird zusammengezählt */
   const WERT=[{id:'z',v:q=>gilt(q)?q.z:0,min:1},{id:'b',v:q=>gilt(q)?q.b:0,min:1},{id:'sieg',sum:1,v:q=>q.m>1&&q.pm===1?1:0},{id:'pod',sum:1,v:q=>q.f>=6&&q.e>=2&&q.pl<=3?1:0},
-    {id:'d',v:q=>q.d},{id:'s',sum:1,v:q=>q.s},{id:'tu',v:q=>q.tu},{id:'tr',v:q=>q.tr},{id:'au',v:q=>q.au},{id:'ab',v:q=>q.ab}];
+    {id:'d',v:q=>q.d},{id:'s',sum:1,v:q=>q.s},{id:'tu',v:q=>q.tu},{id:'tr',v:q=>q.tr},{id:'au',v:q=>q.au},{id:'ab',v:q=>q.ab},{id:'kn',v:q=>q.kn>0?q.kn:0,min:1}]; /* kn = Vorsprung beim Sieg in Sekunden */
+  const KNAPP=.1; /* bis hierher heißt es Fotofinish */
   /* Zusammengeführte Profile und mitgenommene Gast-Rennen zählen für eine Person */
   const rechne=(rows,paare)=>{const V={...paare};for(const q of Object.values(rows))if(q.l&&q.von!==q.zu&&!V[q.von])V[q.von]=q.zu;const wo=k=>{let n=0;while(V[k]&&n++<8)k=V[k];return k};
     const L=Object.entries(rows).filter(([,q])=>!q.l).map(([id,q])=>({...q,id,p:wo(q.p)})),M={};for(const q of L){const m=M[q.p]=M[q.p]||{p:q.p,n:'',w:q.w,a:0,ok:0};if(!q.g)m.ok=1;if(q.a>=m.a){m.a=q.a;m.w=q.w;if(q.n)m.n=q.n}else if(!m.n)m.n=q.n}
@@ -17,9 +18,9 @@ window.RALLYE=(()=>{
   /* Liga: 1 Punkt fürs Ankommen, 1 für jeden geschlagenen Freund */
   const liga=(D,m)=>{const o={};for(const q of D.L){if(q.m<2||mk(q.a)!==m)continue;const w=o[q.p]=o[q.p]||{p:q.p,v:0,n:0,s:0};w.v+=1+max(0,min(q.m,3)-q.pm);w.n++;if(q.pm===1)w.s++}return Object.values(o).sort((a,b)=>b.v-a.v||b.s-a.s||a.n-b.n)};
   /* Was jemand bisher geschafft hat */
-  const LEER={rennen:0,freunde:0,fsiege:0,erster:0,start:0,turbo:0,drift:0,best:0,rekord:0,meister:0,halte:0};
+  const LEER={rennen:0,freunde:0,fsiege:0,erster:0,start:0,turbo:0,drift:0,best:0,rekord:0,meister:0,halte:0,foto:0};
   const werte=D=>{const W={},w=p=>W[p]=W[p]||{...LEER},bz={},top={},mon={};
-    for(const q of [...D.alle].sort((a,b)=>a.a-b.a)){const x=w(q.p);x.rennen++;if(q.m>1){x.freunde++;if(q.pm===1)x.fsiege++;mon[mk(q.a)]=1}if(q.f>=6&&q.e>=2&&q.pl===1)x.erster++;x.start+=q.s?1:0;x.turbo+=+q.tu||0;x.drift=max(x.drift,+q.d||0);
+    for(const q of [...D.alle].sort((a,b)=>a.a-b.a)){const x=w(q.p);x.rennen++;if(q.m>1){x.freunde++;if(q.pm===1)x.fsiege++;mon[mk(q.a)]=1}if(q.f>=6&&q.e>=2&&q.pl===1)x.erster++;if(q.kn>0&&q.kn<=KNAPP+1e-6)x.foto++;x.start+=q.s?1:0;x.turbo+=+q.tu||0;x.drift=max(x.drift,+q.d||0);
       if(gilt(q)){if(bz[q.p]&&q.z<bz[q.p]-.0005)x.best++;bz[q.p]=min(bz[q.p]||999,q.z)}
       if(D.M[q.p].ok)for(const c of WERT){if(c.sum||c.id==='ab')continue;const v=c.v(q),t=top[c.id];if(!v||(t&&!(c.min?v<t.v-.0005:v>t.v+.0005)))continue;if(t&&t.p!==q.p)x.rekord++;top[c.id]={p:q.p,v}}}
     for(const c of WERT){const b=besten(D,c)[0];if(b)w(b.p).halte++}
@@ -38,7 +39,8 @@ window.RALLYE=(()=>{
     {id:'t_blitzstart',s:'title',n:'Blitzstarter',k:'start',z:25,t:'25 perfekte Starts'},
     {id:'t_drift',s:'title',n:'Driftkönig',k:'turbo',z:150,t:'150 Drift-Turbos zünden'},
     {id:'t_rekord',s:'title',n:'Rekordjäger',k:'rekord',z:5,t:'5 fremde Rekorde brechen'},
-    {id:'t_rallye',s:'title',n:'Rallye-Meister',k:'meister',z:1,t:'1 Monat in der Rallye-Liga gewinnen'}];
+    {id:'t_rallye',s:'title',n:'Rallye-Meister',k:'meister',z:1,t:'1 Monat in der Rallye-Liga gewinnen'},
+    {id:'t_foto',s:'title',n:'Fotofinish',k:'foto',z:1,t:'1 Rennen mit höchstens 0,1 Sekunden Vorsprung gewinnen'}];
   const BY=Object.fromEntries(L.map(b=>[b.id,b])),hat=(b,w)=>!!w&&w[b.k]>=b.z-1e-6;
   /* ---------- Zeichnungen ---------- */
   const g=(x,y,b)=>'<g transform="translate('+x+' '+y+')">'+b+'</g>',karo=(x,y,s,n,m)=>{let o='';for(let i=0;i<n;i++)for(let j=0;j<m;j++)if((i+j)%2)o+='<rect x="'+(x+i*s)+'" y="'+(y+j*s)+'" width="'+s+'" height="'+s+'" fill="#1b1c23"/>';return o};
@@ -67,4 +69,4 @@ window.RALLYE=(()=>{
     const D=rechne(T.rows,T.paare),w=werte(D)[D.wo(await hash(u))]||{...LEER},alt=JSON.stringify(mein);mein={u,w};put('rallye_werte',mein);if(JSON.stringify(mein)!==alt&&o.neu)o.neu()};
   /* Fehler (kein Netz, Regeln) stören das Quiz nie; nachgesehen wird auch nach der Rückkehr aus der Rallye */
   const start=o=>{const f=()=>lauf(o).catch(e=>{try{console.warn('Rallye',e)}catch(x){}});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-zuletzt>60000)f()});return f()};
-  return{gilt,WERT,rechne,besten,liga,mk,werte,LEER,L,BY,hat,Z,BG,JUBEL,karo,start,frei,offen:(u,ich)=>Object.fromEntries(L.filter(b=>frei(b.id,u,ich)).map(b=>[b.id,1])),stand,ICON:{zieleinlauf:'🏁'},ITEMS:Object.fromEntries(L.map(b=>[b.id,{s:b.s,n:b.n}])),text:id=>'Rallye: '+BY[id].t}})();
+  return{gilt,WERT,KNAPP,rechne,besten,liga,mk,werte,LEER,L,BY,hat,Z,BG,JUBEL,karo,start,frei,offen:(u,ich)=>Object.fromEntries(L.filter(b=>frei(b.id,u,ich)).map(b=>[b.id,1])),stand,ICON:{zieleinlauf:'🏁'},ITEMS:Object.fromEntries(L.map(b=>[b.id,{s:b.s,n:b.n}])),text:id=>'Rallye: '+BY[id].t}})();

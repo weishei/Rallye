@@ -13,7 +13,12 @@
 - Jedes Handy rechnet nur Autos mit `k.mine`. Computerfahrer und Verschwundene rechnet `driver()`. Fremde Autos laufen über `follow()`.
 - Ob ein Treffer zählt, entscheidet das Handy des Getroffenen.
 - Feldlängen in `pack2`/`take` und `card`/`read` gehören zusammen. Regeln in `database.rules.json` mitziehen und Sebastian sagen, dass er sie in der Konsole neu einfügen muss.
+- Spannung (29.12.2026): Computerfahrer verteilen sich gleichmäßig auf die Freunde (`k.mit`, gesetzt in `own`). Wer hinter dem vordersten Freund liegt, bekommt bis zu 3 % Tempo (`drive`, nur mit Freunden). Beides an Proberennen abgestimmt.
 - Der Knopf „Mit Freunden fahren“ erscheint nur auf github.io und localhost.
+
+## Gegenstände werfen
+- `useItem(k,w)`: ohne `w` wie üblich, `w=-1` nach hinten, `w=1` nach vorn. `WURF` nennt die übliche Richtung. Am Knopf: antippen, runter oder hoch wischen. `um` heißt andersherum und wird im Netz als letztes Feld mitgeschickt.
+- Nach vorn geworfene Marmelade fliegt `FLUG` Sekunden, der Werfer ist danach vier Sekunden ausgenommen.
 
 ## Ton
 - `mkSound` erzeugt alles selbst (keine Dateien): `sfx` Geräusche, `song` Musik, `motor`. Rangfolge: Treffer, Turbo und Gegenstände, Musik, ganz hinten der Motor.
@@ -22,6 +27,7 @@
 
 ## Aufzeichnung der Rennen
 - Ein Eintrag je Rennen und Mensch (`rec…`), erst auf dem Handy (`rallye_queue`), dann nach `rallye/races/ID`. Jeder kann nur die eigenen Einträge abfragen, ändern niemand.
+- `technik.rechen` ist die Rechenzeit je Bild, `technik.bild` die ganze Arbeit samt Grafik (alle zwei Sekunden ein Bild gemessen). Unter 16,7 ms sind 60 Bilder möglich.
 - Bei neuen Feldern `VER` hochzählen und die Obergrenze von 4000 Zeichen beachten.
 
 ## Profil (gemeinsam mit Dreikampf)
@@ -41,6 +47,7 @@
 - Zu jedem beendeten Rennen kommt eine Kurzzeile nach `rallye/board/ID` (`zeile`), lesbar für alle, ohne `u`. Reihenfolge beim Übertragen: erst `races`, dann `board`, das prüft die Datenbank.
 - Alle Tabellen rechnet das Handy aus den Zeilen (`rechne`, `besten`, `liga`). Neue Rekorde: Eintrag in `CAT`. Neue Felder nur in `zeile`, alte Zeilen haben sie dann nicht.
 - Bestzeiten nur bei Tempo 3 und 3 Runden. Liga nur Rennen mit Freunden: 1 Punkt fürs Ankommen, 1 je geschlagenem Freund. Gäste stehen erst nach dem Anmelden in den Listen.
+- Zielzeiten (`k.done`) sind auf Tausendstel genau zurückgerechnet und gehen mit drei Stellen ins Netz, sonst sehen zwei Handys verschiedene Sieger. Anzeige in Hundertsteln, bei Gleichstand Tausendstel. Fotofinish: höchstens `BEL.KNAPP` (0,1 s), `kn` in der Zeile ist der Vorsprung beim Sieg.
 - Zeilen werden unter `rallye_tafel` gemerkt, geladen wird nur Neues (`s`).
 
 ## Freischalten (`frei`)
