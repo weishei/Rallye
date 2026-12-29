@@ -34,6 +34,7 @@ jobs:
       - name: Alle Prüfungen
         run: node tests/pruefen.mjs
         env:
+          ONLINE: https://weishei.github.io/Rallye/index.html
           BASIS: ${{ github.event.before || github.event.pull_request.base.sha }}
       - name: Bilder vom Fehler aufheben
         if: failure()
