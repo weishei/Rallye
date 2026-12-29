@@ -48,6 +48,7 @@
 - `DKR` ist wörtlich aus Dreikampf geholt: ändern sich dort Regeln, `node tools/dreikampf-regeln.mjs PFAD/index.html index.html` ausführen, nie von Hand ändern.
 - Neue Sachen immer hinten an die Listen und an `DK` hängen (Reihenfolge steht in Einstellungen und im Netz).
 - Anprobe: Gesperrtes liegt in `probe`, gespeichert und an andere geschickt wird nur `echt(...)`. Neue Stellen, die das eigene Aussehen weitergeben, müssen `echt` benutzen.
+- Hinweis `gruss` (einmal je Gerät, später nur, wenn etwas Getragenes gesperrt ist): zeigen statt erklären. Großes Bild mit Balken, drei schnell erreichbare Belohnungen (`naechste`, geordnet nach `MUEHE`), höchstens zwei kurze Sätze. Nur Zahlen nennen, die stimmen („Ohne Hut“ ist keine Sache).
 - Pokale auf dem Schild (`pokale`): je gehaltenem Rekord einer (höchstens fünf), ein großer ab dem ersten Ligasieg.
 
 ## Auswertung (`ausw`, `auswertung.js`)
