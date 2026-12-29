@@ -128,12 +128,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 #rev.hot i{background:var(--red);opacity:1}
 #msg{position:absolute;left:84px;right:112px;top:14px;text-align:center}
 #msg span{display:inline-block;background:var(--ink);color:#fff;border-radius:14px;padding:6px 12px;font-size:15px;line-height:1.25;white-space:pre-line}
+#netz{position:absolute;left:20px;top:116px;max-width:calc(100% - 140px);display:flex;align-items:center;gap:7px;background:var(--paper);border-radius:12px;padding:4px 11px 4px 9px;font-size:14px;line-height:1.2;font-weight:600}#netz[hidden]{display:none}#netz svg{flex:none;width:17px;height:17px;color:var(--red)}
+#neu{position:fixed;z-index:70;left:50%;top:calc(env(safe-area-inset-top,0px) + 72px);transform:translateX(-50%);width:auto;margin:0;min-height:46px;padding:0 20px;border-radius:23px;background:var(--sun);color:var(--ink);font-family:inherit;font-weight:700;font-size:16px;line-height:1;border:0;white-space:nowrap;box-shadow:0 4px 14px rgba(31,45,51,.28)}#neu[hidden]{display:none}
 #knob{position:absolute;width:128px;height:44px;margin:-22px 0 0 -64px;border-radius:22px;background:rgba(247,244,236,.3)}
 #knob i{position:absolute;left:42px;top:0;width:44px;height:44px;border-radius:50%;background:var(--paper)}
 #knob.drift{background:rgba(233,176,68,.55)}
 </style>
 <section id="hud" hidden>
-  <div id="place"></div><div id="lap"></div>
+  <div id="place"></div><div id="lap"></div><div id="netz" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 9.500a13 13 0 0 1 18 0M7 14a7.500 7.500 0 0 1 10 0M4 21L20 4"/><circle cx="12" cy="18.500" r="1.400" fill="currentColor" stroke="none"/></svg><span></span></div>
   <canvas id="map" width="184" height="224" aria-hidden="true"></canvas>
   <button class="round" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></button>
   <div id="big"></div><div id="rev" hidden><div><i></i></div><span>Halten gibt Gas, Ziel ist Gelb</span></div><div id="msg"></div>
@@ -233,9 +235,11 @@ input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked:
   <div class="sheet"><h2 id="verdict"></h2><p id="knapp" hidden></p><ul id="rekord" hidden></ul><ul id="beute" hidden></ul><ol id="rank"></ol>
     <p id="endwait" hidden></p><button class="go" id="again">Noch ein Rennen</button><button class="alt" id="back">Fahrer und Garderobe</button></div>
 </section>
+<button id="neu" hidden>Neue Version da, jetzt laden</button>
 <p id="fail" hidden>Die 3D-Grafik konnte nicht geladen werden. Bitte Verbindung prüfen und die Seite neu laden.</p>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="three.min.js"></script>
+<script>/* Grafik-Bibliothek liegt im Projekt; nur wenn sie fehlt, kommt sie von außen (Prüfsumme muss stimmen) */window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"><\/script>')</script>
 <script>
 {
 const $=id=>document.getElementById(id), T=window.THREE;
@@ -1307,13 +1311,13 @@ const giveItem=k=>{const r=rankOf(k),L=LUCK[r===1?0:r<=3?1:2];let x=random()*Obj
 
 /* ---------- Aufzeichnung: ein Eintrag je Rennen und Mensch, für Rekorde und Auswertung ----------
    Wird erst auf dem Handy gesammelt (rallye_queue) und dann übertragen. Nur auf der Webseite, nicht im Claude-Artefakt. */
-const VER='2026-12-29.3',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
+const VER='2026-12-29.4',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const r2=x=>Math.round(x*100)/100,rid=()=>Array.from({length:20},()=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789'[floor(random()*60)]||'x').join('');
 const note=(k,w)=>{if(!rec||rec.fertig||rec.x.ziel)return;if(w===undefined){rec[k]=(rec[k]||0)+1;return}const o=rec[k]=rec[k]||{};o[w]=(o[w]||0)+1};
 const recStart=()=>{const L=live(),m=karts.filter(k=>k.uid).length;rec={id:rid(),at:Date.now(),ver:VER,strecke:'fjord',runden:LAPS,rennen:L?net.race.id:'',menschen:L?m:1,autos:karts.length,tempo:paceNow(),gegner:lvlNow(),hilfe:S.help?1:0,autodrift:S.auto?1:0,lenkung:S.sens,stimmung:S.mood,musik:S.mus?1:0,geraeusche:S.snd?1:0,
     name:S.nick||'',tier:me.c.id,auto:me.auto,titel:S.title,startplatz:rankOf(me),rundenzeiten:[],driftzeit:0,driftmax:0,drifts:0,neben:0,nebenwo:{},schlechtester:0,rueckstand:0,geraet:/iPhone|iPad/.test(navigator.userAgent)?'ios':/Android/.test(navigator.userAgent)?'android':'computer',startbildschirm:matchMedia('(display-mode: standalone)').matches||navigator.standalone?1:0,
-    x:{drift:0,bilder:0,zeit:0,ruckler:0,haenger:0,verz:0,verzN:0,verzMax:0,rech:0,rechN:0,probe:0,voll:0,vollN:0,vollMax:0,ziel:0}}};
+    x:{drift:0,bilder:0,zeit:0,ruckler:0,haenger:0,verz:0,verzN:0,verzMax:0,eigen:0,fremd:0,rech:0,rechN:0,probe:0,voll:0,vollN:0,vollMax:0,ziel:0}}};
 const recStep=dt=>{if(!rec||mode!=='race')return;const x=rec.x;if(x.ziel)return;
   const n=min(LAPS,floor(me.prog/N));if(n>rec.rundenzeiten.length||me.done){const t=(me.done||raceT)-rec.rundenzeiten.reduce((a,b)=>a+b,0);rec.rundenzeiten.push(Math.round(t*1000)/1000);if(!me.done){const l=n===LAPS-1;fx(l?'letzte':'runde');if(l){say('Letzte Runde!');if(SND)SND.rate(1.07)}}}
   if(!x.w&&raceT>12)x.w=['ohne',raceT,rankOf(me)];if(x.w&&raceT>x.w[1]+6){const o=rec.wirkung=rec.wirkung||{},q=o[x.w[0]]=o[x.w[0]]||[0,0];q[0]++;q[1]+=x.w[2]-rankOf(me);x.w=null}
@@ -1326,7 +1330,7 @@ const recPack=why=>{const{x,...o}=rec;o.driftzeit=r2(o.driftzeit);o.driftmax=r2(
   if(x.ziel)o.platz=rankOf(me); /* bei knappem Einlauf meldet sich der andere erst kurz danach */
   if(!x.ziel){o.abbruch=why;o.gefahren=r2(clamp(me.prog/(LAPS*N),0,1));o.dauer=r2(raceT)}
   o.feld=[...karts].sort((a,b)=>rankOf(a)-rankOf(b)).map(k=>[k.c.id,k.auto,k===me?2:live()&&k.uid?1:0,Math.round(k.done*1000)/1000,r2(k.prog/(LAPS*N))]);
-  o.technik={fps:x.zeit?Math.round(x.bilder/x.zeit):0,ruckler:x.ruckler,haenger:x.haenger,schaerfe:r2(R.getPixelRatio()),verz:x.verzN?Math.round(x.verz/x.verzN*1000):0,verzMax:Math.round(x.verzMax*1000),rechen:r2(x.rechN?x.rech/x.rechN:0),bild:r2(x.vollN?x.voll/x.vollN:0),bildMax:r2(x.vollMax)};return o};
+  o.technik={fps:x.zeit?Math.round(x.bilder/x.zeit):0,ruckler:x.ruckler,haenger:x.haenger,schaerfe:r2(R.getPixelRatio()),verz:x.verzN?Math.round(x.verz/x.verzN*1000):0,verzMax:Math.round(x.verzMax*1000),rechen:r2(x.rechN?x.rech/x.rechN:0),bild:r2(x.vollN?x.voll/x.vollN:0),bildMax:r2(x.vollMax),eigen:r2(x.eigen),fremd:r2(x.fremd)};return o};
 /* Zwischenstand sichern, falls die App im Rennen geschlossen wird */
 const recSave=()=>{if(online&&rec&&!rec.fertig&&(rec.x.ziel||mode==='race'))lsSet('rallye_open',recPack('app'))};
 const recEnd=why=>{if(!rec||rec.fertig)return;const ok=rec.x.ziel||(mode==='race'&&raceT>1),o=ok?recPack(why):null;rec.fertig=1;lsSet('rallye_open',null);if(o){window.__rec=o;if(online){const q=lsGet('rallye_queue',[]);q.push(o);lsSet('rallye_queue',q.slice(-150));setTimeout(()=>room.flush(),600)}}};
@@ -1531,10 +1535,10 @@ const tab=t=>{if(t!==S.tab||view.free){view.goal=REAR[t]||0;view.free=REAR[t]?1:
 const dress=on=>{if(!on&&ablegen()){pick();profil.chip()}if(dressed&&!on&&frei)frei.gesehen();dressed=on;show('home',!on);show('wardrobe',on);document.querySelector('#menu header').style.visibility=on?'hidden':'';view.up=0;if(on)tab(S.tab);else{view.goal=0;view.free=0;jubel=null}};
 const stage=()=>{reset();const[x,z]=place(START+16,0),p=at(START+16);Object.assign(me,{x,z,h:p.h,mv:p.h,i:START+16,d:0});
   };
-const toMenu=()=>{HOME.t=9;dress(false);if(SND)SND.levels(S.snd,S.mus);recEnd('menue');song(null);if(net)net.race=null;mode='menu';mix=true;if(frei)frei.pruefen();show('rev',0);paused=false;show('menu',1);show('hud',0);show('end',0);show('set',0);hush();stage()};
+const toMenu=()=>{HOME.t=9;dress(false);if(SND)SND.levels(S.snd,S.mus);recEnd('menue');song(null);if(net)net.race=null;mode='menu';mix=true;neu.sehen();if(frei)frei.pruefen();show('rev',0);paused=false;show('menu',1);show('hud',0);show('end',0);show('set',0);hush();stage()};
 let countT=0,lastN='',rev=0;
 const REV=1.6; /* Sekunden bis Vollgas; gelber Bereich 68 bis 90 % = perfekter Start */
-const race=()=>{if(dressed)dress(false);audio();song(null);recEnd('neustart');jubel=null;reset();recStart();mode='count';countT=3.6;lastN='';rev=0;show('rev',1);camH=me.h;shown={};$('msg').textContent='';$('big').textContent='';show('menu',0);show('end',0);show('hud',1)};
+const race=()=>{if(dressed)dress(false);audio();song(null);recEnd('neustart');jubel=null;reset();recStart();mode='count';neu.zeig();show('netz',0);countT=3.6;lastN='';rev=0;show('rev',1);camH=me.h;shown={};$('msg').textContent='';$('big').textContent='';show('menu',0);show('end',0);show('hud',1)};
 const time=(t,n=2)=>{const e=10**n,g=Math.round(t*e),m=floor(g/60/e);return m+':'+((g-m*60*e)/e).toFixed(n).padStart(3+n,'0').replace('.',',')},sekd=t=>t.toFixed(t<.01?3:2).replace('.',',')+' s';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const results=()=>{if(mode!=='end'&&rec){const o=recPack('');tafel.feier(o);frei.ziel(o)}mode='end';const list=[...karts].sort((a,b)=>rankOf(a)-rankOf(b)),r=rankOf(me);
@@ -1544,7 +1548,7 @@ const results=()=>{if(mode!=='end'&&rec){const o=recPack('');tafel.feier(o);frei
   const kn=r>1&&dv<=BEL.KNAPP?sekd(dv)+' hinter '+wer(vor):r===1&&dn<=BEL.KNAPP?sekd(dn)+' vor '+wer(nach):'';$('knapp').textContent=kn?'Fotofinish: '+kn:'';show('knapp',!!kn);results.n=da.length;
   $('rank').innerHTML=list.map((k,i)=>{const ti=k===me?S.title:k.title||0,sub=[live()&&k.uid?k.c.name:'',ti?TITLES[ti].n:''].filter(Boolean).join(', ');return`<li${k===me?' class="me"':''}><span>${i+1}.</span><img src="${k.c.pic}" alt=""><span>${esc(live()&&k.uid?k.name:k.c.name)}${sub?'<small>'+esc(sub)+'</small>':''}</span><span>${k.done?time(k.done,eng(k)?3:2):'fährt noch'}</span></li>`}).join('');
   net&&net.endButtons();
-  show('hud',0);show('end',1);hush();recFin()};
+  show('hud',0);show('end',1);neu.zeig();hush();recFin()};
 const NONE='<svg class="none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.500"/><path d="M6 18L18 6"/></svg>';
 const face=(id,c)=>c.pic?`<img src="${c.pic}" alt="">`:c.i||(id==='titles'?c.n:c.css?`<i style="background:${c.css}"></i>`:NONE);
 $('strips').innerHTML=TABS.map(([k,n])=>`<div class="strip${k==='titles'?' text':''}" id="${k}" role="group" aria-label="${n} wählen" hidden></div>`).join('');for(const[id]of TABS)fill(id);
@@ -1845,7 +1849,7 @@ const room=(()=>{
   const quit=()=>{if(!net)return;const alone=Object.keys(net.players).every(k=>k===uid),r0=root;subs.forEach(f=>f());subs=[];r0.child('p/'+uid).onDisconnect().cancel();r0.child('s/'+uid).onDisconnect().cancel();
     r0.child('s/'+uid).remove();r0.child('p/'+uid).remove().then(()=>alone&&r0.remove()).catch(()=>{});net=null;root=null;try{history.replaceState(null,'',location.pathname)}catch(e){}if(mode!=='menu')toMenu();paint()};
   /* Rennen: Die Spielleitung legt Aufstellung und Startzeit fest, alle zählen auf dieselbe Serverzeit herunter */
-  const begin=m=>{if(m.st!=='race'||!m.race)return;let q;try{q=JSON.parse(m.race)}catch(e){return}if(!q||q.id===net.seen||!Array.isArray(q.slots))return;net.seen=q.id;net.heard={};
+  const begin=m=>{if(m.st!=='race'||!m.race)return;let q;try{q=JSON.parse(m.race)}catch(e){return}if(!q||q.id===net.seen||!Array.isArray(q.slots))return;net.seen=q.id;net.heard={};net.ok=net.tk=net.wach=Date.now();net.fort={};net.stock=null;
     if(q.start<now()-1500){if(!live()){net.out=q.id;root.child('p/'+uid).set(card());paint()}return}
     const slots=q.slots.slice(0,6).map(a=>({u:String(a[0]||''),...read(a[1])}));if(!slots.some(o=>o.u===uid))return;
     if(net.evs)net.evs();net.out='';root.child('p/'+uid).set(card());net.race={id:q.id,start:+q.start,pace:clamp(int(q.pace,6),1,5),lvl:clamp(int(q.lvl,4),1,3),slots};
@@ -1860,11 +1864,19 @@ const room=(()=>{
       put(karts[0],my);let n=1;L.forEach((o,i)=>{if(i!==my)put(karts[n++],i)});own();fans()},
     emit(it,k,to,o){const f=v=>(+v||0).toFixed(2);root.child('ev').push([uid,it,k.slot,typeof to==='number'?to:-1,f(raceT),...(typeof o==='string'?[o]:o?[f(o.p),f(o.d),f(o.x),f(o.z),o.block?1:0,o.um?1:0]:[])].join('|'))},
     tick(){raceT=net.t();own();
-      const c=Date.now();if(c-net.last>=100&&raceT<420){net.last=c;root.child('s/'+uid).set(net.race.id+'!'+karts.filter(k=>k.mine).map(pack2).join('!'))}
+      const c=Date.now();if(c-net.last>=100&&raceT<420){net.last=c;const N0=net;root.child('s/'+uid).set(net.race.id+'!'+karts.filter(k=>k.mine).map(pack2).join('!')).then(()=>{N0.ok=max(N0.ok,c)},()=>{})}
+      stockt(c);
       if(mode==='end'&&c-(net.lastR||0)>900){net.lastR=c;results()}},
     wear(){clearTimeout(wearT);wearT=setTimeout(()=>net&&root.child('p/'+uid).set(card()),350)},
-    leaveRace(){net.out=net.race?net.race.id:'';root.child('p/'+uid).set(card());if(net.evs){net.evs();net.evs=null}root.child('s/'+uid).remove();toMenu();open()},
+    leaveRace(){stockt.z='';show('netz',0);net.out=net.race?net.race.id:'';root.child('p/'+uid).set(card());if(net.evs){net.evs();net.evs=null}root.child('s/'+uid).remove();toMenu();open()},
     endButtons(){const h=net.host;show('again',h);show('endwait',!h);$('endwait').textContent=h?'':'Das nächste Rennen startet '+hostName()+'.';$('back').textContent='Zurück zum Raum'}};
+  /* Zeichen bei schlechter Verbindung: Bestätigt die Datenbank unsere Meldungen über eine Sekunde nicht, liegt es an uns, sonst am anderen Handy. Nach dem Entsperren des Handys kurz abwarten */
+  const STILL=1200,stockt=c=>{const vor=c-net.tk;net.tk=c;if(vor>700)net.wach=c;let t='';
+    if(mode==='race'&&!me.done&&raceT>1&&c-net.wach>STILL){const weg=k=>!net.players[k.uid]||net.players[k.uid].out===net.race.id,A=karts.filter(k=>k.uid&&k!==me&&!k.done),still=A.filter(k=>!weg(k)&&c-(net.heard[k.uid]||net.wach)>STILL),fort=A.filter(k=>!active(k.uid));for(const k of fort)net.fort[k.uid]=net.fort[k.uid]||c;for(const k of A)if(!fort.includes(k))delete net.fort[k.uid];
+      if(c-net.ok>STILL){t='Deine Verbindung stockt';if(rec)rec.x.eigen+=vor/1000}
+      else if(still.some(k=>active(k.uid))){const k=still.find(k=>active(k.uid));t='Verbindung von '+k.name+' stockt';if(rec)rec.x.fremd+=vor/1000}
+      else{const k=fort.find(k=>c-net.fort[k.uid]<5000);if(k)t='Für '+k.name+' fährt jetzt der Computer'}}
+    if(t)net.stock={t,c};else if(net.stock&&(c-net.stock.c>900||mode!=='race'))net.stock=null;const z=net.stock?net.stock.t:'';if(z!==stockt.z){stockt.z=z;if(z)$('netz').lastElementChild.textContent=z;show('netz',!!z)}};
   const hostName=()=>{const p=net&&net.meta&&net.players[net.meta.host];return p?p.name:'die Spielleitung'};
   /* Ein Mitspieler zählt als dabei, solange er im Raum ist und sich in den letzten Sekunden gemeldet hat. Computerfahrer und Verschwundene rechnet die Spielleitung, sonst der Nächste */
   const active=u=>u===uid||!!(net.players[u]&&net.players[u].out!==net.race.id&&(raceT<4||Date.now()-(net.heard[u]||0)<3500));
@@ -1907,6 +1919,13 @@ const room=(()=>{
   const boot=()=>{if(online){const o=lsGet('rallye_open',null);if(o&&o.id){lsSet('rallye_open',null);const q=lsGet('rallye_queue',[]);if(!q.some(p=>p.id===o.id))lsSet('rallye_queue',[...q,o])}setTimeout(flush,4000)}paint();const c=(new URLSearchParams(location.search).get('r')||'').toUpperCase();if(online&&/^[A-Z0-9]{4}$/.test(c)){open();$('code').value=c;show('mkroom',0);$('roomtitle').textContent='Du bist eingeladen';$('join').className='go';if(S.nick)$('join').click()}};
   return{open,quit,boot,flush}})();
 
+/* ---------- Neue Version ----------
+   version.json nennt die Version, die gerade online ist. Ist sie neuer als diese Seite, erscheint ein Knopf, nie während eines Rennens. */
+const neu=(()=>{let da=false,wann=0;const zahl=v=>{const[d,n]=String(v).split('.');return[d,+n||0]},neuer=(a,b)=>{const[x,i]=zahl(a),[y,j]=zahl(b);return x===y?i>j:x>y};
+  const zeig=()=>show('neu',da&&mode!=='race'&&mode!=='count'),sehen=()=>{zeig();if(!online||da||mode==='race'||mode==='count'||Date.now()-wann<6e4)return;wann=Date.now();fetch('version.json?'+wann,{cache:'no-store'}).then(q=>q.ok?q.json():null).then(j=>{if(j&&/^\d{4}-\d\d-\d\d\.\d+$/.test(j.v)&&neuer(j.v,VER)){da=true;zeig()}}).catch(()=>{})};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sehen()});
+  $('neu').onclick=async()=>{$('neu').disabled=true;$('neu').textContent='Lädt …';try{await fetch(location.pathname,{cache:'reload'})}catch(e){}location.reload()};
+  return{sehen,zeig,neuer}})();
 let last=0,slow=0,acc=0;
 const tick=dt=>{ /* feste Schritte, damit sich jedes Handy gleich fährt */
   clock+=dt;
@@ -1951,7 +1970,7 @@ const ausw=(()=>{
   $('awok').onclick=async()=>{const k=$('awkw').value;if(k.length<8)return text('Das Kennwort hat mindestens acht Zeichen.');text('Moment …');try{const u=await cloud.sign();await(await cloud.rt()).ref('rallye/leitung/'+u).set(k);$('awkw').value='';await laden()}catch(e){text(verboten(e)?'Das passt nicht. Stimmt das Kennwort, und sind die neuen Firebase-Regeln eingefügt?':'Keine Verbindung.')}};
   $('awkw').addEventListener('keydown',e=>{if(e.key==='Enter')$('awok').click()});[...$('awseg').children].forEach((b,i)=>b.onclick=()=>{seite=i;zeig()});$('awclose').onclick=()=>show('ausw',0);
   return{open(){seite=0;show('awda',!!X);show('ausw',1);laden()},get X(){return X},get D(){return D},get W(){return W}}})();
-for(const[k]of TABS)S[KEYS[k]]=clamp(S[KEYS[k]]|0,0,LISTS[k].length-1);S.tab='who';dress(false);tab('who');show('hint',!S.turned);profil.boot();tafel.boot();room.boot();frei.boot();
+for(const[k]of TABS)S[KEYS[k]]=clamp(S[KEYS[k]]|0,0,LISTS[k].length-1);S.tab='who';dress(false);tab('who');show('hint',!S.turned);profil.boot();tafel.boot();room.boot();frei.boot();setTimeout(neu.sehen,2500);
 window.__test={karts,get me(){return me},S,P,N,LEN,step,tick,draw,race,results,aiSteer,rankOf,inp,at,trackDist,HW,get mode(){return mode},cam,R,mood,scene,useItem,LUCK,ITEMS,rings,balls,LISTS,KEYS,TABS,cheer,pick,view,get net(){return net},get raceT(){return raceT},get rec(){return rec},get SND(){return SND},room,profil,tafel,frei,ausw};
 requestAnimationFrame(frame);
 }

@@ -1,0 +1,12 @@
+{
+  "name": "rallye-pruefungen",
+  "private": true,
+  "description": "Prüfungen für die Dreikampf Rallye, laufen vor jedem Hochladen",
+  "scripts": { "test": "node pruefen.mjs" },
+  "dependencies": {
+    "firebase": "10.12.2",
+    "playwright-core": "1.66.1",
+    "targaryen": "3.1.0",
+    "ws": "8.18.0"
+  }
+}

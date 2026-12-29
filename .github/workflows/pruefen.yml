@@ -1,0 +1,70 @@
+# Prüft jede Änderung und stellt sie nur online, wenn alles in Ordnung ist.
+# Voraussetzung: Settings, Pages, Source steht auf „GitHub Actions“. Solange das nicht so ist, wird nur geprüft.
+name: Prüfen und online stellen
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: online-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  pruefen:
+    name: Prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      seite: ${{ steps.seite.outputs.art }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: tests
+      - name: Alle Prüfungen
+        run: node tests/pruefen.mjs
+        env:
+          BASIS: ${{ github.event.before || github.event.pull_request.base.sha }}
+      - name: Bilder vom Fehler aufheben
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bilder
+          path: tests/bilder
+          if-no-files-found: ignore
+      - name: Wie wird die Seite ausgeliefert?
+        id: seite
+        run: echo "art=$(gh api repos/${{ github.repository }}/pages --jq .build_type || echo unbekannt)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Hinweis
+        if: steps.seite.outputs.art != 'workflow'
+        run: echo "::warning::Der Schutz ist noch nicht scharf. Bitte unter Settings, Pages bei Source „GitHub Actions“ wählen."
+      - name: Seite packen
+        run: |
+          mkdir _site
+          cp index.html belohnung.js auswertung.js three.min.js version.json manifest.json icon-180.png icon-512.png _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  online:
+    name: Online stellen
+    needs: pruefen
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.pruefen.outputs.seite == 'workflow'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.los.outputs.page_url }}
+    steps:
+      - id: los
+        uses: actions/deploy-pages@v4

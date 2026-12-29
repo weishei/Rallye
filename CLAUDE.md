@@ -1,7 +1,11 @@
 # Dreikampf Rallye
 
-- Alles steckt in `index.html` (three.js 0.147 von jsdelivr, kein Build). Kommentare und Texte auf Deutsch, Texte ohne Fachbegriffe.
+- Alles steckt in `index.html` (three.js 0.147 liegt als `three.min.js` daneben, kein Build). Kommentare und Texte auf Deutsch, Texte ohne Fachbegriffe.
 - Hier arbeiten mehrere Claude-Sitzungen. Vor jeder Arbeit `git pull`, nur eigene Änderungen einspielen und nie `index.html` durch eine ältere Kopie ersetzen (am 29.12.2026 ging so das Erklärvideo kurz verloren).
+- Vor jedem Hochladen prüfen: `cd tests && npm ci && node pruefen.mjs` (rund anderthalb Minuten). Nach jedem Push prüft GitHub dasselbe (`.github/workflows/pruefen.yml`) und stellt nur online, was besteht. Den Lauf abwarten, erst dann ist die Änderung online.
+- Bei jeder Änderung am Spiel `VER` in `index.html` und `version.json` gleich hochzählen. Daran erkennt das Handy eine neue Version (`neu`).
+- Neue Funktionen bekommen eine Prüfung in `tests/pruefen.mjs`. Absichtlich entfernte Teile in `tests/entfernt.txt` eintragen. In den Prüfungen nur erfundene Namen, nie echte Daten.
+- Neue Dateien, die die Webseite braucht, auch in `pruefen.yml` unter „Seite packen“ eintragen.
 - Sebastian ist kein Programmierer: Änderungen kurz und alltagssprachlich erklären.
 - Nur Tiere und Haustier-Autos aus Dreikampf verwenden. Reines Rennspiel, keine anderen Spielarten hineinmischen.
 - Das Fahrgefühl ist abgestimmt. Lenkung und Drift (`drive`, `steerNow`) nur auf ausdrücklichen Wunsch ändern.
@@ -14,6 +18,7 @@
 - Ob ein Treffer zählt, entscheidet das Handy des Getroffenen.
 - Feldlängen in `pack2`/`take` und `card`/`read` gehören zusammen. Regeln in `database.rules.json` mitziehen und Sebastian sagen, dass er sie in der Konsole neu einfügen muss.
 - Spannung (29.12.2026): Computerfahrer verteilen sich gleichmäßig auf die Freunde (`k.mit`, gesetzt in `own`). Wer hinter dem vordersten Freund liegt, bekommt bis zu 3 % Tempo (`drive`, nur mit Freunden). Beides an Proberennen abgestimmt.
+- Hinweis bei schlechter Verbindung (`stockt`): bestätigt die Datenbank eigene Meldungen länger als 1,2 s nicht, liegt es am eigenen Handy, sonst am anderen. Dauer steht in `technik.eigen` und `technik.fremd`.
 - Der Knopf „Mit Freunden fahren“ erscheint nur auf github.io und localhost.
 
 ## Gegenstände werfen
