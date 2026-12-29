@@ -200,7 +200,7 @@ input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked:
   </div>
 </section>
 <section class="over" id="info" hidden role="dialog" aria-label="So geht das Spiel">
-  <div class="sheet"><h2>So geht’s</h2><ul class="how"><li><b>Ziehen</b>lenkt, in Kurven halten driftet</li><li><b>Im Drift</b>links, rechts: enger oder weiter</li><li><b>Loslassen</b>zündet den Drift-Turbo</li><li><b>Antippen</b>setzt den Gegenstand ein</li><li><b>Wischen</b>am Gegenstand: runter wirft nach hinten, hoch nach vorn</li><li><b>Start-Turbo</b>vor „Los!“ halten, Ziel ist Gelb</li><li><b>Windschatten</b>dicht hinterherfahren gibt Schub</li><li><b>Pakete</b>bringen Gegenstände</li></ul>
+  <div class="sheet"><h2>So geht’s</h2><ul class="how"><li><b>Ziehen</b>lenkt, in Kurven halten driftet</li><li><b>Im Drift</b>links, rechts: enger oder weiter</li><li><b>Loslassen</b>zündet den Drift-Turbo</li><li><b>Gegenstand</b>Knopf rechts unten antippen</li><li><b>Werfen</b>auf dem Knopf wischen: runter nach hinten, hoch nach vorn</li><li><b>Start-Turbo</b>vor „Los!“ halten, Ziel ist Gelb</li><li><b>Windschatten</b>dicht hinterherfahren gibt Schub</li><li><b>Pakete</b>bringen Gegenstände</li></ul>
     <button class="go" id="gotit">Verstanden</button></div>
 </section>
 <section class="over" id="tafel" hidden role="dialog" aria-label="Bestenliste">
@@ -1055,12 +1055,12 @@ const HOME={x:-128,z:-62,r:-.66,y:WATER+1.55,t:0,open:0,tap:9};
   add(h,BOX,0x8d6a45,0,-.3,.5,17.1,.52,22.1);add(h,BOX,0x6f5236,0,-.62,11.5,17.1,.3,.3);for(const x of[-8.2,-2.8,2.8,8.2])for(const z of[-10,-3,4,11.3])add(h,CYL,0x6f5236,x,-3.4,z,.34,6,.34);
   for(const x of[-8.2,8.2])for(const z of[4,11.3]){add(h,CYL,0x7d5d3c,x,.55,z,.3,1.3,.3);add(h,BALL,cream,x,1.2,z,.3,.12,.3)}
   /* Haus: Umriss mit Toröffnung */
-  const wall=planks(512,512,'#a93c2e',12,true);wall.repeat.set(.16,.16);const sh=new T.Shape();[[-4.6,0],[-4.6,5.2],[0,8.9],[4.6,5.2],[4.6,0]].forEach((p,i)=>i?sh.lineTo(...p):sh.moveTo(...p));const ho=new T.Path();[[-2.75,0],[2.75,0],[2.75,3.95],[-2.75,3.95]].forEach((p,i)=>i?ho.lineTo(...p):ho.moveTo(...p));sh.holes.push(ho);
+  const wall=planks(512,512,'#a93c2e',12,true);wall.repeat.set(.16,.16);const sh=new T.Shape();[[-4.6,0],[-4.6,5.2],[0,8.9],[4.6,5.2],[4.6,0]].forEach((p,i)=>i?sh.lineTo(...p):sh.moveTo(...p));const ho=new T.Path();[[-3.5,0],[3.5,0],[3.5,3.95],[-3.5,3.95]].forEach((p,i)=>i?ho.lineTo(...p):ho.moveTo(...p));sh.holes.push(ho);
   const Z=-4.4;mesh(new T.ShapeGeometry(sh),L({map:wall}),0,0,Z);
   for(const e of[-1,1]){const m=mesh(new T.PlaneGeometry(6.4,5.2),L({map:wall,side:T.DoubleSide}),e*4.6,2.6,Z-3.2);m.rotation.y=e*PI/2;
-    add(h,BOX,cream,e*4.6,2.6,Z+.05,.34,5.2,.34);add(h,BOX,cream,e*2.88,2,Z+.08,.3,4.1,.22);
+    add(h,BOX,cream,e*4.6,2.6,Z+.05,.34,5.2,.34);add(h,BOX,cream,e*3.63,2,Z+.08,.3,4.1,.22);
     const a=atan2(3.7,4.6),l=hypot(3.7,4.6)+1.1;add(h,BOX,cream,e*(2.3+.42),7.05-.34+.06,Z+.42,l,.36,.16,0,0,-e*a)}
-  add(h,BOX,cream,0,4.06,Z+.08,6.06,.3,.24);
+  add(h,BOX,cream,0,4.06,Z+.08,7.56,.3,.24);
   HOME.roof=new T.MeshLambertMaterial({color:0x7fae66});{const a=atan2(3.7,4.6),l=hypot(3.7,4.6)+1.1;for(const e of[-1,1]){const m=mesh(BOX,HOME.roof,e*(2.3+.42),7.05-.08,Z-3.1);m.scale.set(l,.34,7.6);m.rotation.z=-e*a}for(let i=0;i<14;i++){const e=i%2?1:-1,u=.6+(i*.37%1)*3.6,m=mesh(DROP,mat([0xf7f4ec,0xe9b044,0xc65b6b][i%3]),e*u,8.9-u*.804+.36,Z+.4-(i*.53%1)*6);m.scale.setScalar(.13);m.userData.flor=1}}
   /* innen: warm beleuchtet, hinten die Wand mit dem gewählten Bild */
   const B=(o)=>new T.MeshBasicMaterial(o);mesh(new T.PlaneGeometry(9.1,6.2).rotateX(-PI/2),HOME.floor=B({color:0x8a6a48}),0,.03,Z-3.1);for(const e of[-1,1]){const m=mesh(new T.PlaneGeometry(6.2,5.2),HOME.side=B({color:0x9a7147,side:T.DoubleSide}),e*4.5,2.6,Z-3.1);m.rotation.y=-e*PI/2}
@@ -1073,20 +1073,20 @@ const HOME={x:-128,z:-62,r:-.66,y:WATER+1.55,t:0,open:0,tap:9};
     q.fillStyle=ink;q.fillRect(40,232,560,16);q.fillStyle='#8a5a33';q.fillRect(44,235,552,10);const can=(x,c)=>{q.fillStyle=ink;q.fillRect(x-4,186,52,48);q.fillStyle=c;q.fillRect(x,190,44,42);q.fillStyle='#f7f4ec';q.fillRect(x,204,44,10)};can(90,'#a93c2e');can(150,'#3f6a70');can(470,'#e9b044');can(528,'#4d9468')});
   HOME.tools=tools;HOME.back=B({map:tools});HOME.bw=mesh(new T.PlaneGeometry(9,5.2),HOME.back,0,2.62,Z-6.1);
   /* Rolltor aus Lamellen */
-  const dm=L({map:planks(256,64,'#f0e6cf',1,false)});HOME.door=[];for(let i=0;i<6;i++){const m=mesh(BOX,dm,0,0,Z-.16);m.scale.set(5.5,.64,.1);HOME.door.push(m)}
+  const dm=L({map:planks(256,64,'#f0e6cf',1,false)});HOME.door=[];for(let i=0;i<6;i++){const m=mesh(BOX,dm,0,0,Z-.16);m.scale.set(7,.64,.1);HOME.door.push(m)}
   /* Schild mit Schriftzug, leuchtet abends */
   HOME.sign=B({transparent:true,map:svgTex(1024,Math.round(1024*LOGO.h/LOGO.w),`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LOGO.w} ${LOGO.h}">${LOGO.svg}</svg>`,q=>{const w=1024,h1=q.canvas.height,rr=(x,y,a,b,r0,c)=>{q.fillStyle=c;q.beginPath();q.moveTo(x+r0,y);q.arcTo(x+a,y,x+a,y+b,r0);q.arcTo(x+a,y+b,x,y+b,r0);q.arcTo(x,y+b,x,y,r0);q.arcTo(x,y,x+a,y,r0);q.fill()};rr(0,0,w,h1,64,'#1f2d33');rr(12,12,w-24,h1-24,54,'#f7f4ec');rr(26,26,w-52,h1-52,44,'#2f6470');q.save();q.globalAlpha=.16;q.fillStyle='#fff';for(let i=0;i<7;i++)q.fillRect(26,26+i*(h1-52)/7,w-52,3);q.restore()})});
   const sw=7.3,sg=mesh(new T.PlaneGeometry(sw,sw*LOGO.h/LOGO.w),HOME.sign,0,5.86,Z+.72);sg.renderOrder=1;HOME.sg=sg;for(const e of[-1,1])add(h,BOX,0x4a3a2c,e*2.4,5.6,Z+.4,.2,3,.5);
   /* Lampen über Schild und am Tor */
   HOME.lamp=B({color:0xffe9b0});HOME.halo=new T.MeshBasicMaterial({map:tex(128,128,q=>{const a=q.createRadialGradient(64,64,4,64,64,62);a.addColorStop(0,'rgba(255,214,130,.9)');a.addColorStop(.35,'rgba(255,190,100,.35)');a.addColorStop(1,'rgba(255,180,90,0)');q.fillStyle=a;q.fillRect(0,0,128,128)}),transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false});
-  for(const e of[-1,1]){add(h,BOX,0x1f2d33,e*3.68,3.3,Z+.3,.12,.5,.5);const m=mesh(BALL,HOME.lamp,e*3.68,2.95,Z+.52);m.scale.set(.24,.32,.24);add(h,CONE,0x1f2d33,e*3.68,3.36,Z+.52,.36,.3,.36);const q=mesh(new T.PlaneGeometry(4.6,4.6),HOME.halo,e*3.68,2.9,Z+.6);q.renderOrder=2}
+  for(const e of[-1,1]){add(h,BOX,0x1f2d33,e*4.2,3.3,Z+.3,.12,.5,.5);const m=mesh(BALL,HOME.lamp,e*4.2,2.95,Z+.52);m.scale.set(.24,.32,.24);add(h,CONE,0x1f2d33,e*4.2,3.36,Z+.52,.36,.3,.36);const q=mesh(new T.PlaneGeometry(4.6,4.6),HOME.halo,e*4.2,2.9,Z+.6);q.renderOrder=2}
   {const n=15;for(let i=0;i<n;i++){const u=i/(n-1)*2-1,x=u*4.9,y=8.9+.5-Math.abs(u)*4.05-.34*sin(PI*((i%7)/7));if(Math.abs(x)<3.85&&y-.34<5.86+3.65*LOGO.h/LOGO.w+.2)continue;const m=mesh(DROP,W0.bulb,x,y-.34,Z+.84);m.scale.setScalar(.15)}}
   /* Drumherum */
   const tire=(x,y,z,c)=>{const q=new T.TorusGeometry(.5,.24,10,22);add(h,q,0x2a343b,x,y,z,1,1,1,PI/2);if(c)add(h,q,c,x,y,z,.99,.99,.6,PI/2)};tire(-4.7,.26,-2.6);tire(-4.7,.74,-2.6,0xf7f4ec);tire(-4.6,1.22,-2.6);
   E(h,0x4d9468,-4.6,2.0,-2.6,.55,.5,.5);for(let i=0;i<7;i++)add(h,DROP,[0xf7f4ec,0xe9b044,0xc65b6b][i%3],-4.6+sin(i*.9)*.45,2.3+(i%2)*.16,-2.6+cos(i*.9)*.45,.15);
   add(h,CYL,0x8a5a33,4.8,.7,-2.7,.58,1.4,.58);for(const y of[.35,1.05])add(h,CYL,0x1f2d33,4.8,y,-2.7,.61,.1,.61);add(h,CYL,0x3f6a70,4.8,1.45,-2.7,.5,.1,.5);
   add(h,BOX,wood,5.7,.45,-.8,1.1,.9,1.1,0,.3);add(h,BOX,red,5.7,.45,-.8,1.13,.92,.24,0,.3);add(h,BOX,red,5.7,.45,-.8,.24,.92,1.13,0,.3);
-  {const q=new T.TorusGeometry(.62,.17,10,26);add(h,q,cream,4.02,1.55,Z+.2);for(let i=0;i<4;i++){const m=add(h,new T.TorusGeometry(.62,.19,10,8,PI/5),red,4.02,1.55,Z+.2);m.rotation.z=i*PI/2+.3}}
+  {const q=new T.TorusGeometry(.42,.13,10,26);add(h,q,cream,4.24,1.7,Z+.2);for(let i=0;i<4;i++){const m=add(h,new T.TorusGeometry(.42,.15,10,8,PI/5),red,4.24,1.7,Z+.2);m.rotation.z=i*PI/2+.3}}
   for(const[x,z]of[[-6.4,3.6],[6.6,3.2]]){add(h,CONE,0xe2703a,x,.62,z,.42,1.15,.42);add(h,BOX,0xe2703a,x,.06,z,.95,.12,.95);add(h,CYL,cream,x,.62,z,.27,.18,.27)}
   /* Schäre mit Bäumen, Ruderboot */
   const rock=new T.IcosahedronGeometry(1,1);for(const[x,z,a,b,c]of[[-13,-13,9,3.2,8],[12,-15,8,2.6,9],[0,-17,13,2.4,7],[-20,-22,7,2,6]])add(h,rock,0x97a69c,x,-1.9,z,a,b,c);
@@ -1311,7 +1311,7 @@ const giveItem=k=>{const r=rankOf(k),L=LUCK[r===1?0:r<=3?1:2];let x=random()*Obj
 
 /* ---------- Aufzeichnung: ein Eintrag je Rennen und Mensch, für Rekorde und Auswertung ----------
    Wird erst auf dem Handy gesammelt (rallye_queue) und dann übertragen. Nur auf der Webseite, nicht im Claude-Artefakt. */
-const VER='2026-12-29.5',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
+const VER='2026-12-29.6',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const r2=x=>Math.round(x*100)/100,rid=()=>Array.from({length:20},()=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789'[floor(random()*60)]||'x').join('');
 const note=(k,w)=>{if(!rec||rec.fertig||rec.x.ziel)return;if(w===undefined){rec[k]=(rec[k]||0)+1;return}const o=rec[k]=rec[k]||{};o[w]=(o[w]||0)+1};
@@ -1431,12 +1431,12 @@ const aim=()=>{const u=clamp((inp.x-inp.ox)/span(),-1,1);inp.val=Math.sign(u)*ab
 el.addEventListener('pointerdown',e=>{if(mode!=='menu'||view.id!==null)return;Object.assign(view,{id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),t0:performance.now(),a0:view.a,v:0,goal:null,free:1});try{el.setPointerCapture(e.pointerId)}catch(_){}});
 el.addEventListener('pointermove',e=>{if(e.pointerId!==view.id)return;const dx=e.clientX-view.x,dy=e.clientY-view.y,t=performance.now(),q=-dx*.0125;view.a+=q;view.up=clamp(view.up+dy*.022,-1.6,5);view.v=lerp(view.v,q/max(.008,(t-view.t)/1000),.4);Object.assign(view,{x:e.clientX,y:e.clientY,t});if(!S.turned&&abs(dx)>2){S.turned=true;save();show('hint',0)}});
 for(const n of['pointerup','pointercancel'])el.addEventListener(n,e=>{if(e.pointerId!==view.id)return;view.id=null;if(n==='pointerup'&&abs(view.a-view.a0)<.05&&performance.now()-view.t0<350){HOME.tap=0;audio();setTimeout(()=>fx('tut'),AC&&AC.state==='running'?0:120)}view.v=performance.now()-view.t>90?0:clamp(view.v,-7,7)});
-el.addEventListener('pointerdown',e=>{if(mode!=='race'&&mode!=='count')return;if(inp.id!==null){useItem(me);return}
+el.addEventListener('pointerdown',e=>{if(mode!=='race'&&mode!=='count')return;if(inp.id!==null)return;
   inp.id=e.pointerId;inp.x=inp.ox=inp.sx=e.clientX;inp.sy=e.clientY;inp.t=performance.now();inp.moved=false;inp.val=0;try{el.setPointerCapture(e.pointerId)}catch(_){}
   knob.hidden=false;knob.style.left=e.clientX+'px';knob.style.top=e.clientY+'px';knob.firstChild.style.left='42px'});
 el.addEventListener('pointermove',e=>{if(e.pointerId!==inp.id)return;const r=span();inp.x=e.clientX;if(hypot(e.clientX-inp.sx,e.clientY-inp.sy)>10)inp.moved=true;
   inp.ox=clamp(inp.ox,inp.x-r,inp.x+r);aim()});
-const up=e=>{if(e.pointerId!==inp.id)return;if(e.type==='pointerup'&&!inp.moved&&performance.now()-inp.t<260)useItem(me);inp.id=null;inp.val=0;knob.hidden=true};
+const up=e=>{if(e.pointerId!==inp.id)return;inp.id=null;inp.val=0;knob.hidden=true};
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 document.addEventListener('touchstart',()=>{},{passive:true}); /* damit gedrückte Knöpfe auf dem iPhone reagieren */
 document.addEventListener('touchmove',e=>{if(!e.target.closest('.sheet'))e.preventDefault()},{passive:false});
@@ -1466,7 +1466,8 @@ const sliding=k=>(k===me||k.uid)&&!k.done?!!k.drift:abs(k.steer)>.42&&k.v>12&&ab
 const pose=(k,dt)=>{
   const s=sin(k.h),c=cos(k.h),y=floorY(k)+.12,sl=mode==='menu'?0:(H(k.x+s*1.5,k.z+c*1.5)-H(k.x-s*1.5,k.z-c*1.5))/3;
   k.lift=max(0,k.lift-dt);
-  k.g.position.set(k.x,y+sin(k.lift/.22*PI)*.5+(mode==='menu'&&k===me&&HOME.tap<.5?abs(sin(HOME.tap*4*PI))*.55*(1-HOME.tap*2):0),k.z);
+  const weg=mode==='menu'&&k===me&&HOME.w>.002?HOME.w*HOME.w*11:0; /* Garagenwand aussuchen: Auto rollt aus dem Bild */
+  k.g.position.set(k.x+cos(HOME.r)*weg,y+sin(k.lift/.22*PI)*.5+(mode==='menu'&&k===me&&HOME.tap<.5?abs(sin(HOME.tap*4*PI))*.55*(1-HOME.tap*2):0),k.z-sin(HOME.r)*weg);
   k.yawV=lerp(k.yawV||0,k.drift*-(.36+.2*k.steer*k.drift),1-exp(-9*dt));
   k.g.rotation.set(-atan2(sl,1),k.h+k.yawV+(k.spin>0?(1.1-k.spin)/1.1*4*PI:0),0);
   k.car.rotation.z=lerp(k.car.rotation.z,k.steer*.09+k.drift*.05,1-exp(-10*dt));k.car.position.y=.28+(k.v>4?sin(clock*31+k.n)*.018:sin(clock*5+k.n)*.012);
@@ -1493,7 +1494,7 @@ const camera=dt=>{
     const D=HOME,want=dressed?1:0;D.k=D.k===undefined?want:lerp(D.k,want,1-exp(-6.5*dt));if(abs(D.k-want)<.001)D.k=want;const u=D.k*D.k*(3-2*D.k),wandt=S.tab==='scenes'?1:0;D.w=lerp(D.w||0,dressed?wandt:0,1-exp(-6*dt));
     /* Bild so wählen, dass Haus bzw. Auto genau in die freie Fläche über (hoch) oder neben (quer) den Knöpfen passt */
     const side=W/Hh>1.15,f=tall?50:38,th=Math.tan(f*PI/360),pass=(w,h,top,bot,right)=>({d:max(w*Hh/(2*th*(W-right)),h*Hh/(2*th*(Hh-top-bot))),x:right/2,y:(bot-top)/2});
-    const a=pass(side?11.5:9.7,11.7,side?14:58,side?10:172,side?360:0),q=pass(5.7,4.9,side?20:26,side?20:334,side?430:0),A=[tall?1:1.8,4.5,a.d-3.9],T0=[0,4.15,-3.4],Bp=[.6,2.9+view.up,q.d+1.2+D.w*2],Tb=[0,1.55+D.w*.8,.6];
+    const a=pass(side?11.5:9.7,11.7,side?14:58,side?10:172,side?360:0),q=pass(5.7,4.9,side?20:26,side?20:334,side?430:0),A=[tall?1:1.8,4.5,a.d-3.9],T0=[0,4.15,-3.4],wp=pass(7.7,4.7,side?20:26,side?20:334,side?430:0),Bp=[.6,2.9+view.up,q.d+1.2].map((v,i)=>lerp(v,[0,2.7,wp.d-4.4][i],D.w)),Tb=[0,1.55,.6].map((v,i)=>lerp(v,[0,2.35,-4.4][i],D.w));
     const p=A.map((v,i)=>lerp(v,Bp[i],u)),t=T0.map((v,i)=>lerp(v,Tb[i],u)),s=sin(D.r),c=cos(D.r),wx=e=>[D.x+c*e[0]+s*e[2],D.y+e[1],D.z-s*e[0]+c*e[2]];
     cam.position.set(...wx(p));cam.fov=f;cam.setViewOffset(W,Hh,lerp(a.x,q.x,u),lerp(a.y,q.y,u),W,Hh);cam.updateProjectionMatrix();cam.lookAt(...wx(t));return}
   if(cam.view&&cam.view.enabled)cam.clearViewOffset();

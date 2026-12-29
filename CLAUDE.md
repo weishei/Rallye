@@ -23,6 +23,7 @@
 
 ## Gegenstände werfen
 - `useItem(k,w)`: ohne `w` wie üblich, `w=-1` nach hinten, `w=1` nach vorn. `WURF` nennt die übliche Richtung. Am Knopf: antippen, runter oder hoch wischen. `um` heißt andersherum und wird im Netz als letztes Feld mitgeschickt.
+- Nur der Knopf (und die Leertaste) löst Gegenstände aus. Tippen auf die Strecke wollte Basti ausdrücklich nicht.
 - Nach vorn geworfene Marmelade fliegt `FLUG` Sekunden, der Werfer ist danach vier Sekunden ausgenommen.
 
 ## Ton
@@ -46,6 +47,7 @@
 - Der Schriftzug besteht aus eigenen Buchstaben (`LET`, `LOGO`), keine Schriftart. Er hängt als Schild an der Garage, kein zweiter Titel im Bild.
 - Startseite: eine Hauptaktion („Losfahren“ oder „Zum Raum“), daneben nur „Mit Freunden“ und „Umziehen“. Alles andere gehört ins Menü oder in `#wardrobe`.
 - Erklärvideo `film`: Datei liegt nur bei Dreikampf (`/Dreikampf/profil-rallye.mp4`). Zu finden bei „Wie heißt du in Dreikampf?“ und im eigenen Profil unter „Profil mitnehmen“. Ändern sich die Anmeldeschritte, passt das Video nicht mehr.
+- Beim Aussuchen der Garagenwand rollt das Auto aus dem Bild (`HOME.w`), sonst sieht man das Bild nicht.
 - Tageszeit und Wetter (`MOODS`) wechseln von selbst mit jedem Rennen (`wetter`), mit Freunden für alle gleich. Einen Knopf dafür wollte Basti ausdrücklich nicht.
 - Texte beim Anmelden: immer nur eine Frage pro Schritt, keine Fachwörter.
 
