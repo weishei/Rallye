@@ -39,6 +39,8 @@
 ## Gegenstände werfen
 - `useItem(k,w)`: ohne `w` wie üblich, `w=-1` nach hinten, `w=1` nach vorn. `WURF` nennt die übliche Richtung. Am Knopf: antippen, runter oder hoch wischen. `um` heißt andersherum und wird im Netz als letztes Feld mitgeschickt.
 - Nur der Knopf (und die Leertaste) löst Gegenstände aus. Tippen auf die Strecke wollte Basti ausdrücklich nicht.
+- Neu (30.12.2026): `rakete` (fliegt über alles, `k.rak`), `strom` (fährt selbst und leise, `k.strom`), `nagel` (Reifenpanne, `k.platt`), `torte` (Sahne auf dem Bildschirm, `k.sahne`), `wasch` (alle davor schrumpfen, `k.klein`). Nägel, Torte und Wäsche laufen über `aerger`: nur langsamer, nie drehen oder lenken. Rakete und Stromer lenken über `schiene`. Keine Markennamen oder Logos. Aussehen in `beiwerk`, Zustände gehen als Bits in `pack2` mit.
+- Rakete und Kochwäsche nur in der hinteren Hälfte (`LUCK`). `WARTE`: Pakete sind nach 1 Sekunde wieder da, mit 4 ging der Letzte in 9 von 10 Fällen leer aus.
 - Nach vorn geworfene Marmelade fliegt `FLUG` Sekunden, der Werfer ist danach vier Sekunden ausgenommen.
 
 ## Ton
