@@ -149,6 +149,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 <style>
 #film{position:fixed;inset:0;z-index:90;background:#17133a}#knapp{margin:-6px 0 12px;font-weight:600;color:var(--red)}#film video{width:100%;height:100%;object-fit:contain}#film div{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;justify-content:space-between;gap:10px}#film button{width:auto;margin:0;padding:0 18px;min-height:46px}
 .over{position:fixed;inset:0;background:rgba(31,45,51,.45);display:flex;flex-direction:column;justify-content:flex-end}
+#prof{z-index:5}
 #set{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .over .sheet{max-height:100%;overflow-y:auto;overscroll-behavior:contain}
 .over h2{margin:0 0 14px;font-size:30px;line-height:1.05}
@@ -161,6 +162,7 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:58p
 input[type=checkbox]::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .15s}
 input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked::after{left:28px}
 #set .go{margin-top:12px}
+#endan{margin:14px 0 14px;padding:14px 16px;border-radius:18px;background:#f6e3b4}#endan[hidden]{display:none}#endan p{margin:0;font-size:16px;line-height:1.35}#endan b{display:block;font-size:19px}#endan div{display:flex;gap:10px;margin-top:10px}#endan .kopf{gap:12px;margin:0;align-items:center}#ea-b:empty{display:none}#ea-b i{display:block;width:52px;height:52px;border-radius:14px;background:var(--mist);overflow:hidden}#ea-b svg,#ea-b img{width:100%;height:100%;display:block}#endan button{min-height:46px;border-radius:15px;padding:0 18px;font-size:17px;background:transparent}#endan #ea-ja{flex:1;background:var(--ink);color:#fff}
 #rank img{width:34px;height:34px;border-radius:50%;display:block}
 .sheet .field{display:block;font-size:15px;margin-bottom:12px}.sheet input[type=text],.sheet input[type=tel],.sheet input[type=password]{display:block;width:100%;height:50px;margin-top:4px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:700 18px "Familjen Grotesk",system-ui,sans-serif;padding:0 14px;-webkit-user-select:text;user-select:text}
 .zwei{padding:10px 16px}.zwei b{display:block;font-size:20px;line-height:1.15}.zwei small{display:block;font-size:15px;font-weight:500;line-height:1.25;margin-top:2px}.alt.zwei{background:var(--mist)}
@@ -245,6 +247,7 @@ input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked:
 </section>
 <section class="over" id="end" hidden role="dialog" aria-label="Ergebnis">
   <div class="sheet"><h2 id="verdict"></h2><p id="knapp" hidden></p><ul id="rekord" hidden></ul><ul id="beute" hidden></ul><ol id="rank"></ol>
+    <div id="endan" hidden><div class="kopf"><span id="ea-b"></span><p id="ea-t"></p></div><div><button id="ea-ja">Anmelden</button><button id="ea-weg">Nein danke</button></div></div>
     <p id="endwait" hidden></p><button class="go" id="again">Noch ein Rennen</button><button class="alt" id="anders">Andere Strecke</button><button class="alt" id="back">Fahrer und Garderobe</button></div>
 </section>
 <section class="over" id="wohin" hidden role="dialog" aria-label="Strecke wählen">
@@ -283,6 +286,7 @@ window.RALLYE=(()=>{
   /* Zusammengeführte Profile und mitgenommene Gast-Rennen zählen für eine Person */
   const rechne=(rows,paare)=>{const V={...paare};for(const q of Object.values(rows))if(q.l&&q.von!==q.zu&&!V[q.von])V[q.von]=q.zu;const wo=k=>{let n=0;while(V[k]&&n++<8)k=V[k];return k};
     const L=Object.entries(rows).filter(([,q])=>!q.l).map(([id,q])=>({...q,id,p:wo(q.p)})),M={};for(const q of L){const m=M[q.p]=M[q.p]||{p:q.p,n:'',w:q.w,a:0,ok:0};if(!q.g)m.ok=1;if(q.a>=m.a){m.a=q.a;m.w=q.w;if(q.n)m.n=q.n}else if(!m.n)m.n=q.n}
+    for(const q of Object.values(rows))if(q.l){const m=M[wo(q.zu)];if(m){m.ok=1;if(!m.n&&q.n)m.n=q.n}} /* wer sich nach dem ersten Rennen anmeldet, steht sofort in den Listen */
     return{L:L.filter(q=>M[q.p].ok),alle:L,M,wo}};
   const besten=(D,c)=>{const o={};for(const q of D.L){const v=c.v(q);if(!v)continue;const w=o[q.p];if(c.sum)o[q.p]={p:q.p,v:(w?w.v:0)+v,a:max(w?w.a:0,q.a)};else if(!w||(c.min?v<w.v:v>w.v)||(v===w.v&&q.a<w.a))o[q.p]={p:q.p,v,a:q.a}}return Object.values(o).sort((a,b)=>(c.min?a.v-b.v:b.v-a.v)||a.a-b.a)};
   const mk=t=>{const d=new Date(t);return d.getFullYear()*12+d.getMonth()};
@@ -1782,7 +1786,7 @@ const giveItem=k=>{const r=rankOf(k),L=LUCK[r===1?0:r<=karts.length/2?1:2];let x
 
 /* ---------- Aufzeichnung: ein Eintrag je Rennen und Mensch, für Rekorde und Auswertung ----------
    Wird erst auf dem Handy gesammelt (rallye_queue) und dann übertragen. Nur auf der Webseite, nicht im Claude-Artefakt. */
-const VER='2026-12-30.3',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
+const VER='2026-12-30.4',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const r2=x=>Math.round(x*100)/100,rid=()=>Array.from({length:20},()=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789'[floor(random()*60)]||'x').join('');
 const note=(k,w)=>{if(!rec||rec.fertig||rec.x.ziel)return;if(w===undefined){rec[k]=(rec[k]||0)+1;return}const o=rec[k]=rec[k]||{};o[w]=(o[w]||0)+1};
@@ -2052,7 +2056,7 @@ const REV=1.6; /* Sekunden bis Vollgas; gelber Bereich 68 bis 90 % = perfekter S
 const race=()=>{if(dressed)dress(false);audio();song(null);recEnd('neustart');jubel=null;strecke(bahnNow());wetter();reset();recStart();mode='count';neu.zeig();show('netz',0);countT=3.6;lastN='';rev=0;show('rev',1);camH=me.h;shown={};$('msg').textContent='';$('big').textContent='';show('menu',0);show('end',0);show('hud',1)};
 const time=(t,n=2)=>{const e=10**n,g=Math.round(t*e),m=floor(g/60/e);return m+':'+((g-m*60*e)/e).toFixed(n).padStart(3+n,'0').replace('.',',')},sekd=t=>t.toFixed(t<.01?3:2).replace('.',',')+' s';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const results=()=>{if(mode!=='end'&&rec){const o=recPack('');tafel.feier(o);frei.ziel(o)}mode='end';const list=[...karts].sort((a,b)=>rankOf(a)-rankOf(b)),r=rankOf(me);
+const results=()=>{const erst=mode!=='end';if(erst&&rec){const o=recPack('');tafel.feier(o);frei.ziel(o)}mode='end';const list=[...karts].sort((a,b)=>rankOf(a)-rankOf(b)),r=rankOf(me);
   $('verdict').textContent=r===1?'Gewonnen!':r<=3?r+'. Platz, auf dem Treppchen':r+'. Platz';
   /* Knapp? Dann steht da, um wie viel. Hundertstel genügen, nur bei Gleichstand kommen Tausendstel dazu */
   const da=list.filter(k=>k.done),vor=da[r-2],nach=da[r],dv=vor&&me.done?me.done-vor.done:9,dn=nach&&me.done?nach.done-me.done:9,wer=k=>live()&&k.uid?k.name:k.c.name,h=t=>Math.round(t*100),eng=k=>da.some(o=>o!==k&&h(o.done)===h(k.done));
@@ -2146,7 +2150,7 @@ const profil=(()=>{
   const eigene=async()=>(zahl()[await hash(me0.eff||await pid())]||0)+offen();
 
   /* ---------- Anzeige ---------- */
-  const chip=()=>{const b=$('me');b.hidden=!online;b.querySelector('span').textContent=me0.has?me0.name:'Wer bist du?';b.classList.toggle('gast',!me0.has);b.querySelector('i').style.backgroundImage=`url("${CAST[echt('who')].pic}")`;b.setAttribute('aria-label',me0.has?'Profil von '+me0.name:'Noch nicht angemeldet. Antippen zum Anmelden')};
+  const chip=()=>{const b=$('me');b.hidden=!online;b.querySelector('span').textContent=me0.has?me0.name:'Anmelden';b.classList.toggle('gast',!me0.has);b.querySelector('i').style.backgroundImage=`url("${CAST[echt('who')].pic}")`;b.setAttribute('aria-label',me0.has?'Profil von '+me0.name:'Noch nicht angemeldet. Antippen zum Anmelden')};
   const err=t=>$('proferr').textContent=t||'',val=id=>$(id)?$(id).value.trim():'';
   const FEHL=e=>/permission|insufficient/i.test(e.code+' '+e.message)?'Die Datenbank lehnt das ab. Schick Basti einen Screenshot.':'Keine Verbindung. Bitte Internet prüfen und noch einmal versuchen.';
   const B=(id,t,c='alt')=>`<button class="${c}" id="${id}">${t}</button>`,pinIn=(id,l)=>`<label class="field">${l}<input class="pin" id="${id}" type="tel" inputmode="numeric" maxlength="4" autocomplete="off"></label>`;
@@ -2161,16 +2165,16 @@ const profil=(()=>{
     document.body.appendChild(o);v.muted=!S.snd;lab();if(SND)SND.levels(false,false);
     v.onerror=()=>{ende();err('Das Video lädt gerade nicht. Bitte später noch einmal versuchen.')};$('f-zu').onclick=ende;$('f-neu').onclick=()=>{v.currentTime=0;los()};$('f-ton').onclick=()=>{v.muted=!v.muted;lab();if(!v.ended)los()};los()};
   const V={
-    start(){if(me0.has)return V.mein();setze('Wer fährt da?',`<p>Spielst du schon Dreikampf? Dann kennt dich die Rallye auch.</p>${B('p-hol','Ja, das bin ich','go')}${B('p-neu','Nein, ich bin neu hier')}`);$('p-hol').onclick=()=>V.holen();$('p-neu').onclick=()=>V.neu()},
-    /* erster Besuch */
-    hallo(){setze('Willkommen in der Garage!',`<p>Spielst du schon Dreikampf? Dann bring dein Profil mit.</p>${B('p-hol','Ja, Profil mitbringen','go')}${B('p-neu','Nein, ich bin neu hier')}${B('p-los','Erst mal fahren','link')}`);show('profclose',0);$('p-hol').onclick=()=>V.holen();$('p-neu').onclick=()=>V.neu();$('p-los').onclick=()=>show('prof',0)},
+    /* Anmeldeseite: erster Besuch (erst=1), Knopf oben links und nach dem Rennen */
+    start(erst){if(me0.has)return V.mein();setze(erst?'Willkommen in der Rallye!':'Anmelden',`<p>Dein Profil aus Dreikampf gilt auch hier.</p><button class="go zwei" id="p-hol"><b>Anmelden</b><small>Mit Name und PIN oder mit Code</small></button><button class="alt zwei" id="p-neu"><b>Neu hier? Profil anlegen</b><small>Name und vier Ziffern, fertig</small></button>${erst?B('p-los','Erst mal fahren','link'):''}`);
+      show('profclose',!erst);$('p-hol').onclick=()=>V.holen();$('p-neu').onclick=()=>V.neu();if(erst)$('p-los').onclick=()=>show('prof',0)},
     /* im selben Browser schon bekannt */
     kenne(){setze('Hallo '+me0.name+'!',`<p>Dein Profil aus Dreikampf ist schon da. Sollen auch deine Figur und deine Sachen mit?</p>${B('p-look','Ja, zieh mich an','go')}${B('p-los','Nein, ich suche mir etwas aus')}`);show('profclose',0);$('p-los').onclick=()=>show('prof',0);tu('p-look',async()=>{await anziehen();show('prof',0)})},
     neu(){setze('Wie heißt du?',`<label class="field">Dein Name für beide Spiele<input id="p-name" type="text" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="next" value="${esc(tmp.n||S.nick||'')}"></label>${B('p-ok','Weiter','go')}${B('p-weg','Ich spiele doch schon Dreikampf','link')}`);
       $('p-weg').onclick=()=>V.holen();tu('p-ok',async()=>{const n=cut(val('p-name'));if(!n)return err('Wie sollen wir dich nennen?');tmp.n=n;await refresh();const x=tmp.neu===nrm(n)?null:byName(await loadAll(),n);if(x)return V.gibts(n);V.neupin()})},
     neupin(){setze('Fast fertig, '+tmp.n,`<p>Denk dir vier Ziffern aus. Damit bist du auch auf einem anderen Handy wieder du.</p>${pinIn('p-pin','Deine PIN')}${B('p-ok','Profil anlegen','go')}`);tu('p-ok',async()=>{const p=val('p-pin');if(!/^\d{4}$/.test(p))return err('Es müssen genau vier Ziffern sein.');await anlegen(tmp.n,p);V.fertig('Schön, dass du dabei bist. Du bist jetzt in der Rallye und in Dreikampf angemeldet.')})},
     gibts(n){setze(n+', bist du das?',`<p>In Dreikampf gibt es schon jemanden mit diesem Namen.</p>${B('p-a','Ja, das bin ich','go')}${B('p-b','Nein, ich nehme einen anderen Namen')}${B('p-c','Nein, aber ich heiße auch so','link')}`);$('p-a').onclick=async()=>V.pinda(byName(await loadAll(),n));$('p-b').onclick=()=>{tmp.n=' ';V.neu();$('p-name').value=''};$('p-c').onclick=()=>{tmp.neu=nrm(n);tmp.n=n;V.neupin()}},
-    holen(n){setze('Wie heißt du in Dreikampf?',`<label class="field">Dein Name<input id="p-name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" value="${esc(n||'')}"></label>${B('p-ok','Weiter','go')}${B('p-film','So geht’s (Video, 1 Minute)','link')}${B('p-code','Ich habe einen Code','link')}`,me0.has?()=>V.mein():0);
+    holen(n){setze('Wie heißt du in Dreikampf?',`<label class="field">Dein Name<input id="p-name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" value="${esc(n||'')}"></label>${B('p-ok','Weiter','go')}${B('p-film','So geht’s (Video, 1 Minute)','link')}${B('p-code','Lieber mit Code anmelden','link')}`,me0.has?()=>V.mein():0);
       $('p-film').onclick=film;$('p-code').onclick=()=>V.code();tu('p-ok',async()=>{const m=val('p-name');if(!m)return err('Bitte gib deinen Namen ein.');await refresh();const x=byName(await loadAll(),m);if(!x)return err(nrm(me0.name)===nrm(m)&&me0.has?'Das bist du schon.':'„'+m+'“ kennt Dreikampf nicht. Schreib den Namen genau so wie dort.');await V.pinda(x)})},
     async pinda(x){const n=x.jetzt||x.n,h=(await(await cloud.fs()).doc('pins/'+x.u).get()).data(),kopf=`<div class="gruss"><i>${esc(n.slice(0,1).toUpperCase())}</i><p>${x.g+x.s>0?'Gefunden! Du hast schon '+(x.g+x.s===1?'ein Quiz':(x.g+x.s)+' Quizrunden')+' gespielt.':'Gefunden!'}</p></div>`;
       if(!h||!h.h){setze('Hallo '+n+'!',`${kopf}<p>Dir fehlt nur noch eine PIN. Die legst du in Dreikampf fest:</p><ol class="steps"><li>Dreikampf öffnen, dort wo du sonst spielst</li><li>Oben auf „Menü“, dann „PIN“</li><li>Hierher zurückkommen</li></ol>${B('p-ok','Erledigt, weiter','go')}${B('p-code','Lieber mit Code','link')}`);$('p-code').onclick=()=>V.code();tu('p-ok',async()=>{const k=(await(await cloud.fs()).doc('pins/'+x.u).get()).data();if(!k||!k.h)return err('Noch keine PIN gefunden. Hast du sie in Dreikampf gespeichert?');await V.pinda(x)});return}
@@ -2179,13 +2183,13 @@ const profil=(()=>{
     vergessen(x){setze('PIN vergessen?',`<p>Kein Problem, solange du Dreikampf noch irgendwo geöffnet hast:</p><ol class="steps"><li>Dort oben auf „Menü“</li><li>Auf „PIN“ tippen und eine neue speichern</li></ol>${B('p-ok','Zurück zur PIN','go')}${B('p-code','Lieber mit Code','link')}<p>Geht beides nicht, kann Basti deine PIN löschen.</p>`);$('p-code').onclick=()=>V.code();tu('p-ok',()=>V.pinda(x))},
     code(){setze('Code einfügen',`<p>Den Code bekommst du in Dreikampf auf deinem anderen Gerät: „Menü“, dann „Code“.</p><label class="field">Dein Code<input id="p-cd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>${B('p-ok','Weiter','go')}${B('p-weg','Lieber mit Name und PIN','link')}`);$('p-weg').onclick=()=>V.holen();
       tu('p-ok',async()=>{const c=val('p-cd');if(!ID.test(c))return err('Das sieht nicht nach einem Code aus. Kopier ihn am besten noch einmal.');await refresh();const D=await loadAll(),u=follow0(D.A,c);if(u===me0.eff)return err('Das bist du schon.');const x=D.M[u];if(!x)return err('Zu diesem Code finde ich niemanden. Ist er vollständig?');await nehmen(x)})},
-    fertig(t){setze('Hallo '+me0.name+'!',`<p>${esc(t)}</p>${B('p-look','Figur aus Dreikampf anziehen','go')}${B('p-los','So bleiben')}`);show('profclose',0);$('p-los').onclick=zu;(async()=>{try{const d=(await(await cloud.fs()).doc('profiles/'+me0.eff).get()).data();if(!d&&$('p-look')&&$('p-los')){$('p-look').remove();$('p-los').className='go';$('p-los').textContent='Ab in die Garage'}}catch(e){}})();tu('p-look',async()=>{await anziehen();zu()})},
+    fertig(t){endan();if(mode!=='menu'){setze('Hallo '+me0.name+'!',`<p>${esc(t)}</p>${B('p-los','Fertig','go')}`);show('profclose',0);$('p-los').onclick=zu;return}setze('Hallo '+me0.name+'!',`<p>${esc(t)}</p>${B('p-look','Figur aus Dreikampf anziehen','go')}${B('p-los','So bleiben')}`);show('profclose',0);$('p-los').onclick=zu;(async()=>{try{const d=(await(await cloud.fs()).doc('profiles/'+me0.eff).get()).data();if(!d&&$('p-look')&&$('p-los')){$('p-look').remove();$('p-los').className='go';$('p-los').textContent=mode==='menu'?'Ab in die Garage':'Fertig'}}catch(e){}})();tu('p-look',async()=>{await anziehen();zu()})},
     /* Auf dem Gerät gibt es schon etwas Eigenes: Gast-Rennen oder ein zweites Profil */
     frage(x,q){const n=esc(x.jetzt||x.n);setze(q.voll?'Bist du beides?':'Und deine Rennen?',q.voll?`<p>Hier war bisher „${esc(me0.name)}“${q.spiele?' mit '+q.spiele+' Quizrunden':''}. Ist das auch deins?</p>${B('p-w','Nein, nur zu „'+n+'“ wechseln','go')}${B('p-z','Ja, beide zu einem machen')}`
         :`<p>Auf diesem Gerät ${q.rennen===1?'wurde schon ein Rennen':'wurden schon '+q.rennen+' Rennen'} ohne Anmeldung gefahren. Warst du das?</p>${B('p-z','Ja, das war ich','go')}${B('p-w','Nein, jemand anderes')}`);
       let sicher=!q.voll;tu('p-w',async()=>{if(!q.voll)lsSet('rallye_queue',lsGet('rallye_queue',[]).map(o=>o.pk?o:{...o,pk:q.key}));await wechsel(x.u,x.jetzt||x.n);V.fertig('Dein Profil ist da.')});
       const z=$('p-z');tu('p-z',async()=>{if(!sicher){sicher=true;setTimeout(()=>{z.textContent='Sicher? Noch einmal tippen'},0);return}let to=x.u;const D0=await loadAll(1);
-        if(D0.M[me0.eff])to=await merge(me0.eff,x.u);else{const zu=await hash(x.u);lsSet('rallye_queue',[...lsGet('rallye_queue',[]).map(o=>o.pk?o:{...o,pk:zu}),{id:rid(),typ:'link',at:Date.now(),von:q.key,zu,pk:zu}])} /* reiner Gast: steht nicht in Dreikampf, nur seine Rennen werden verknüpft */
+        if(D0.M[me0.eff])to=await merge(me0.eff,x.u);else{const zu=await hash(x.u);lsSet('rallye_queue',[...lsGet('rallye_queue',[]).map(o=>o.pk?o:{...o,pk:zu}),{id:rid(),typ:'link',at:Date.now(),von:q.key,zu,pk:zu,name:x.jetzt||x.n||''}])} /* reiner Gast: steht nicht in Dreikampf, nur seine Rennen werden verknüpft */
         const D=await loadAll(1),y=D.M[to]||x;await wechsel(to,y.jetzt||y.n);setTimeout(()=>room.flush(),500);V.fertig(q.voll?'Beide Profile sind jetzt eins, auch in Dreikampf.':'Dein Profil ist da, deine Rennen gehören dazu.')})},
     mein(info){const n=me0.name,Z=(id,t,k)=>`<li><button id="${id}">${t}<small>${k}</small></button></li>`,q=tafel.kurz(),nx=frei.naechst();setze('',`<div class="ausweis"><i><img src="${CAST[echt('who')].pic}" alt=""></i><div><b>${esc(n)}</b>${echt('title')?`<span>${esc(TITLES[echt('title')].n||TITLES[echt('title')])}</span>`:''}<button id="p-um">Name ändern</button></div></div>${info?`<p class="gut">${esc(info)}</p>`:''}
       ${q?`<button class="zahlen" id="p-zahl" aria-label="Alle deine Zahlen und Rekorde ansehen"><span><b>${q.n}</b>Rennen</span><span><b>${q.s}</b>${q.s===1?'Sieg':'Siege'}</span><span><b>${q.z}</b>Bestzeit ${q.o}</span></button>`:'<p>Fahr dein erstes Rennen, dann stehen hier deine Zahlen.</p>'}${nx}
@@ -2208,7 +2212,8 @@ const profil=(()=>{
   };
   /* Form wie in Dreikampf; ein laufendes Quiz wird nicht angefasst, es ändert sich höchstens der Name */
   const anlegen=async(n,p)=>{const fs=await cloud.fs(),u=me0.eff,q=fs.doc('players/'+u),x=await q.get(),t=Date.now();if(x.exists)await q.update({name:n,seen:t});else await q.set({name:n,g:'',t,seen:t,ans:{}});
-    await fs.doc('pins/'+u).set({h:pinHash(u,p),at:t});put('dk_id',u);put('dk_name',n);all=null;await refresh(1);tmp={}};
+    await fs.doc('pins/'+u).set({h:pinHash(u,p),at:t});const vorher=await eigene();put('dk_id',u);put('dk_name',n);all=null;await refresh(1);tmp={};
+    if(vorher){const k=await hash(me0.eff);lsSet('rallye_queue',[...lsGet('rallye_queue',[]),{id:rid(),typ:'link',at:Date.now(),von:k,zu:k,pk:k,name:n}]);setTimeout(()=>room.flush(),500)}}; /* schon als Gast gefahren: ab jetzt zählen die Rennen in den Listen */
   const nehmen=async x=>{const D=await loadAll(),ich=D.M[me0.eff],spiele=ich?ich.g+ich.s:0,rennen=await eigene(),voll=me0.has||spiele>0;if(!voll&&!rennen){await wechsel(x.u,x.jetzt||x.n);return V.fertig('Dein Profil ist da.')}V.frage(x,{voll,spiele,rennen,key:await hash(me0.eff)})};
   /* Look: Kennungen aus Dreikampf in der Reihenfolge der Listen hier */
   const DK={hat:' kkrone wikinger party zylinder propeller cowboy pirat zauber seppl doktor alu halo lorbeer schlafmuetze nikolaus rentier cap koch blumen sombrero buecher rennhelm',gl:' nerd sonne monokel brille3d laser herz runde klappe ski stern bart goldrand roentgen fliegerbrille',neck:' schal fliege medaille kette fanschal krawatte perlen lei orden schaerpe meisterschale lichterkette siegerkranz stoppuhr',
@@ -2220,14 +2225,18 @@ const profil=(()=>{
   const open=async f=>{tmp={};danach=typeof f==='function'?f:null;V.start();show('prof',1);try{const h=me0.has,n=me0.name;await refresh();if(me0.has!==h||me0.name!==n)V.start()}catch(e){console.warn(e);err(FEHL(e))}};
   $('me').onclick=()=>open();$('profclose').onclick=zu;
   /* Erster Besuch: einmal fragen, nie bei einer Einladung */
-  const gruss=()=>{if(!online||S.hallo||mode!=='menu'||dressed||net||/[?&]r=/.test(location.search)||document.querySelector('.over:not([hidden])'))return;S.hallo=true;save();tmp={};if(me0.has)V.kenne();else V.hallo();show('prof',1)};
+  const gruss=()=>{if(!online||S.hallo||mode!=='menu'||dressed||net||/[?&]r=/.test(location.search)||document.querySelector('.over:not([hidden])'))return;S.hallo=true;save();tmp={};if(me0.has)V.kenne();else V.start(1);show('prof',1)};
+  /* Nach dem Rennen: Gäste einmal ans Anmelden erinnern, höchstens nach drei Rennen und nie wieder nach „Nein danke“ */
+  let eaDanach=null;const endan=(neu,lohn,f)=>{const an=online&&!me0.has&&(S.anm|0)<3;show('endan',an&&(neu?!!me.done:!$('endan').hidden));if(!an||!neu||!me.done)return;S.anm=(S.anm|0)+1;save();eaDanach=f;
+    $('ea-b').innerHTML=lohn?lohn.b:'';$('ea-t').innerHTML=lohn?`<b>${esc(lohn.n)} wartet auf dich</b>Kurz anmelden, dann gehört dir die Belohnung und du stehst in der Bestenliste.`:'<b>Zeit speichern?</b>Kurz anmelden, dann stehst du in der Bestenliste.'};
+  $('ea-ja').onclick=()=>open(()=>{endan();if(me0.has&&eaDanach)eaDanach()});$('ea-weg').onclick=()=>{S.anm=9;save();show('endan',0)};
   /* Kennzeichen für Rennen: zusammengeführte Profile zählen als eins */
   const marke=async()=>{try{await refresh()}catch(e){if(!me0.eff)me0.eff=await pid()}return{pk:await hash(me0.eff||await pid()),gast:me0.has?0:1,name:me0.has?me0.name:S.nick||''}};
   const paare=async()=>{const q=(await(await cloud.fs()).collection('alias').get()).docs.map(d=>[d.id,(d.data()||{}).to]).filter(x=>typeof x[1]==='string'&&x[1]),o={};for(const[a,b]of q)o[await hash(a)]=await hash(b);return o};
   const boot=()=>{chip();if(online){if(me0.has&&S.seen)S.hallo=true;setTimeout(async()=>{if(mode!=='menu')return;await refresh().catch(()=>{});gruss()},2300)}};
   /* Ein Zettel im selben Rahmen: Titel, Text, Knöpfe [Kennung, Text, Klasse, Funktion] */
   const zettel=(t,h,K)=>{setze(t,h+K.map(k=>B(k[0],k[1],k[2])).join(''));show('profclose',0);K.forEach(k=>$(k[0]).onclick=()=>{show('prof',0);k[3]&&k[3]()});show('prof',1)};
-  return{open,boot,refresh,marke,paare,chip,DK,loadAll,follow0,zettel,get ich(){return me0},V}})();
+  return{open,boot,refresh,marke,paare,chip,endan,DK,loadAll,follow0,zettel,get ich(){return me0},V}})();
 /* ---------- Bestenliste, Rekorde, Monatsliga ----------
    Jedes beendete Rennen legt eine kurze Zeile unter rallye/board ab (ohne Kennung und ohne Anmeldung). Alle Handys rechnen daraus dieselben Tabellen.
    Zeilen werden auf dem Handy gemerkt, geladen wird nur Neues. */
@@ -2236,7 +2245,7 @@ const tafel=(()=>{
   let C=Object.assign({last:0,rows:{},paare:{}},lsGet(LS,{})),seite=0,monat=0,offen='',wer='',sub=null,stand='',ich='',wartet=null;
   const sum=o=>Object.values(o||{}).reduce((a,b)=>a+(+b||0),0);
   /* Kurzfassung eines Rennens; Abbrüche zählen nicht */
-  const zeile=o=>{if(o.typ==='link')return{l:1,von:o.von,zu:o.zu};if(!(o.zeit>0)||!o.pk||o.abbruch)return null;const F=o.feld||[],hu=F.filter(f=>f[2]),pm=1+hu.findIndex(f=>f[2]===2);
+  const zeile=o=>{if(o.typ==='link')return{l:1,von:o.von,zu:o.zu,...(o.name?{n:String(o.name).slice(0,14)}:{})};if(!(o.zeit>0)||!o.pk||o.abbruch)return null;const F=o.feld||[],hu=F.filter(f=>f[2]),pm=1+hu.findIndex(f=>f[2]===2);
     return{p:o.pk,n:String(o.name||'').slice(0,14),g:o.gast?1:0,a:o.at,t:o.tempo,k:o.strecke,r:o.runden,e:o.gegner,m:o.menschen,x:o.rennen||'',pm:pm||1,pl:o.platz,f:o.autos,z:o.zeit,b:min(...(o.rundenzeiten||[]).filter(x=>x>0),999),d:o.driftmax||0,tu:(o.schub||{}).turbo||0,s:(o.schub||{}).startperfekt?1:0,tr:sum(o.treffer),ab:sum(o.abbekommen),au:max(0,(o.schlechtester||0)-o.platz),w:o.tier,...(o.sprung>0?{sp:o.sprung}:{}),...(o.platz===1&&F[1]&&F[1][3]>=o.zeit?{kn:Math.round(max(.001,F[1][3]-o.zeit)*1000)/1000}:{})}};
   const{gilt,ort,besten,liga,mk}=BEL;
   const z2=t=>floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0').replace('.',','),sek=t=>t.toFixed(1).replace('.',',')+' s',mal=(n,a,b)=>n+' '+(n===1?a:b);
@@ -2346,7 +2355,7 @@ frei=(()=>{
   const naechste=w=>ZIEL.filter(z=>!da(z,w)&&!quizHat(z.id)).map(z=>({...z,ist:w[z.k]||0})).sort((a,b)=>muehe(a)-muehe(b));
   const rest=z=>{const n=z.z-z.ist;return z.e?z.t+', bisher '+gz(z.ist)+z.e:{rennen:n===1?'noch 1 Rennen':`noch ${n} Rennen`,freunde:`noch ${n} Rennen mit Freunden`,start:n===1?'noch 1 perfekter Start':`noch ${n} perfekte Starts`,turbo:`noch ${n} Drift-Turbos`}[z.k]||z.t+(z.z>1?', noch '+n:'')};
   const ziel=o=>{const x=$('beute');show('beute',0);if(!online)return;const v=A.w||{...BEL.LEER},w=meine(o),N=ZIEL.filter(z=>da(z,w)&&!da(z,v)&&!quizHat(z.id)),nx=naechste(w).filter(z=>z.ist>0)[0];
-    if(!profil.ich.has){const D=ZIEL.filter(z=>da(z,w)).sort((a,b)=>a.z-b.z).pop();x.innerHTML=`<li>${bild(D?D.id:'rennhelm')}<span>${D?esc(D.n)+' wartet auf dich':'Belohnungen sammeln'}<small>Mit einem Profil gehört dir, was du dir erfährst.</small><button id="bt-p">Anmelden</button></span></li>`;show('beute',1);$('bt-p').onclick=()=>profil.open(()=>neu(1).then(()=>ziel(o)).catch(()=>{}));return}
+    if(!profil.ich.has){const D=ZIEL.filter(z=>da(z,w)).sort((a,b)=>a.z-b.z).pop();profil.endan(1,D&&{b:bild(D.id),n:D.n},()=>neu(1).then(()=>ziel(o)).catch(()=>{}));return}
     A.w=w;put();const frei0=3-($('rekord').hidden?0:$('rekord').children.length),nz=max(1,min(N.length,frei0)),mehr=N.length-nz,mitN=nx&&(!N.length||nz<frei0);x.innerHTML=N.slice(0,nz).map((z,i)=>`<li class="los">${bild(z.id)}<span>Neu für dich: ${esc(z.n)}${mehr>0&&i===nz-1?' und '+(mehr===1?'eine weitere Sache':mehr+' weitere Sachen'):''}<small>${esc(z.t)}: geschafft</small></span></li>`).join('')+(mitN?`<li>${bild(nx.id)}<span>Als Nächstes: ${esc(nx.n)}<small>${esc(rest(nx))}</small><div class="bal" style="--w:${max(4,nx.ist/nx.z*100)}%"></div></span></li>`:'');show('beute',!!x.innerHTML);if(N.length){malen();setTimeout(()=>fx('funkel'),900)}};
   const liste=(D,k)=>{if(!online||!profil.ich.has)return'';const w=meine(),F=ZIEL.filter(z=>da(z,w)||quizHat(z.id)),N=naechste(w),Z=(z,d)=>`<li${d?' class="da"':''}>${bild(z.id)}<span>${esc(z.n)}<small>${d?'Gehört dir':esc(z.t)+(z.z>1&&z.ist>0?', noch '+(z.e?gz(z.z-z.ist+.049)+z.e:z.z-z.ist):'')}</small>${d||z.z<2?'':`<div class="bal" style="--w:${max(2,z.ist/z.z*100)}%"></div>`}</span></li>`;
     return`<h3>Belohnungen: ${F.length} von ${ZIEL.length}</h3><ul class="bel">${(X.auf?N:N.slice(0,3)).map(z=>Z(z)).join('')}${X.auf?F.map(z=>Z(z,1)).join(''):''}</ul><button class="alt" id="tf-b">${X.auf?'Weniger zeigen':'Alle zeigen'}</button>`};
@@ -2386,7 +2395,7 @@ const room=(()=>{
     const slots=q.slots.slice(0,6).map(a=>({u:String(a[0]||''),...read(a[1])}));if(!slots.some(o=>o.u===uid))return;
     if(net.evs)net.evs();net.out='';root.child('p/'+uid).set(card());net.race={id:q.id,start:+q.start,pace:clamp(int(q.pace,6),1,5),lvl:clamp(int(q.lvl,5),1,4),bahn:BAHNEN[q.bahn]?q.bahn:'fjord',slots};
     const e=root.child('ev').orderByKey().startAt(q.id);const f=s=>event(s.val());e.on('child_added',f,x=>console.warn(x));net.evs=()=>e.off('child_added',f);
-    show('room',0);show('info',0);show('set',0);paused=false;race()};
+    show('room',0);show('info',0);show('set',0);show('prof',0);paused=false;race()};
   const api={kann:id=>id==='fjord'||Object.values(net.players).every(p=>p.st>=(id==='schanze'?2:7)),t:()=>(now()-net.race.start)/1000,leute:[],
     go(){if(!net.host)return;const P0=net.players,hu=shuffle(Object.keys(P0)).slice(0,MAXP),used=hu.map(u=>P0[u]),fc=shuffle(CAST.map((c,i)=>i).filter(i=>!CAST[i].own&&!used.some(p=>p.c===i))),fg=shuffle(GARAGE.map((_,i)=>i).filter(i=>!used.some(p=>p.a===i)));
       const pack=p=>[p.name,p.c,p.a,p.ti,...p.l].join('|').replace(/["\\]/g,''),slots=[];if(S.netBots!==false)for(let i=hu.length;i<6;i++){const o=outfit();slots.push(['',pack({name:'',c:fc.pop(),a:fg.pop(),ti:0,l:LOOK.map(q=>o[q])})])}

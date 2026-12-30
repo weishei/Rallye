@@ -54,6 +54,7 @@
 - Bei neuen Feldern `VER` hochzählen und die Obergrenze von 4000 Zeichen beachten.
 
 ## Profil (gemeinsam mit Dreikampf)
+- Anmeldeseite (`V.start`, beim ersten Öffnen `V.start(1)`): „Anmelden“ (Name und PIN oder Code), „Neu hier? Profil anlegen“, „Erst mal fahren“. Keine Pflicht. Wer als Gast fährt, wird nach dem Rennen erinnert (`endan`, höchstens dreimal, nie nach „Nein danke“), auch wer über eine Einladung kam. Beim Anmelden nach Gast-Rennen kommt ein Eintrag `typ:'link'` dazu (`von` gleich `zu`), damit sie sofort in den Listen stehen.
 - Eigenes Profil (`V.mein`): oben Bild, Name, drei Zahlen und die nächste Belohnung, darunter nur Dinge, die man wirklich braucht. PIN, Code und Video stehen zusammen unter `V.geraete`.
 - `profil` liest `players`, `results`, `solo`, `alias`, `pins`, `profiles`, `config/founder` und schreibt nur `players` (Name, `seen`), `pins` und `alias`, immer in der Form, die Dreikampf schreibt. Nie einen vorhandenen `players`-Eintrag mit `set` überschreiben (laufendes Quiz).
 - Richtung beim Zusammenführen wie `mergeDir` in Dreikampf: Ziel ist das zuletzt benutzte Profil. Ändert sich das dort, hier nachziehen.
