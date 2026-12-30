@@ -12,12 +12,17 @@
 - Einstellungen liegen im Browser unter `elchtest`. Schlüssel mit `dk_` gehören Dreikampf (gleiche Adresse): nur lesen. Ausnahme: das Profil setzt `dk_id` und `dk_name`, genau wie Dreikampf selbst.
 
 ## Strecken (`BAHNEN`)
-- `fjord` und `schanze` (Schanzenberg). Jede hat Verlauf, Höhe `H`, Boden, Tempofelder, Pakete, Stimmungen (`wetter`) und Lied. `BA` ist die gezeigte, `P`, `LEN`, `SEG`, `H`, `PADS` gehören immer zu ihr. Wechseln nur mit `strecke(id)`, danach `setMood`. Alle haben `N` Abschnitte.
-- Alles, was zu einer Strecke gehört, hängt über `feld` in ihrer Gruppe `BA.g`. Der Schanzenberg wird erst beim ersten Fahren gebaut (`bau`). Die Garage steht immer am Fjord.
+- Sieben: `fjord`, `schanze`, `gezeiten`, `hafen`, `geysir`, `sturm`, `monaco`. Jede hat Verlauf, Höhe `H`, Boden, Tempofelder, Pakete, Stimmungen (`wetter`) und Lied. `BA` ist die gezeigte, `P`, `LEN`, `SEG`, `H`, `PADS` gehören immer zu ihr. Wechseln nur mit `strecke(id)`, danach `setMood`. Alle haben `N` Abschnitte.
+- Alles, was zu einer Strecke gehört, hängt über `feld` in ihrer Gruppe `BA.g`. Alle außer dem Fjord werden erst beim ersten Fahren gebaut (`bau`). Die Garage steht immer am Fjord.
 - Der Fjord darf sich durch Arbeiten an anderen Strecken nicht ändern (beim Umbau Bild für Bild verglichen).
 - Schanze (`flug`, `landung`): ändert nur die Höhe `k.hy`, nie Lenkung und Drift. Jedes Handy rechnet den Sprung fremder Autos selbst aus. In der Luft treffen Marmelade und Schneebälle nicht.
 - Auswahl: `wahl`. Antippen startet sofort. Die Gegnerstärke steht nur dort und im Raum, nicht in den Einstellungen. Mit Freunden steht die Strecke im Rennen (`bahn`), `st` in der Karte sagt, wie viele Strecken das andere Handy kennt. Neue Strecke: `st` hochzählen und `kann` anpassen.
 - Bilder für die Auswahl: `strecke-ID.jpg`, aus dem Spiel aufgenommen.
+- Bausteine für neue Strecken: `breit` (Fahrbahnbreite je Abschnitt, lesen mit `br(i)`), `inseln` (zwei Wege, `wahl` sagt den Computerfahrern welchen), `kraft` (wirkt nur auf eigene Autos), `absprung` (gilt auf jedem Handy gleich), `ki`, `gegner` (Tempo der Computerfahrer), `rand`, `sog`, `flach`. Alles Bewegte hängt nur an `raceT`, nie an Zufall, sonst sehen Freunde Verschiedenes.
+- Gezeitendamm: `pegel(t)` lässt das Wasser steigen, der Sandweg ist anfangs schneller, später der Damm. Hafennacht: Klappbrücken rechts, ab Tempo 30 fliegt man, sonst platscht man. Geysirtal: neun Geysire, Ausbruch alle 4,2 s. Sturmküste: Böe alle 9 s, erst Pfeil und Pfeifen (`boewarn`), dann schiebt sie das Auto zur Seite, dreht aber nie am Lenkrad. Monaco: echter Straßenverlauf ohne Logos und Teamnamen, Schub knapp an der Leitplanke, längerer Windschatten.
+- Regeln für eine neue Strecke, an Proberennen gemessen (29.12.2026): mindestens 90 % der Führungswechsel vom Fjord (rund 11), Feld höchstens anderthalbmal so lang, zwei Wege höchstens 1 s auseinander, ein Fahrer wie Basti gewinnt gegen „Stark“ rund 7 bis 8 von 10. Schmale Strecken ziehen das Feld auseinander.
+- `ausgleich` (nur Monaco): kleiner Tempoausgleich je Eigenheit, weil dort sonst Wendige zu oft gewinnen. `TRAITS` dafür nicht ändern.
+- `wunsch()` ist die ausgesuchte Strecke, `bahnNow()` die des laufenden Rennens. Fürs nächste Rennen immer `wunsch()` nehmen.
 - Gegner „Profi“ (`PROFI`): an Bastis Rennen vom 29.12.2026 ausgerichtet, ein Fahrer wie er gewinnt in Proberennen rund 4 von 10. `gegner` gleicht aus, dass Computerfahrer am Schanzenberg sonst leichter wären.
 
 ## Mehrspieler
@@ -89,5 +94,5 @@
 - Eine Seite zum Mitschauen von Spielern ist ausdrücklich nicht gewünscht.
 
 ## Tiere (`TRAITS`)
-- Am 28.12.2026 ausgeglichen (Bastis Auftrag). Nach jeder Änderung an `TRAITS` oder am Fahren `python3 tools/fair.py 3000` und `python3 tools/fair.py 3000 schanze` laufen lassen und in `auswertung.js` `FAIR` auf die neue Version setzen.
+- Am 28.12.2026 ausgeglichen (Bastis Auftrag). Nach jeder Änderung an `TRAITS` oder am Fahren `python3 tools/fair.py 3000` und `python3 tools/fair.py 3000 STRECKE` für die anderen Strecken laufen lassen und in `auswertung.js` `FAIR` auf die neue Version setzen.
 - Zum Ausgleichen nur `v` und `a` ändern, nie `t` (Lenkung). `v` ist sehr empfindlich: 0,01 sind rund 0,8 s je Rennen.

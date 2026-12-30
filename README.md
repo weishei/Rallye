@@ -8,3 +8,5 @@ Autorennen fürs Handy mit den Tieren und Haustieren aus Dreikampf. Allein gegen
 - `version.json`: Nummer der Version, die online ist
 - `tests/`: Prüfungen, die vor jedem Hochladen laufen
 - `manifest.json`, `icon-*.png`: Symbol für den Startbildschirm
+
+Straßenverlauf von Monaco nach [f1-circuits](https://github.com/bacinger/f1-circuits) von Tomislav Bacinger (MIT-Lizenz, Copyright 2019–2025). Kein offizielles Spiel, keine Verbindung zu einer Rennserie.

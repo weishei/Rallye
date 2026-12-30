@@ -1,5 +1,5 @@
 # Fairness der Tiere prüfen: lässt Proberennen laufen und vergleicht die sechs Eigenheiten.
-# Vorher: pip install playwright. Aufruf im Projektordner: python3 tools/fair.py 3000 [fjord|schanze]
+# Vorher: pip install playwright. Aufruf im Projektordner: python3 tools/fair.py 3000 [Strecke, z. B. schanze]
 # Fair: Siege nahe 20 %, Autopilot nahe 0 s.
 import json,sys,os
 from playwright.sync_api import sync_playwright
