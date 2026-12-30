@@ -22,7 +22,7 @@ window.RALLYE=(()=>{
   const besten=(D,c)=>{const o={};for(const q of D.L){const v=c.v(q);if(!v)continue;const w=o[q.p];if(c.sum)o[q.p]={p:q.p,v:(w?w.v:0)+v,a:max(w?w.a:0,q.a)};else if(!w||(c.min?v<w.v:v>w.v)||(v===w.v&&q.a<w.a))o[q.p]={p:q.p,v,a:q.a}}return Object.values(o).sort((a,b)=>(c.min?a.v-b.v:b.v-a.v)||a.a-b.a)};
   const mk=t=>{const d=new Date(t);return d.getFullYear()*12+d.getMonth()};
   /* Liga: 1 Punkt fürs Ankommen, 1 für jeden geschlagenen Freund */
-  const liga=(D,m)=>{const o={};for(const q of D.L){if(q.m<2||mk(q.a)!==m)continue;const w=o[q.p]=o[q.p]||{p:q.p,v:0,n:0,s:0};w.v+=1+max(0,min(q.m,3)-q.pm);w.n++;if(q.pm===1)w.s++}return Object.values(o).sort((a,b)=>b.v-a.v||b.s-a.s||a.n-b.n)};
+  const liga=(D,m)=>{const o={};for(const q of D.L){if(q.m<2||mk(q.a)!==m)continue;const w=o[q.p]=o[q.p]||{p:q.p,v:0,n:0,s:0};w.v+=1+max(0,min(q.m,6)-q.pm);w.n++;if(q.pm===1)w.s++}return Object.values(o).sort((a,b)=>b.v-a.v||b.s-a.s||a.n-b.n)};
   /* Was jemand bisher geschafft hat */
   const LEER={rennen:0,freunde:0,fsiege:0,erster:0,start:0,turbo:0,drift:0,best:0,rekord:0,meister:0,halte:0,foto:0};
   const werte=D=>{const W={},w=p=>W[p]=W[p]||{...LEER},bz={},top={},mon={};

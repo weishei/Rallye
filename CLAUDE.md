@@ -40,6 +40,8 @@
 - Einladen: erst eine Hauptsache („Freunde einladen“), der Code ist der zweite Weg und startet nach vier Zeichen von selbst. Im Raum wechselt die Hauptsache: allein „Link verschicken“, ab zwei Leuten „Rennen starten“.
 - Der Knopf „Mit Freunden fahren“ erscheint nur auf github.io und localhost.
 
+- Bis zu sechs Leute (`MAXP`, seit 30.12.2026, vorher drei): so viele, wie Autos mitfahren. Mehr ginge nur mit einem größeren Umbau. Ab vier Leuten wird die Liste im Raum zweispaltig (`#folk.eng`), im vollen Raum gibt es keine Computerfahrer. Geprüft mit sechs nachgebauten Handys (Teil `sechs`), auf echten Geräten noch nicht.
+
 ## Gegenstände werfen
 - `useItem(k,w)`: ohne `w` wie üblich, `w=-1` nach hinten, `w=1` nach vorn. `WURF` nennt die übliche Richtung. Am Knopf: antippen, runter oder hoch wischen. `um` heißt andersherum und wird im Netz als letztes Feld mitgeschickt.
 - Nur der Knopf (und die Leertaste) löst Gegenstände aus. Tippen auf die Strecke wollte Basti ausdrücklich nicht.
@@ -78,7 +80,7 @@
 - Zu jedem beendeten Rennen kommt eine Kurzzeile nach `rallye/board/ID` (`zeile`), lesbar für alle, ohne `u`. Reihenfolge beim Übertragen: erst `races`, dann `board`, das prüft die Datenbank.
 - Alle Tabellen rechnet das Handy aus den Zeilen (`rechne`, `besten`, `liga`). Neue Rekorde: Eintrag in `CAT`. Neue Felder nur in `zeile`, alte Zeilen haben sie dann nicht.
 - Bestzeiten je Strecke (`ort`), alte Zeilen ohne Strecke zählen zum Fjord.
-- Bestzeiten nur bei 3 Runden und den Tempos 3 („mittel“) und 5 („rasant“), streng getrennt (`giltT(q,tempo)`, Kennungen `z5-`, `b5-`, `sp5`). Rasant kam am 30.12.2026 dazu, weil Basti es mit Absicht fährt. Streckenwahl und Rekordliste zeigen das eingestellte Tempo. Liga nur Rennen mit Freunden: 1 Punkt fürs Ankommen, 1 je geschlagenem Freund. Gäste stehen erst nach dem Anmelden in den Listen.
+- Bestzeiten nur bei 3 Runden und den Tempos 3 („mittel“) und 5 („rasant“), streng getrennt (`giltT(q,tempo)`, Kennungen `z5-`, `b5-`, `sp5`). Rasant kam am 30.12.2026 dazu, weil Basti es mit Absicht fährt. Streckenwahl und Rekordliste zeigen das eingestellte Tempo. Liga nur Rennen mit Freunden: 1 Punkt fürs Ankommen, 1 je geschlagenem Freund (zu sechst also höchstens 6). Gäste stehen erst nach dem Anmelden in den Listen.
 - Zielzeiten (`k.done`) sind auf Tausendstel genau zurückgerechnet und gehen mit drei Stellen ins Netz, sonst sehen zwei Handys verschiedene Sieger. Anzeige in Hundertsteln, bei Gleichstand Tausendstel. Fotofinish: höchstens `BEL.KNAPP` (0,1 s), `kn` in der Zeile ist der Vorsprung beim Sieg.
 - Zeilen werden unter `rallye_tafel` gemerkt, geladen wird nur Neues (`s`).
 
@@ -87,6 +89,7 @@
 - `belohnung.js` ist die einzige Stelle für Bedingungen, Zeichnungen und das Rechnen mit den Zeilen der Bestenliste. Dreikampf lädt sie von `/Rallye/belohnung.js`. Nach jeder Änderung `python3 tools/einbauen.py` ausführen (trägt sie in `index.html` ein).
 - `DKR` ist wörtlich aus Dreikampf geholt: ändern sich dort Regeln, `node tools/dreikampf-regeln.mjs PFAD/index.html index.html` ausführen, nie von Hand ändern.
 - Neue Sachen immer hinten an die Listen und an `DK` hängen (Reihenfolge steht in Einstellungen und im Netz).
+- Der Knopf in der Garderobe heißt „Speichern“ (Wunsch von Basti), bei Gesperrtem „Zurück“, weil dann nichts gespeichert wird.
 - Anprobe: Gesperrtes liegt in `probe`, gespeichert und an andere geschickt wird nur `echt(...)`. Neue Stellen, die das eigene Aussehen weitergeben, müssen `echt` benutzen.
 - Hinweis `gruss` (einmal je Gerät, später nur, wenn etwas Getragenes gesperrt ist): zeigen statt erklären. Großes Bild mit Balken, drei schnell erreichbare Belohnungen (`naechste`, geordnet nach `MUEHE`), höchstens zwei kurze Sätze. Nur Zahlen nennen, die stimmen („Ohne Hut“ ist keine Sache).
 - Pokale auf dem Schild (`pokale`): je gehaltenem Rekord einer (höchstens fünf), ein großer ab dem ersten Ligasieg.
