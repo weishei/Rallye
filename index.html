@@ -40,9 +40,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 #menu header button{pointer-events:auto}.spacer{flex:1}#menu .round{margin-left:10px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 #home{padding:0 16px max(18px,env(safe-area-inset-bottom));width:100%;max-width:520px;margin:0 auto;transition:transform .32s cubic-bezier(.3,.9,.4,1),opacity .2s}
-#home .go{min-height:72px;border-radius:24px;padding:8px 16px;box-shadow:0 5px 0 #7a261c,0 12px 26px rgba(31,45,51,.28)}#home .go:active{box-shadow:0 1px 0 #7a261c}
-#home .go b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.01em}#home .go small{display:block;font-size:15px;font-weight:500;line-height:1.25;margin-top:2px}
-.duo{display:flex;gap:10px;margin-top:14px}.duo .alt{flex:1;margin:0;min-height:56px;border-radius:20px;background:var(--paper);display:flex;align-items:center;justify-content:center;gap:9px;font-size:17px;box-shadow:0 4px 0 #c9c4b4,0 10px 22px rgba(31,45,51,.22)}.duo .alt[hidden]{display:none}.duo svg{width:24px;height:24px;flex:none}
+/* Zwei gleich große Kacheln: allein oder mit Freunden. Die Garderobe gehört zum Auto und sitzt deshalb direkt darunter */
+.duo{display:flex;gap:10px}.kachel{flex:1 1 0;min-width:0;min-height:104px;border-radius:24px;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--red);color:#fff;box-shadow:0 5px 0 #7a261c,0 12px 26px rgba(31,45,51,.28)}.kachel[hidden]{display:none}.kachel:active{transform:translateY(4px);box-shadow:0 1px 0 #7a261c}
+#friends{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #c08a12,0 12px 26px rgba(31,45,51,.28)}#friends:active{box-shadow:0 1px 0 #c08a12}
+.kachel.raum{min-height:84px}.kachel.raum svg{display:none}.kachel svg{width:30px;height:30px;flex:none;margin-bottom:3px}.kachel b{font-size:20px;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}.kachel small{font-size:14px;font-weight:500;line-height:1.25;margin-top:2px}@media (max-width:340px){.kachel b{font-size:18px}}
+#dressup{display:flex;align-items:center;gap:8px;width:max-content;min-height:46px;margin:0 auto 14px;padding:0 20px 0 15px;border-radius:23px;background:var(--paper);font-size:17px;box-shadow:0 4px 14px rgba(31,45,51,.22)}#dressup svg{width:22px;height:22px;flex:none}
 #wardrobe{animation:hoch .32s cubic-bezier(.3,.9,.4,1)}@keyframes hoch{from{transform:translateY(46px);opacity:0}}
 #home:not([hidden]){animation:hoch .32s cubic-bezier(.3,.9,.4,1)}@media (prefers-reduced-motion:reduce){#wardrobe,#home:not([hidden]){animation:none}}
 @media (min-aspect-ratio:115/100){#home{margin:0 20px 6px auto;max-width:330px}#wardrobe{width:410px;margin-left:auto;max-height:100%;overflow:auto}}
@@ -74,7 +76,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .strip button{position:relative}.strip .zu>*{opacity:.38;filter:grayscale(.75)}.strip.text .zu{color:#6d7a79;padding-right:36px}
 .strip .zu::after{position:absolute;right:3px;bottom:3px;margin:0;width:20px;height:20px;border-radius:50%;background-color:var(--paper);background-size:12px}.strip.text .zu::after{right:10px;bottom:13px}#who .zu::after{right:calc(50% - 10px);bottom:0}
 .strip .neu::after{content:"";position:absolute;right:5px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid var(--paper)}#who .neu::after{right:7px;top:2px}
-.duo .alt{position:relative}.duo .alt b.zahl,#groups b,#tabs b{display:inline-block;min-width:22px;height:22px;border-radius:11px;padding:0 6px;background:var(--red);color:#fff;font-size:14px;line-height:22px;text-align:center}#groups b,#tabs b{min-width:9px;width:9px;height:9px;padding:0;margin-left:5px;vertical-align:2px}
+#dressup b.zahl,#groups b,#tabs b{display:inline-block;min-width:22px;height:22px;border-radius:11px;padding:0 6px;background:var(--red);color:#fff;font-size:14px;line-height:22px;text-align:center}#groups b,#tabs b{min-width:9px;width:9px;height:9px;padding:0;margin-left:5px;vertical-align:2px}
 #trait{margin:2px 0 0;font-size:14px;line-height:1.25}
 .go{display:block;width:100%;min-height:56px;border-radius:18px;background:var(--red);color:#fff;font-size:19px}
 .alt{display:block;width:100%;min-height:48px;border-radius:18px;margin-top:8px;background:var(--mist)}
@@ -92,8 +94,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
   <h1 class="vh">Dreikampf Rallye</h1>
   <header><button id="me" hidden><i></i><span></span></button><span class="spacer"></span><button class="round" id="cup" aria-label="Bestenliste" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0z" fill="#ffc83d"/><path d="M7 6H3.500c0 3.500 1.500 5 4 5.300M17 6h3.500c0 3.500-1.500 5-4 5.300M12 15v4M8 20.500h8"/></svg></button><button class="round" id="gear" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
   <div id="home">
-    <button class="go" id="start"><b>Losfahren</b><small></small></button>
-    <div class="duo"><button class="alt" id="friends" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.500" cy="8" r="4"/><path d="M1 20a7.500 7.500 0 0 1 15 0z"/><circle cx="17" cy="9" r="3.200"/><path d="M17.500 20h5.500a6 6 0 0 0-8-5.600 9 9 0 0 1 2.500 5.600z"/></svg>Mit Freunden</button><button class="alt" id="dressup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L2 7l2.500 4L7 9.500V21h10V9.500L19.500 11 22 7l-6-4a4 4 0 0 1-8 0z"/></svg>Umziehen</button></div>
+    <button id="dressup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L2 7l2.500 4L7 9.500V21h10V9.500L19.500 11 22 7l-6-4a4 4 0 0 1-8 0z"/></svg><span>Garderobe</span></button>
+    <div class="duo"><button class="kachel" id="start"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20a7.500 7.500 0 0 1 15 0z"/></svg><b>Allein fahren</b><small></small></button><button class="kachel" id="friends" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.500" cy="8" r="4"/><path d="M1 20a7.500 7.500 0 0 1 15 0z"/><circle cx="17" cy="9" r="3.200"/><path d="M17.500 20h5.500a6 6 0 0 0-8-5.600 9 9 0 0 1 2.500 5.600z"/></svg><b>Mit Freunden</b><small>Bis zu drei Leute</small></button></div>
   </div>
   <div id="wardrobe" hidden>
     <div class="quick"><button id="dice"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="currentColor"><circle cx="8" cy="8" r="1.700"/><circle cx="16" cy="8" r="1.700"/><circle cx="12" cy="12" r="1.700"/><circle cx="8" cy="16" r="1.700"/><circle cx="16" cy="16" r="1.700"/></g></svg>Zufall</button><p id="hint">Zum Drehen wischen</p></div>
@@ -255,7 +257,7 @@ input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked:
       <label class="row sw" id="botrow"><span>Computerfahrer<small>füllen das Feld auf sechs Autos auf</small></span><input type="checkbox" id="bots"></label><div class="seg vier" id="raumgeg" role="group" aria-label="Wie stark die Computerfahrer sind"></div>
       <div id="raumbahn" class="bahnen klein" role="group" aria-label="Strecke"></div><p id="wait"></p>
       <button class="go" id="netgo">Rennen starten</button>
-      <div class="two"><button class="alt" id="dress">Umziehen</button><button class="alt" id="leave">Raum verlassen</button></div>
+      <div class="two"><button class="alt" id="dress">Garderobe</button><button class="alt" id="leave">Raum verlassen</button></div>
     </div>
     <p id="neterr" role="status"></p>
     <button class="alt" id="roomclose">Zurück</button></div>
@@ -1805,7 +1807,7 @@ const giveItem=k=>{const r=rankOf(k),L=LUCK[r===1?0:r<=karts.length/2?1:2];let x
 
 /* ---------- Aufzeichnung: ein Eintrag je Rennen und Mensch, für Rekorde und Auswertung ----------
    Wird erst auf dem Handy gesammelt (rallye_queue) und dann übertragen. Nur auf der Webseite, nicht im Claude-Artefakt. */
-const VER='2026-12-30.6',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
+const VER='2026-12-30.7',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const r2=x=>Math.round(x*100)/100,rid=()=>Array.from({length:20},()=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789'[floor(random()*60)]||'x').join('');
 const note=(k,w)=>{if(!rec||rec.fertig||rec.x.ziel)return;if(w===undefined){rec[k]=(rec[k]||0)+1;return}const o=rec[k]=rec[k]||{};o[w]=(o[w]||0)+1};
@@ -2023,8 +2025,8 @@ const camera=dt=>{
     const D=HOME,want=dressed?1:0;D.k=D.k===undefined?want:lerp(D.k,want,1-exp(-6.5*dt));if(abs(D.k-want)<.001)D.k=want;const u=D.k*D.k*(3-2*D.k),wandt=S.tab==='scenes'?1:0;D.w=lerp(D.w||0,dressed?wandt:0,1-exp(-6*dt));
     /* Bild so wählen, dass Haus bzw. Auto genau in die freie Fläche über (hoch) oder neben (quer) den Knöpfen passt */
     const side=W/Hh>1.15,f=tall?50:38,th=Math.tan(f*PI/360),pass=(w,h,top,bot,right)=>({d:max(w*Hh/(2*th*(W-right)),h*Hh/(2*th*(Hh-top-bot))),x:right/2,y:(bot-top)/2});
-    const pf=$('prof'),an=!pf.hidden&&pf.classList.contains('start')&&!side,ub=an?pf.firstElementChild.offsetHeight+4:172;D.ub=D.ub===undefined?ub:lerp(D.ub,ub,1-exp(-7*dt)); /* Anmeldeseite: Garage rückt über das Blatt */
-    const a=pass(side?11.5:9.7,11.7,side?14:lerp(58,16,clamp((D.ub-172)/150,0,1)),side?10:D.ub,side?360:0),q=pass(5.7,4.9,side?20:26,side?20:334,side?430:0),A=[tall?1:1.8,4.5,a.d-3.9],T0=[0,4.15,-3.4],wp=pass(7.7,4.7,side?20:26,side?20:334,side?430:0),Bp=[.6,2.9+view.up,q.d+1.2].map((v,i)=>lerp(v,[0,2.7,wp.d-4.4][i],D.w)),Tb=[0,1.55,.6].map((v,i)=>lerp(v,[0,2.35,-4.4][i],D.w));
+    const pf=$('prof'),an=!pf.hidden&&pf.classList.contains('start')&&!side,ub=an?pf.firstElementChild.offsetHeight+4:(D.hh=$('home').offsetHeight||D.hh||182);D.ub=D.ub===undefined?ub:lerp(D.ub,ub,1-exp(-7*dt)); /* Anmeldeseite: Garage rückt über das Blatt */
+    const a=pass(side?11.5:9.7,11.7,side?14:lerp(58,16,clamp((D.ub-(D.hh||182))/150,0,1)),side?10:D.ub,side?360:0),q=pass(5.7,4.9,side?20:26,side?20:334,side?430:0),A=[tall?1:1.8,4.5,a.d-3.9],T0=[0,4.15,-3.4],wp=pass(7.7,4.7,side?20:26,side?20:334,side?430:0),Bp=[.6,2.9+view.up,q.d+1.2].map((v,i)=>lerp(v,[0,2.7,wp.d-4.4][i],D.w)),Tb=[0,1.55,.6].map((v,i)=>lerp(v,[0,2.35,-4.4][i],D.w));
     const p=A.map((v,i)=>lerp(v,Bp[i],u)),t=T0.map((v,i)=>lerp(v,Tb[i],u)),s=sin(D.r),c=cos(D.r),wx=e=>[D.x+c*e[0]+s*e[2],D.y+e[1],D.z-s*e[0]+c*e[2]];
     cam.position.set(...wx(p));cam.fov=f;cam.setViewOffset(W,Hh,lerp(a.x,q.x,u),lerp(a.y,q.y,u),W,Hh);cam.updateProjectionMatrix();cam.lookAt(...wx(t));return}
   if(cam.view&&cam.view.enabled)cam.clearViewOffset();
@@ -2368,7 +2370,7 @@ frei=(()=>{
   const zeilen=pk=>{const C=tafel.C,o={...C.rows,...lsGet('rallye_zeilen',{})};for(const x of lsGet('rallye_queue',[])){const q=tafel.zeile({...x,pk:x.pk||pk});if(q)o[x.id]=q}return o};
   const meine=(o)=>{const pk=tafel.wer0()||A.pk||'neu',R=zeilen(pk);if(o){const q=tafel.zeile({...o,pk,gast:profil.ich.has?0:1,at:Date.now()});if(q)R[o.id]=q}const D=BEL.rechne(R,tafel.C.paare);return BEL.werte(D)[D.wo(pk)]||{...BEL.LEER}};
   const malen=()=>{for(const[t]of TABS)fill(t);punkte();pokale(A.w)};
-  const punkte=()=>{const N=online&&A.seen?alle().filter(([k,i])=>istNeu(k,i)):[],b=$('dressup');let z=b.querySelector('.zahl');if(N.length){if(!z){z=document.createElement('b');z.className='zahl';b.append(z)}z.textContent=N.length;b.setAttribute('aria-label','Umziehen, '+N.length+' neue Sachen')}else if(z){z.remove();b.removeAttribute('aria-label')}
+  const punkte=()=>{const N=online&&A.seen?alle().filter(([k,i])=>istNeu(k,i)):[],b=$('dressup');let z=b.querySelector('.zahl');if(N.length){if(!z){z=document.createElement('b');z.className='zahl';b.append(z)}z.textContent=N.length;b.setAttribute('aria-label','Garderobe, '+N.length+' neue Sachen')}else if(z){z.remove();b.removeAttribute('aria-label')}
     const T0=new Set(N.map(x=>TABS.find(t=>t[2]===x[0])[0]));for(const[t,n]of TABS)$('tab-'+t).innerHTML=n+(T0.has(t)?'<b></b>':'');[...$('groups').children].forEach((g,i)=>g.innerHTML=GROUPS[i][0]+(GROUPS[i][1].some(t=>T0.has(t))?'<b></b>':''))};
   /* Getragenes, das (noch) gesperrt ist, kommt zurück in den Schrank */
   const DEF={who:1,car:4},ausziehen=()=>{const L=[];if(dressed||mode!=='menu')return L;for(const[,,k]of TABS)if(!ok(k,S[k])){L.push([k,S[k]]);S[k]=DEF[k]||0}if(L.length){pick();profil.chip()}return L};
@@ -2477,7 +2479,7 @@ const room=(()=>{
     effect(a[1],k,{um:a[10]==='1',p:+a[5]+(/^(snow|big|torte)/.test(a[1])?speedBase()*(a[10]==='1'?-.3:1.6)*lag/SEG:0),d:clamp(+a[6]||0,-20,20),x:+a[7]||0,z:+a[8]||0,t:to,block:a[9]==='1'})};
   const tag=n=>{const t=tex(256,64,g=>{g.font='700 34px "Familjen Grotesk",system-ui,sans-serif';const w=min(244,g.measureText(n).width+36);g.fillStyle='#1f2d33';g.beginPath();g.roundRect?g.roundRect(128-w/2,6,w,52,18):g.rect(128-w/2,6,w,52);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(n,128,33,220)});const q=new T.Sprite(new T.SpriteMaterial({map:t,fog:false,depthTest:false}));q.scale.set(4.4,1.1,1);q.position.y=4.7;q.renderOrder=5;return q};
   /* Anzeige des Raums */
-  const homebar=()=>{const L=net?Object.keys(net.players).filter(u=>u!==uid).map(u=>net.players[u].name):[];$('start').firstElementChild.textContent=net?'Zum Raum '+net.code:'Losfahren';$('start').lastElementChild.textContent=net?(L.length?L.join(' und ')+(L.length>1?' sind da':' ist da'):'Noch bist du allein hier'):'Allein gegen fünf Computerfahrer'};
+  const homebar=()=>{$('start').classList.toggle('raum',!!net);const L=net?Object.keys(net.players).filter(u=>u!==uid).map(u=>net.players[u].name):[];$('start').querySelector('b').textContent=net?'Zum Raum '+net.code:'Allein fahren';$('start').lastElementChild.textContent=net?(L.length?L.join(' und ')+(L.length>1?' sind da':' ist da'):'Noch bist du allein hier'):'Gegen Computer'};
   /* Code: vier Felder, ein unsichtbares Eingabefeld darüber. Ist er vollständig, geht es von selbst weiter. Ein eingefügter Link geht auch */
   let gast0=false;const zellen=()=>{const c=$('code').value;[...document.querySelectorAll('.code i')].forEach((e,i)=>{e.textContent=c[i]||'';e.className=i===min(3,c.length)?'da':''});show('join',!net&&(gast0||c.length===4))};
   $('code').addEventListener('input',()=>{const e=$('code'),v=e.value,m=/[?&]r=([a-z0-9]{4})/i.exec(v),alt=zellen.alt||'';e.value=(m?m[1]:v.replace(/[^a-z0-9]/gi,'').slice(0,4)).toUpperCase();zellen.alt=e.value;err('');zellen();if(e.value.length===4&&e.value!==alt){e.blur();$('join').click()}});

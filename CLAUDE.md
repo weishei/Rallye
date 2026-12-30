@@ -64,9 +64,9 @@
 - `DK` ordnet die Kennungen aus Dreikampf den Listen hier zu (gleiche Reihenfolge). Neue Sachen in beiden Listen ergänzen.
 
 ## Startseite (Garage)
-- `HOME` ist eine eigene kleine Bühne auf dem Fjord, nur im Modus `menu` sichtbar. Das Auto dreht sich, die Kamera steht fest. `camera` rechnet das Bild in die freie Fläche ein: Ändert sich die Höhe der Knöpfe, dort die Randwerte in `pass(...)` anpassen.
+- `HOME` ist eine eigene kleine Bühne auf dem Fjord, nur im Modus `menu` sichtbar. Das Auto dreht sich, die Kamera steht fest. `camera` rechnet das Bild in die freie Fläche ein: Die Höhe der Knöpfe auf der Startseite misst sie selbst (`HOME.hh`), für die Garderobe stehen feste Randwerte in `pass(...)`.
 - Der Schriftzug besteht aus eigenen Buchstaben (`LET`, `LOGO`), keine Schriftart. Er hängt als Schild an der Garage, kein zweiter Titel im Bild.
-- Startseite: eine Hauptaktion („Losfahren“ oder „Zum Raum“), daneben nur „Mit Freunden“ und „Umziehen“. Alles andere gehört ins Menü oder in `#wardrobe`.
+- Startseite: „Allein fahren“ und „Mit Freunden“ als zwei gleich große Kacheln nebeneinander (Wunsch von Basti, 30.12.2026). „Garderobe“ (früher „Umziehen“) sitzt darüber direkt am Auto. Im Raum gibt es statt der zwei Kacheln eine breite: „Zum Raum“. Alles andere gehört ins Menü oder in `#wardrobe`. „Losfahren“ heißt nur der Knopf in der Streckenwahl, weil erst dort das Rennen startet.
 - Erklärvideo `film`: Datei liegt nur bei Dreikampf (`/Dreikampf/profil-rallye.mp4`). Zu finden bei „Wie heißt du in Dreikampf?“ und im eigenen Profil unter „Auf einem anderen Handy spielen“. Ändern sich die Anmeldeschritte, passt das Video nicht mehr.
 - Beim Aussuchen der Garagenwand rollt das Auto aus dem Bild (`HOME.w`), sonst sieht man das Bild nicht.
 - Tageszeit und Wetter (`MOODS`, je Strecke `wetter`) wechseln von selbst mit jedem Rennen (`wetter`), mit Freunden für alle gleich. Einen Knopf dafür wollte Basti ausdrücklich nicht.
