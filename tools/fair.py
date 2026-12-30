@@ -1,19 +1,20 @@
 # Fairness der Tiere prüfen: lässt Proberennen laufen und vergleicht die sechs Eigenheiten.
-# Vorher: pip install playwright. Aufruf im Projektordner: python3 tools/fair.py 3000 [Strecke, z. B. schanze]
+# Vorher: pip install playwright. Aufruf im Projektordner: python3 tools/fair.py 3000 [Strecke, z. B. schanze] [Tempo 1 bis 5]
 # Fair: Siege nahe 20 %, Autopilot nahe 0 s.
 import json,sys,os
 from playwright.sync_api import sync_playwright
 from statistics import mean,stdev
 ORT=sys.argv[2] if len(sys.argv)>2 else 'fjord'
+TEMPO=int(sys.argv[3]) if len(sys.argv)>3 else 3
 NAM=['Pinguin/Hase','Dackel/Tiger/Phönix','Axolotl/Oktopus','Faultier/Löwe','Ferkel/Taube','Waschbär/Nacktmull']
-JS='''([W,n,s,ort])=>{const t=__test,CA=t.LISTS.who,O=[];CA.forEach(c=>{if(W)Object.assign(c,W[c.t0])});for(let r=0;r<n;r++){t.S.lvl=2;t.S.pace=3;t.S.bahn=ort;t.S.who=1+(s+r)%12;t.race();let k=0,pk=0,rv=0;while(!t.karts.every(k=>k.done)&&k++<30*200){const go=t.mode==='race';t.inp.id=1;t.inp.val=go&&!t.me.done?t.aiSteer(t.me,1/30):0;if(t.me.item&&(pk++>40)){t.useItem(t.me);pk=0}t.tick(1/30)}
+JS='''([W,n,s,ort,tempo])=>{const t=__test,CA=t.LISTS.who,O=[];CA.forEach(c=>{if(W)Object.assign(c,W[c.t0])});for(let r=0;r<n;r++){t.S.lvl=2;t.S.pace=tempo;t.S.bahn=ort;t.S.who=1+(s+r)%12;t.race();let k=0,pk=0,rv=0;while(!t.karts.every(k=>k.done)&&k++<30*200){const go=t.mode==='race';t.inp.id=1;t.inp.val=go&&!t.me.done?t.aiSteer(t.me,1/30):0;if(t.me.item&&(pk++>40)){t.useItem(t.me);pk=0}t.tick(1/30)}
  O.push([t.me.c.t0,t.me.done,t.rankOf(t.me),t.karts.filter(k=>k!==t.me).sort((a,b)=>a.done-b.done).map(k=>[k.c.t0,k.done])])}return O}'''
 def lauf(W,n=400,seite=[None]):
     if not seite[0]:
         p=sync_playwright().start();b=p.chromium.launch(channel='chrome',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page(viewport={'width':390,'height':760})
         pg.route('**/fonts.g*/**',lambda r:r.abort());pg.add_init_script("window.__hold=1;localStorage.setItem('elchtest','{\"seen\":true,\"v2\":1,\"v3\":1,\"snd\":false,\"who\":1}')");pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_timeout(3000);seite[0]=(p,b,pg)
     O=[]
-    for i in range(0,n,24):O+=seite[0][2].evaluate(JS,[W,24,i,ORT])
+    for i in range(0,n,24):O+=seite[0][2].evaluate(JS,[W,24,i,ORT,TEMPO])
     return O
 def werte(O):
     R=[]
