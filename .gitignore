@@ -1,2 +1,4 @@
 node_modules/
 _site/
+*.local.mjs
+tests/bilder/
