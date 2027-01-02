@@ -78,6 +78,7 @@
 
 ## Gestaltung („Cozy-Karting“, 2.1.2027)
 - Farben stehen einmal in `:root` (`--bg-sheet`, `--accent-primary` …), die kurzen Namen (`--ink`, `--paper`, `--red` …) zeigen darauf. Schrift: Nunito. Bausteine (Blatt, `.karte`, Reiter, Knöpfe) und die neuen Bildschirme im letzten `<style>` vor `#neu`.
+- Kein Weichzeichner (`backdrop-filter`) über der Streckenwahl (`#wohin`): Dahinter dreht sich die Garage, das kostete ohne Grafikkarte rund ein Drittel der Bilder (gemessen 2.1.2027: 7 statt 11 je Sekunde).
 - `progressionConfig`: Rallye-Rang (10 Punkte je Rennen, 25 je Sieg gegen Freunde), Meilensteine, Medaillen. Reine Rechnung, nichts wird gespeichert. Der Rang heißt nie „Level“, das gehört dem Quiz.
 - Medaillen-Zielzeiten sind gemessen (2.1.2027, je 24 Proberennen): mittlere Siegerzeit der Computerfahrer bei „Profi“ (Gold), „Stark“ (Silber), „Mittel“ (Bronze). Ändert sich das Tempo der Computerfahrer oder eine Strecke, neu messen.
 - `trackAssets`: Bilder je Strecke mit Farbverlauf als Ersatz. Neue Strecke dort und in `MEDAILLEN` eintragen.

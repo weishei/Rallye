@@ -282,7 +282,7 @@ input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked:
 </section>
 <style>
 /* ---------- Bausteine der Gestaltung: Blatt, Karte, Reiter, Knöpfe ---------- */
-.sheet{border-radius:24px 24px 0 0}.over{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}#prof.start,#end{-webkit-backdrop-filter:none;backdrop-filter:none}
+.sheet{border-radius:24px 24px 0 0}.over{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}#prof.start,#end,#wohin{-webkit-backdrop-filter:none;backdrop-filter:none}
 .go,.alt,.seg button,#groups button,.kachel b{font-weight:800}.go:active{transform:translateY(2px);box-shadow:0 2px 0 var(--accent-primary-3d)}
 .alt{box-shadow:0 3px 0 #cfd7d4}.alt:active{transform:translateY(2px);box-shadow:0 1px 0 #cfd7d4}
 .karte{background:var(--bg-card);border:1px solid var(--card-line);border-radius:16px;box-shadow:0 2px 8px rgba(29,45,53,.06)}
@@ -2034,7 +2034,7 @@ const giveItem=k=>{const r=rankOf(k),L=LUCK[r===1?0:r<=karts.length/2?1:2];let x
 
 /* ---------- Aufzeichnung: ein Eintrag je Rennen und Mensch, für Rekorde und Auswertung ----------
    Wird erst auf dem Handy gesammelt (rallye_queue) und dann übertragen. Nur auf der Webseite, nicht im Claude-Artefakt. */
-const VER='2027-01-02.1',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
+const VER='2027-01-02.2',online=/(^|\.)github\.io$|^localhost$/.test(location.hostname);let rec=null;
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const r2=x=>Math.round(x*100)/100,rid=()=>Array.from({length:20},()=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789'[floor(random()*60)]||'x').join('');
 const note=(k,w)=>{if(!rec||rec.fertig||rec.x.ziel)return;if(w===undefined){rec[k]=(rec[k]||0)+1;return}const o=rec[k]=rec[k]||{};o[w]=(o[w]||0)+1};
@@ -2342,7 +2342,9 @@ const wahl=(()=>{const LV=['Leicht','Mittel','Stark','Profi'],zu=()=>show('wohin
   const zeig=()=>{for(const b of T0.children)b.setAttribute('aria-pressed',b.dataset.b===jetzt);const ok=geht(jetzt);$('wolos').disabled=!ok;$('wotxt').textContent=ok?'':'Diese Strecke geht erst, wenn alle im Raum die neue Version geladen haben.';
     const n=ids.indexOf(jetzt);[...R0.children].forEach((k,i)=>{k.classList.toggle('da',i===n);if(abs(i-n)<2&&!k.dataset.g){k.dataset.g=1;const q=new Image();q.onload=()=>k.firstElementChild.style.backgroundImage=`url(${q.src})`;q.src=`strecke-${ids[i]}-gross.jpg`}})}; /* große Bilder erst laden, wenn sie gleich zu sehen sind */
   const nimm=id=>{if(id!==jetzt){jetzt=id;zeig()}};
-  const hin=(id,weich)=>{nimm(id);ziel=id;const x=mitte(id);if(weich&&!REDUCE&&R0.scrollTo)R0.scrollTo({left:x,behavior:'smooth'});else R0.scrollLeft=x;clearTimeout(hin.t);hin.t=setTimeout(()=>ziel=null,700)};
+  const hin=(id,weich)=>{nimm(id);ziel=id;const x=mitte(id);if(weich&&!REDUCE&&R0.scrollTo)R0.scrollTo({left:x,behavior:'smooth'});else R0.scrollLeft=x;clearTimeout(hin.t);
+    /* Erst wieder auf Wischen hören, wenn die Karte angekommen ist (langsame Handys brauchen länger) */
+    let n=12;const da=()=>{if(ziel===id&&abs(R0.scrollLeft-mitte(id))>2&&--n>0)hin.t=setTimeout(da,200);else ziel=null};hin.t=setTimeout(da,700)};
   R0.addEventListener('pointerdown',()=>{ziel=null;cancelAnimationFrame(lauf)});
   R0.addEventListener('scroll',()=>{if(ziel)return;const m=R0.scrollLeft+R0.clientWidth/2;let b=0,d=1e9;[...R0.children].forEach((k,i)=>{const e=abs(k.offsetLeft+k.offsetWidth/2-m);if(e<d){d=e;b=i}});nimm(ids[b])},{passive:true});
   /* Zufall: rollt durch und bleibt auf einer anderen Strecke stehen. Gestartet wird erst mit „Losfahren“ */
