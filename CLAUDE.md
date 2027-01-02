@@ -76,9 +76,25 @@
 - Tageszeit und Wetter (`MOODS`, je Strecke `wetter`) wechseln von selbst mit jedem Rennen (`wetter`), mit Freunden für alle gleich. Einen Knopf dafür wollte Basti ausdrücklich nicht.
 - Texte beim Anmelden: immer nur eine Frage pro Schritt, keine Fachwörter.
 
+## Gestaltung („Cozy-Karting“, 2.1.2027)
+- Farben stehen einmal in `:root` (`--bg-sheet`, `--accent-primary` …), die kurzen Namen (`--ink`, `--paper`, `--red` …) zeigen darauf. Schrift: Nunito. Bausteine (Blatt, `.karte`, Reiter, Knöpfe) und die neuen Bildschirme im letzten `<style>` vor `#neu`.
+- `progressionConfig`: Rallye-Rang (10 Punkte je Rennen, 25 je Sieg gegen Freunde), Meilensteine, Medaillen. Reine Rechnung, nichts wird gespeichert. Der Rang heißt nie „Level“, das gehört dem Quiz.
+- Medaillen-Zielzeiten sind gemessen (2.1.2027, je 24 Proberennen): mittlere Siegerzeit der Computerfahrer bei „Profi“ (Gold), „Stark“ (Silber), „Mittel“ (Bronze). Ändert sich das Tempo der Computerfahrer oder eine Strecke, neu messen.
+- `trackAssets`: Bilder je Strecke mit Farbverlauf als Ersatz. Neue Strecke dort und in `MEDAILLEN` eintragen.
+- Unter „Auto“ steht vor dem Fahrwert das Bild des Fahrers, weil die Werte am Fahrer hängen.
+
+## Figuren und Autos
+- Alles ist im Programm gebaut, keine 3D-Dateien. `knet` verschmilzt Grundkörper (`ei`, `klotz`, `wurst`) zu einer glatten Form, `ab` schneidet weg, `fleck`, `streif` und `tupfen` legen Muster auf die Form. Körper nur für x ≥ 0 angeben, sie werden gespiegelt.
+- `bakeF` macht daraus je Teil einen Zeichenschritt. Ein Material (`FIG`) für alles, der Glanz steckt in den Punkten: 0 matt (Tiere), um .7 Lack, ab 1.5 Metall. Keine schwarzen Umrisse mehr an Fahrern und Autos, nur noch in der Landschaft und an Gegenständen.
+- Zwei Fassungen: fein in der Garage, sparsam im Rennen (`fein`, `garage`). Eine Prüfung begrenzt die sparsame auf 24.000 Dreiecke je Auto samt Fahrer, Deckel und Hülle.
+- Kopfmitte (0/.6/0) und Größe sind bei allen gleich, sonst sitzen Hüte (`FIT`) und Brillen (`FACE`) schief. Räder stehen bei allen Autos gleich, vordere Stoßkante bei z 2,3. Aussehen ändert nie Trefferflächen oder Fahrwerte.
+- `KRAGEN`: eigener Halsschmuck je Fahrer. Ein Teil unter „Hals“ ersetzt ihn ganz. `COAT`: Farben, die ein Sonderlack übermalt, bei neuen Farben mitziehen.
+- `GRUND`: Hintergrund der Fahrerbilder, ähnliche Köpfe (Ferkel, Axolotl, Nacktmull) weit auseinander.
+
 ## Bestenliste (`tafel`)
 - Zu jedem beendeten Rennen kommt eine Kurzzeile nach `rallye/board/ID` (`zeile`), lesbar für alle, ohne `u`. Reihenfolge beim Übertragen: erst `races`, dann `board`, das prüft die Datenbank.
 - Alle Tabellen rechnet das Handy aus den Zeilen (`rechne`, `besten`, `liga`). Neue Rekorde: Eintrag in `CAT`. Neue Felder nur in `zeile`, alte Zeilen haben sie dann nicht.
+- „Ich“ und Profile anderer: `person`. Rekorde stehen je Strecke in einer Karte mit Bild, ohne Strecke unter „Auf allen Strecken“.
 - Bestzeiten je Strecke (`ort`), alte Zeilen ohne Strecke zählen zum Fjord.
 - Bestzeiten nur bei 3 Runden und den Tempos 3 („mittel“) und 5 („rasant“), streng getrennt (`giltT(q,tempo)`, Kennungen `z5-`, `b5-`, `sp5`). Rasant kam am 30.12.2026 dazu, weil Basti es mit Absicht fährt. Streckenwahl und Rekordliste zeigen das eingestellte Tempo. Liga nur Rennen mit Freunden: 1 Punkt fürs Ankommen, 1 je geschlagenem Freund (zu sechst also höchstens 6). Gäste stehen erst nach dem Anmelden in den Listen.
 - Zielzeiten (`k.done`) sind auf Tausendstel genau zurückgerechnet und gehen mit drei Stellen ins Netz, sonst sehen zwei Handys verschiedene Sieger. Anzeige in Hundertsteln, bei Gleichstand Tausendstel. Fotofinish: höchstens `BEL.KNAPP` (0,1 s), `kn` in der Zeile ist der Vorsprung beim Sieg.
