@@ -290,7 +290,10 @@ input[type=checkbox]:checked{background:var(--red)}input[type=checkbox]:checked:
 #tafel .sheet::before,#set .sheet::before{content:"";flex:none;display:block;width:44px;height:5px;border-radius:3px;background:var(--spur);margin:-8px auto 12px}
 .seg,#groups{border:1px solid var(--card-line)}.seg button,#groups button{color:var(--text-primary)}
 .zur{display:flex;align-items:center;justify-content:center;gap:10px}.zur svg{width:20px;height:20px}
-
+/* Hauptmenü */
+#me,#menu .round,#dressup{box-shadow:0 3px 12px rgba(29,45,53,.16)}#me{font-weight:800}#dressup{position:relative;background:var(--bg-card);font-weight:800}
+#dressup b.zahl{position:absolute;right:-7px;top:-8px;min-width:24px;height:24px;border-radius:12px;line-height:24px;font-size:13px}
+.duo{gap:12px}.kachel{border-radius:18px;box-shadow:0 4px 0 var(--accent-primary-3d),0 12px 24px rgba(29,45,53,.24)}#friends{box-shadow:0 4px 0 var(--accent-secondary-3d),0 12px 24px rgba(29,45,53,.24)}.kachel:active{transform:translateY(2px);box-shadow:0 2px 0 var(--accent-primary-3d)}#friends:active{box-shadow:0 2px 0 var(--accent-secondary-3d)}
 </style>
 <button id="neu" hidden>Neue Version da, jetzt laden</button>
 <p id="fail" hidden>Die 3D-Grafik konnte nicht geladen werden. Bitte Verbindung prüfen und die Seite neu laden.</p>
